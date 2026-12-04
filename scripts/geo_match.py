@@ -20,7 +20,7 @@ except ImportError:          # without shapely, municipalities can't be placed i
 def norm(s):
     s = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()
     s = re.sub(r"\b(kommune|kommun|gemeinde|stadt|markt|municipality|municipio|comune|commune|opcina|opstina|obcina|grad|"
-               r"kunta|kaupunki|stad|miasto|gmina|ville|city|town|de|di|la|le|les|el)\b", ' ', s)
+               r"kunta|kaupunki|stad|miasto|gmina|ville|city|town|municipiul|oras|comuna|dimos|de|di|la|le|les|el)\b", ' ', s)
     return re.sub(r'[^a-z0-9]+', '', s)
 
 
@@ -88,8 +88,9 @@ class Geo:
     def has_lau(self, cc):
         return bool(self.lau(cc)[0])
 
-    def find(self, cc, code, name):
-        """Eurostat LAU id for a municipality given its national code and/or name, or None."""
+    def find(self, cc, code, name, nuts3=None):
+        """Eurostat LAU id for a municipality given its national code and/or name, or None. Where a name
+        exists more than once in the country, the NUTS 3 region (if given) decides."""
         ids, names = self.lau(cc)
         if not ids:
             return None
@@ -105,6 +106,10 @@ class Geo:
             hit = names.get(norm(name))
             if hit and len(hit) == 1:
                 return hit[0]
+            if hit and nuts3:
+                same = [h for h in hit if (self.nuts3_of(cc, h) or '')[:len(nuts3)] == nuts3[:5]]
+                if len(same) == 1:
+                    return same[0]
         return None
 
     def name(self, cc, lau_id):
