@@ -65,7 +65,7 @@ def main(src, raw):
             with gzip.open(os.path.join(out_dir, f'{cc}.csv.gz'), 'wt', encoding='utf-8', newline='') as fh:
                 w = csv.writer(fh)
                 w.writerow(['election', 'election_name', 'date', 'type', 'country', 'level', 'code', 'name', 'party', 'europarty', 'votes', 'nuts3', 'source', 'lookup'])
-                meta = [f'ep{year}', f'European Parliament {year}', '2024-06-09' if year == '2024' else '2019-05-26', 'EP', cc, 'lau']
+                meta = [f'ep{year}', f'European Parliament · {year}', '2024-06-09' if year == '2024' else '2019-05-26', 'EP', cc, 'lau']
                 for row in rd:
                     code, name, nuts3 = row[0], row[1], row[2]
                     for i, c in pcols:
