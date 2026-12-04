@@ -78,12 +78,15 @@ Some countries report results by electoral district, not by municipality. For th
 - `convert/blue_ep.py` converts the EP data.
 - `convert/elections.py` converts everything else, with one function per file.
 
-Europarties come from the Europe Elects party mastersheet: an extract saved as `convert/parties.tsv`, which isn't in the repository. For each party, the affiliation valid in the election year is used. The scripts print the parties with 1% or more that the mastersheet doesn't know.
+**Europarties come straight from the Europe Elects party mastersheet, on every build.** The build downloads the sheet and gives each party the Europarty valid in that election's year. A party is matched in one of two ways:
+- **By Entity ID**, where `party_ids.csv` links the party to one. Add a line there (`country,party,entity_id`) whenever a party name in the results doesn't match the sheet, e.g. `FI,KESK,FI201471`.
+- **By name**, from the abbreviations and names the converters recorded in each row's `lookup` column.
 
-To refresh after the mastersheet changes:
-1. Save a new extract as `convert/parties.tsv`.
-2. Rerun the scripts.
-3. Commit `raw/`.
+Parties the sheet doesn't know keep the Europarty stored in `raw/`. The build log lists every Europarty the sheet changed.
+
+**Setup:** add a repository secret named `MASTERSHEET_ID` (Settings → Secrets and variables → Actions) containing the id in the sheet's address: `…/spreadsheets/d/<this part>/edit`. The sheet must be viewable by anyone with the link. A change to the sheet shows on the map at the next build; run "Build election map" from Actions to update straight away.
+
+The converters can also be rerun locally with a sheet export saved as `convert/parties.tsv`, or pointed to by `MASTERSHEET=<file>`.
 
 ## Embedding in WordPress
 

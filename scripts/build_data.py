@@ -32,10 +32,51 @@ import io
 import json
 import os
 import sys
-from collections import defaultdict
+from collections import defaultdict, Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo_match import Geo
+import europarty as EPDB
+
+
+class Europarties:
+    """Re-reads every party's Europarty from the mastersheet at build time, so the map follows the sheet:
+    by Europe Elects Entity ID where party_ids.csv links the party to one, otherwise by the names in the row's
+    `lookup` column (or the party name). Parties the sheet doesn't know keep the Europarty written in raw/."""
+    def __init__(self, ids_file='party_ids.csv'):
+        self.ok = EPDB.available()
+        self.ids = {}
+        if os.path.exists(ids_file):
+            for r in csv.DictReader(open(ids_file, encoding='utf-8-sig')):
+                if r.get('entity_id'):
+                    self.ids[(r['country'].strip().upper(), r['party'].strip())] = r['entity_id'].strip()
+        self.memo, self.changed = {}, Counter()
+        print(f"Europarties from {EPDB.SOURCE or 'raw/ only (no mastersheet found)'}; {len(self.ids)} parties linked by entity ID")
+
+    def __call__(self, r):
+        if not self.ok:
+            return r['europarty']
+        year = int((r.get('date') or '0')[:4] or 0) or None
+        key = (r['country'], r['party'], r.get('lookup', ''), year, r['europarty'])
+        if key not in self.memo:
+            eid = self.ids.get((r['country'], r['party']))
+            if eid:
+                ep = EPDB.by_id(eid, year)
+                ep = r['europarty'] if ep is None else ep
+            else:
+                names = [n for n in (r.get('lookup') or '').split('|') if n] or [r['party']]
+                ep = EPDB.lookup(r['country'], *names, year=year)
+                if ep is None:
+                    ep = '' if any(EPDB.known(r['country'], n) for n in names) else r['europarty']
+            ep = europarty(ep)
+            if ep != r['europarty']:
+                self.changed[(r['country'], r['party'], r['europarty'] or '–', ep or '–')] += 1
+            self.memo[key] = ep
+        return self.memo[key]
+
+    def report(self):
+        for (cc, p, old, new), n in sorted(self.changed.items()):
+            print(f'  Europarty from the mastersheet: {cc} {p}: {old} -> {new}')
 
 RAW = sys.argv[1] if len(sys.argv) > 1 else 'raw'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'data'
@@ -154,12 +195,14 @@ def area_json(a, decimals=2):
 def build():
     os.makedirs(os.path.join(OUT, 'results'), exist_ok=True)
     resolve = Resolver(Geo(os.environ.get('GEO_DIR', 'geo')))
+    eps = Europarties()
     els = {}          # election id -> {'meta', 'areas': {level: {code: area}}, 'parent3', 'nogeo'}
     n = 0
     for r in iter_rows():
         r = resolve(r)
         if r is None:
             continue
+        r['europarty'] = eps(r)
         n += 1
         e = els.setdefault(r['election'], {'meta': r, 'areas': {l: {} for l in LEVELS}, 'parent3': {}, 'nogeo': set()})
         a = e['areas'][r['level']].setdefault(r['code'], {'n': r.get('name') or r['code'], 'c': r['country'], 'parties': {}})
@@ -171,6 +214,7 @@ def build():
             if r.get('nogeo'): e['nogeo'].add(r['code'])
     print(f'{n} result rows read from {RAW}/')
     resolve.report()
+    eps.report()
 
     index = []
     for eid, e in sorted(els.items()):

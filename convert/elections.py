@@ -12,7 +12,7 @@ from collections import defaultdict, Counter
 
 import openpyxl
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))   # shared mastersheet lookup
 from europarty import lookup, known
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,6 +88,7 @@ class Election:
     def europarty(self, party):
         if party not in self.eps:
             names = self.aliases.get(party, []) + [party]
+            self.eps[(party, 'names')] = names
             self.eps[party] = lookup(self.cc, *names, year=self.year) or ''
             self.eps[(party, 'known')] = bool(self.eps[party]) or any(known(self.cc, n) for n in names)
         return self.eps[party]
@@ -97,11 +98,11 @@ class Election:
         tot, natl = Counter(), 0.0
         with gzip.open(os.path.join(raw, f'{self.eid}.csv.gz'), 'wt', encoding='utf-8', newline='') as fh:
             w = csv.writer(fh)
-            w.writerow(['election', 'election_name', 'date', 'type', 'country', 'level', 'code', 'name', 'party', 'europarty', 'votes', 'nuts3'])
+            w.writerow(['election', 'election_name', 'date', 'type', 'country', 'level', 'code', 'name', 'party', 'europarty', 'votes', 'nuts3', 'lookup'])
             for (level, code, name, nuts3, party), v in sorted(self.votes.items()):
                 ep = self.europarty(party)
                 w.writerow([self.eid, self.name, self.date, self.typ, self.cc, level, code, name, party, ep,
-                            int(v) if float(v).is_integer() else round(v, 2), nuts3])
+                            int(v) if float(v).is_integer() else round(v, 2), nuts3, '|'.join(self.eps[(party, 'names')])])
                 if level == self.base_level():
                     tot[party] += v; natl += v
         placed = sum(v for p, v in tot.items() if self.eps.get(p))

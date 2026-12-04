@@ -9,7 +9,7 @@ Usage: python3 convert/blue_ep.py <BLUE_EP folder> [raw dir]
 import csv, gzip, os, sys
 from collections import Counter
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts'))   # shared mastersheet lookup
 from europarty import lookup, known
 
 # (country, BLUE abbreviation) -> names to look up in the mastersheet (abbreviation or native name)
@@ -60,10 +60,11 @@ def main(src, raw):
                     p = parties.get((cc, c), {})
                     names = ALIASES.get((cc, c), []) + [c] + [n for n in p.get('national_party_names', '').split(';') if n.strip()]
                     ep_cache[(cc, c)] = lookup(cc, *names, year=int(year)) or ''
+                    ep_cache[(cc, c, 'names')] = '|'.join(n.strip() for n in names if n.strip())
                     ep_cache[(cc, c, 'known')] = bool(ep_cache[(cc, c)]) or any(known(cc, n) for n in names)
             with gzip.open(os.path.join(out_dir, f'{cc}.csv.gz'), 'wt', encoding='utf-8', newline='') as fh:
                 w = csv.writer(fh)
-                w.writerow(['election', 'election_name', 'date', 'type', 'country', 'level', 'code', 'name', 'party', 'europarty', 'votes', 'nuts3', 'source'])
+                w.writerow(['election', 'election_name', 'date', 'type', 'country', 'level', 'code', 'name', 'party', 'europarty', 'votes', 'nuts3', 'source', 'lookup'])
                 meta = [f'ep{year}', f'European Parliament {year}', '2024-06-09' if year == '2024' else '2019-05-26', 'EP', cc, 'lau']
                 for row in rd:
                     code, name, nuts3 = row[0], row[1], row[2]
@@ -75,7 +76,7 @@ def main(src, raw):
                         if v <= 0:
                             continue
                         totals[(cc, c)] += v; national[cc] += v
-                        w.writerow(meta + [code, name, c, ep_cache[(cc, c)], int(v) if v.is_integer() else v, nuts3, SOURCE])
+                        w.writerow(meta + [code, name, c, ep_cache[(cc, c)], int(v) if v.is_integer() else v, nuts3, SOURCE, ep_cache[(cc, c, 'names')]])
             print(f'ep{year} {cc}: written')
         for (cc, c), v in totals.items():
             if not ep_cache[(cc, c)] and not ep_cache[(cc, c, 'known')] and v / national[cc] >= 0.01:
