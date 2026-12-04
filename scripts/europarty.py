@@ -14,15 +14,18 @@ import csv, os, re, unicodedata
 EUROPARTIES = {'PES', 'EPP', 'ALDE', 'EDP', 'EGP', 'EFA', 'PEL', 'ELA', 'ECR', 'Patriots.eu', 'ESN', 'Volt', 'PPEU',
                'ECPP', 'ECL', 'ECA', 'APF', 'DiEM25', 'Animal Politics EU'}
 ISO = {'EL': 'GR', 'UK': 'GB'}          # Eurostat codes -> the mastersheet's ISO codes
+# spelling variants in the sheet -> the names used for ideology colours
+IDEO_FIX = {'*': '', 'Regionalist': 'Regionalism', 'Libertarian': 'Libertarianism', 'Green': 'Green politics',
+            'Christian fundamentalist': 'Christian fundamentalism', 'National-conservatism': 'National conservatism'}
 HERE = os.path.dirname(os.path.abspath(__file__))
-_db = _ids = None
+_db = _ids = _ideo = _ideo_ids = None
 SOURCE = None
 
 # column names: live sheet export / local extract
 COLS = {'iso': ('ISO-2', 'iso'), 'native': ('Name (Native)', 'native'), 'english': ('Name (English)', 'english'),
         'abbr': ('Abbreviation', 'abbr'), 'id': ('Europe Elects Entity ID', 'id'),
         'europarty': ('Europarty Affiliation', 'europarty'), 'ep_start': ('Europarty Start', 'ep_start'),
-        'ep_end': ('Europarty End', 'ep_end')}
+        'ep_end': ('Europarty End', 'ep_end'), 'ideology': ('Ideological Orientation', 'ideology')}
 
 
 def norm(s):
@@ -51,10 +54,18 @@ def _rows():
 
 
 def _load():
-    global _db, _ids
+    global _db, _ids, _ideo, _ideo_ids
     if _db is None:
-        _db, _ids = {}, {}
+        _db, _ids, _ideo, _ideo_ids = {}, {}, {}, {}
         for r in _rows():
+            ideo = re.split(r'\s*[;,/]\s*', r.get('ideology') or '')[0].strip()     # first (main) orientation
+            ideo = IDEO_FIX.get(ideo, ideo)
+            if ideo:
+                if r['id']:
+                    _ideo_ids.setdefault(r['id'], ideo)
+                for k in (r['abbr'], r['native'], r['english']):
+                    if norm(k):
+                        _ideo.setdefault((r['iso'], norm(k)), ideo)
             ep = r['europarty'].split(';')[0].strip()
             ep = ep if ep in EUROPARTIES else ''
             entry = (ep, r['ep_start'], r['ep_end'])
@@ -100,6 +111,25 @@ def by_id(entity_id, year=None):
     _load()
     e = _ids.get(str(entity_id).strip())
     return None if e is None else _pick(e, year)
+
+
+def ideology(country, *names):
+    """Main ideological orientation of the first name the mastersheet knows (alliances: first member)."""
+    _load()
+    country = ISO.get(country, country)
+    for n in names:
+        if not n:
+            continue
+        for c in [n] + [p for p in re.split(r'\s*(?:[-/+–,;&]|\bet\b|\bund\b|\band\b|\bi\b|\bin\b)\s*', str(n)) if p]:
+            v = _ideo.get((country, norm(c)))
+            if v:
+                return v
+    return ''
+
+
+def ideology_by_id(entity_id):
+    _load()
+    return _ideo_ids.get(str(entity_id).strip(), '')
 
 
 def known(country, name):
