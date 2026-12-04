@@ -13,8 +13,11 @@
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Advent Pro',system-ui,sans-serif;font-size:16px}
 [hidden]{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:0 0 2px;letter-spacing:.02em;text-transform:uppercase}
 .sub{color:var(--muted);margin:0 0 12px;font-size:15px}
+.submit{margin-top:20px;padding:16px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.submit h2{font-size:17px;margin:0 0 4px}.submit p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.submit button{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:6px;padding:8px 14px;background:var(--navy);color:#fff;cursor:pointer}
+.submit iframe{width:100%;height:1100px;border:0;margin-top:8px}
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:10px}
 .ctl{display:flex;flex-direction:column;gap:3px;min-width:0}
 .ctl>span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -30,7 +33,9 @@ select{min-width:180px}
 .search li{padding:6px 8px;cursor:pointer;font-size:15px}
 .search li:hover,.search li[aria-selected=true]{background:#eef2fb}
 .search li small{color:var(--muted)}
-.stage{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.stage{position:relative;}
+#cv{position:absolute;left:0;top:0;pointer-events:none}
+.stage{background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
 #map{display:block;width:100%;height:clamp(420px,72vh,760px);background:var(--sea);touch-action:none;cursor:grab}
 #map:active{cursor:grabbing}
 .area{stroke:var(--line);stroke-width:.4;vector-effect:non-scaling-stroke}
@@ -41,7 +46,7 @@ select{min-width:180px}
 .cbn{fill:none;stroke:var(--cline);stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
 .zoom button{width:34px;height:34px;font:inherit;font-size:20px;font-weight:700;border:1px solid var(--rule);border-radius:6px;background:var(--surface);cursor:pointer;color:var(--fg)}
-.legend{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:14px;max-width:min(420px,calc(100% - 20px))}
+.legend{margin-top:8px;padding:2px 2px 0;font-size:14px}
 .legend b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .legend .items{display:flex;flex-wrap:wrap;gap:3px 10px}
 .legend .it{display:flex;align-items:center;gap:5px;white-space:nowrap}
@@ -74,17 +79,22 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <div class="wrap">
-  <h1>European Election Map</h1>
   <p class="sub" id="sub">Results by area, coloured by Europarty.</p>
 
   <div class="controls">
     <label class="ctl"><span>Election</span><select id="election"></select></label>
     <div class="ctl"><span>Level</span>
       <div class="seg" id="levels" role="group" aria-label="Administrative level">
-        <button data-l="0">Country</button><button data-l="1">NUTS 1</button><button data-l="2">NUTS 2</button><button data-l="3">NUTS 3</button><button data-l="district">District</button><button data-l="lau">Municipality</button>
+        <button data-l="0">National</button><button data-l="reg">Regional</button><button data-l="lau">Local</button><button data-l="1">NUTS 1</button><button data-l="2">NUTS 2</button><button data-l="3">NUTS 3</button><button data-l="district">Electoral district</button>
       </div>
     </div>
-    <label class="ctl"><span>Europarty</span><select id="party"><option value="">Strongest Europarty</option></select></label>
+    <div class="ctl"><span>Colour by</span>
+      <div class="seg" id="by" role="group" aria-label="Colour by"><button data-v="ep" aria-pressed="true">Europarty</button><button data-v="ideo" aria-pressed="false">Ideology</button></div>
+    </div>
+    <div class="ctl"><span>Leading</span>
+      <div class="seg" id="lead" role="group" aria-label="Which result leads"><button data-v="sum" aria-pressed="true" title="Add up all parties of the same Europarty or ideology">Sum</button><button data-v="party" aria-pressed="false" title="The single party with most votes">Single party</button></div>
+    </div>
+    <label class="ctl"><span id="partylbl">Europarty</span><select id="party"><option value="">Strongest Europarty</option></select></label>
     <div class="ctl search"><span>Find area</span>
       <input type="search" id="q" placeholder="Name or code" autocomplete="off" aria-autocomplete="list" aria-controls="qres">
       <ul id="qres" role="listbox" hidden></ul>
@@ -93,14 +103,22 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 
   <div class="stage">
     <svg id="map" role="img" aria-label="Map of election results in Europe"></svg>
+    <canvas id="cv" aria-hidden="true"></canvas>
     <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view" style="font-size:15px">⟲</button></div>
-    <div class="legend" id="legend" hidden></div>
     <div class="status" id="status">Loading…</div>
     <div class="tip" id="tip" hidden></div>
   </div>
 
+  <div class="legend" id="legend" hidden></div>
   <section class="panel" id="panel" hidden></section>
   <p class="note">Hover an area for its results, click to zoom in and see the full results. Boundaries: © EuroGeographics for the administrative boundaries (Eurostat GISCO, NUTS 2024<span id="launote"></span>). Results: <span id="src">Europe Elects</span>.</p>
+
+  <section class="submit" id="submit" hidden>
+    <h2>Have more results?</h2>
+    <p>Send us a link to official results, or a file (spreadsheet, CSV or PDF). We check every submission before it goes on the map.</p>
+    <button type="button" id="submitopen">Submit results</button>
+    <div id="submitform"></div>
+  </section>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -132,24 +150,186 @@ const EUROPARTIES = [
 const EP = Object.fromEntries(EUROPARTIES.map(([id, name, ideo, color], i) => [id, { id, name, ideo, color, i }]));
 const epOf = (id) => EP[id] || { id, name: id, ideo: '', color: '#5B6170', i: 99 };
 const epLabel = (id) => { const e = epOf(id); return id === '' ? 'No Europarty' : (e.ideo ? `${e.ideo} ${id === 'Patriots.eu' ? 'PfE' : id}` : id); };
-const LEVEL_NAMES = { 0: 'Country', 1: 'NUTS 1', 2: 'NUTS 2', 3: 'NUTS 3', district: 'Electoral district', lau: 'Municipality' };
-const TYPE_NAMES = { EP: 'European Parliament', national: 'National', presidential: 'Presidential', regional: 'Regional', local: 'Local' };
+// Ideologies (country-pages palette), left to right
+const IDEOLOGIES = [
+  ['Far-left', '#7c0000'], ['Left-wing', '#990000'], ['Animal rights', '#009076'], ['Green politics', '#009900'],
+  ['Pirate politics', '#9c36b8'], ['Centre-left', '#FF0000'], ['Regionalism', '#008080'], ['Eurofederalism', '#502379'],
+  ['Diverse left', '#C77B7B'], ['Liberalism', '#FFD700'], ['Centrism', '#fa8c00'], ['Diverse', '#8f8f8f'],
+  ['Agrarianism', '#90ee90'], ['Libertarianism', '#F2C300'], ['Diverse right', '#6F8FB8'], ['Centre-right', '#3399FF'],
+  ['Christian fundamentalism', '#a16585'], ['National conservatism', '#0000FF'], ['Monarchism', '#8A9099'],
+  ['Right-wing', '#000000'], ['Far-right', '#70463A'], ['Islamism', '#8A9099'],
+];
+const ikey = (s) => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+const IDEO = Object.fromEntries(IDEOLOGIES.map(([name, color], i) => [ikey(name), { name, color, i }]));
+const ideoOf = (id) => IDEO[ikey(id)] || (id ? { name: id, color: '#5B6170', i: 98 } : { name: 'Unknown', color: '#c9ccd1', i: 99 });
+// the grouping in use: Europarty or ideology
+const G = {
+  of: (id) => (state.by === 'ideo' ? ideoOf(id) : epOf(id)),
+  label: (id) => (state.by === 'ideo' ? ideoOf(id).name : epLabel(id)),
+  sums: (a) => (state.by === 'ideo' ? a.i || {} : a.e),
+  ofParty: (p) => (state.by === 'ideo' ? p[4] || '' : p[1]),
+  noun: () => (state.by === 'ideo' ? 'ideology' : 'Europarty'),
+};
+// the leading group of an area: largest sum, or the group of the largest single party
+function leadOf(a) {
+  if (state.lead === 'party') { const p = a.p?.[0]; return p ? G.ofParty(p) : null; }
+  const [w] = Object.entries(G.sums(a)).sort((x, y) => y[1] - x[1])[0] || [];
+  return w == null ? null : w;
+}
+// As on the social-media charts: a party without a Europarty is shown in stripes of its ideology colour.
+// Fills are plain colours or "s:<colour>" for stripes.
+function unaffiliatedIdeo(a) {
+  const p = state.lead === 'party' ? a.p?.[0] : (a.p || []).find((x) => x[1] === '');
+  return p && p[4] ? p[4] : null;
+}
+const STRIPE_BG = '#ffffff';
+const isStripe = (f) => typeof f === 'string' && f.startsWith('s:');
+const stripeCss = (c) => `repeating-linear-gradient(135deg, ${c} 0 3px, ${STRIPE_BG} 3px 5px)`;
+const swatch = (f) => (isStripe(f) ? `background:${stripeCss(f.slice(2))}` : `background:${f}`);
+const svgPatterns = new Map();
+function svgFill(f) {
+  if (!isStripe(f)) return f;
+  const c = f.slice(2);
+  if (!svgPatterns.has(c)) {
+    const id = `st${svgPatterns.size}`;
+    const pt = svg.select('defs').append('pattern').attr('id', id).attr('patternUnits', 'userSpaceOnUse')
+      .attr('width', 5).attr('height', 5).attr('patternTransform', 'rotate(45)');
+    pt.append('rect').attr('width', 5).attr('height', 5).attr('fill', STRIPE_BG);
+    pt.append('rect').attr('width', 3).attr('height', 5).attr('fill', c);
+    svgPatterns.set(c, id); stripeZoom(d3.zoomTransform(svg.node()).k);
+  }
+  return `url(#${svgPatterns.get(c)})`;
+}
+// stripes keep the same on-screen width at every zoom
+function stripeZoom(k) { svg.selectAll('defs pattern').attr('patternTransform', `scale(${1 / k}) rotate(45)`); }
+const cvPatterns = new Map();
+function canvasFill(ctx, f, k, dpr) {
+  if (!isStripe(f)) return f;
+  const c = f.slice(2);
+  let pt = cvPatterns.get(c);
+  if (!pt) {
+    const o = document.createElement('canvas'); o.width = o.height = 10;
+    const x = o.getContext('2d'); x.fillStyle = STRIPE_BG; x.fillRect(0, 0, 10, 10);
+    x.strokeStyle = c; x.lineWidth = 4.2;           // 45° stripes that tile seamlessly
+    for (const d of [-10, 0, 10]) { x.beginPath(); x.moveTo(d, 10); x.lineTo(d + 10, 0); x.stroke(); }
+    pt = ctx.createPattern(o, 'repeat'); cvPatterns.set(c, pt);
+  }
+  pt.setTransform(new DOMMatrix().scale(1 / k));    // stripes keep the same on-screen width at every zoom
+  return pt;
+}
+const LEVEL_NAMES = { 0: 'National', reg: 'Regional', lau: 'Local', 1: 'NUTS 1', 2: 'NUTS 2', 3: 'NUTS 3', district: 'Electoral district' };
+// "Regional": each country's own regions (those with elected councils), mapped to the matching NUTS level.
+// Countries not listed use NUTS 3; countries with a single NUTS 3 region (CY, LU, MT …) show as one area.
+const REGIONAL_NUTS = { AT: 2, BE: 1, DE: 1, DK: 2, EL: 2, ES: 2, FR: 1, IE: 2, IT: 2, NL: 2, PL: 2, PT: 2 };
+const TYPE_NAMES = { EP: 'European Parliament', national: 'National parliament', presidential: 'President / head of state', regional: 'Regional parliament', local: 'Local parliament' };
 const pct = (v) => (v == null ? '–' : `${v.toFixed(1)}%`);
 const fmt = d3.format(',');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const params = new URLSearchParams(location.search);
-const state = { elections: [], el: null, res: null, level: null, party: params.get('party') || '', sel: null };
+const state = { elections: [], el: null, res: null, level: null, party: params.get('party') || '', sel: null,
+  by: params.get('by') === 'ideology' ? 'ideo' : 'ep', lead: params.get('lead') === 'party' ? 'party' : 'sum' };
 const cache = { nuts: {}, lau: {}, district: {}, res: {} };
 
-const svg = d3.select('#map'), root = svg.append('g'), gBg = root.append('g'), gAreas = root.append('g'), gLines = root.append('g');
+const svg = d3.select('#map'); svg.append('defs'); const root = svg.append('g'), gBg = root.append('g'), gAreas = root.append('g'), gLines = root.append('g');
 const tip = document.getElementById('tip'), statusEl = document.getElementById('status');
 let path, W = 0, H = 0;
+
+// ---------- canvas layer for municipalities ----------
+// Tens of thousands of municipalities are too many for SVG: they are painted on a canvas instead. While
+// zooming, the last picture is stretched; the map is repainted (only what is in view) once zooming pauses.
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const pick = document.createElement('canvas'), pctx = pick.getContext('2d', { willReadFrequently: true });
+const snap = document.createElement('canvas');
+const C = { on: false, items: [], byId: new Map(), batches: [], dirty: true, borders: null, t: d3.zoomIdentity, snapT: null, timer: null };
+const DPR = () => Math.min(2, window.devicePixelRatio || 1);
+function canvasSize() {
+  const d = DPR();
+  for (const c of [cv, snap]) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
+  cv.style.width = `${W}px`; cv.style.height = `${H}px`;
+  pick.width = Math.round(W); pick.height = Math.round(H);
+}
+function canvasAdd(feats, lv, col) {
+  for (const f of feats) {
+    const id = f.properties.id;
+    if (C.byId.has(id)) continue;
+    const a = lv[id];
+    const item = { f, id, cc: id.slice(0, 2), p: new Path2D(path(f) || ''), b: path.bounds(f), fill: a ? (col(a) || '#e2e3e0') : '#e2e3e0' };
+    C.items.push(item); C.byId.set(id, item);
+  }
+  C.dirty = true;
+}
+function canvasRecolour(lv, col) { for (const it of C.items) { const a = lv[it.id]; it.fill = a ? (col(a) || '#e2e3e0') : '#e2e3e0'; } C.dirty = true; }
+function canvasClear() { C.items = []; C.byId = new Map(); C.batches = []; C.dirty = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); C.snapT = null; }
+// One combined shape per country and colour: a few hundred fills instead of tens of thousands.
+function rebatch() {
+  const m = new Map();
+  for (const it of C.items) {
+    const key = it.cc + '|' + it.fill;
+    let bt = m.get(key);
+    if (!bt) m.set(key, (bt = { fill: it.fill, p: new Path2D(), all: new Path2D(), b: [[Infinity, Infinity], [-Infinity, -Infinity]] }));
+    bt.p.addPath(it.p);
+    const b = bt.b; b[0][0] = Math.min(b[0][0], it.b[0][0]); b[0][1] = Math.min(b[0][1], it.b[0][1]); b[1][0] = Math.max(b[1][0], it.b[1][0]); b[1][1] = Math.max(b[1][1], it.b[1][1]);
+  }
+  C.batches = [...m.values()]; C.dirty = false;
+}
+function paint(target, t, scaleDpr) {
+  if (C.dirty) rebatch();
+  const c = target.getContext('2d'), k = t.k;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, target.width, target.height);
+  c.setTransform(scaleDpr * k, 0, 0, scaleDpr * k, scaleDpr * t.x, scaleDpr * t.y);
+  const x0 = -t.x / k, y0 = -t.y / k, x1 = (W - t.x) / k, y1 = (H - t.y) / k;
+  const inView = (b) => !(b[1][0] < x0 || b[0][0] > x1 || b[1][1] < y0 || b[0][1] > y1);
+  // when zoomed out, tiny municipalities are smaller than a pixel and anti-aliasing leaves pale gaps between them:
+  // a hairline in each area's own colour closes them
+  const seam = k < 3;
+  if (seam) { c.lineWidth = 1 / k; c.lineJoin = 'round'; }
+  for (const bt of C.batches) if (inView(bt.b)) { const f = canvasFill(c, bt.fill, k, scaleDpr); c.fillStyle = f; c.fill(bt.p); if (seam) { c.strokeStyle = f; c.stroke(bt.p); } }
+  if (k >= 3) {      // municipal outlines once zoomed in enough to see them
+    c.strokeStyle = '#ffffff'; c.lineWidth = 0.4 / k;
+    for (const bt of C.batches) if (inView(bt.b)) c.stroke(bt.p);
+  }
+  if (C.borders) { c.strokeStyle = '#5b616e'; c.lineWidth = 0.7 / k; c.stroke(C.borders); }
+  const s = state.sel && C.byId.get(state.sel);
+  if (s) { c.strokeStyle = '#14213d'; c.lineWidth = 2 / k; c.stroke(s.p); }
+}
+function canvasRender() {
+  if (!C.on) return;
+  paint(cv, C.t, DPR());
+  const sc = snap.getContext('2d'); sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, snap.width, snap.height); sc.drawImage(cv, 0, 0);
+  C.snapT = C.t;
+}
+function canvasZoom(t) {
+  C.t = t;
+  if (!C.on) return;
+  if (C.snapT) {      // quick: stretch the last picture
+    const d = DPR(), r = t.k / C.snapT.k;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(r, 0, 0, r, d * (t.x - C.snapT.x * r), d * (t.y - C.snapT.y * r));
+    ctx.drawImage(snap, 0, 0);
+  }
+  clearTimeout(C.timer); C.timer = setTimeout(canvasRender, 140);
+}
+// Which municipality is under the pointer: check the few whose bounding box contains it.
+function canvasHit(e) {
+  const r = svg.node().getBoundingClientRect(), t = C.t;
+  const x = (e.clientX - r.left - t.x) / t.k, y = (e.clientY - r.top - t.y) / t.k;
+  pctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = C.items.length - 1; i >= 0; i--) {
+    const it = C.items[i], b = it.b;
+    if (x < b[0][0] || x > b[1][0] || y < b[0][1] || y > b[1][1]) continue;
+    if (pctx.isPointInPath(it.p, x, y)) return it;
+  }
+  return null;
+}
+svg.on('mousemove.cv', (e) => { if (!C.on) return; const it = canvasHit(e); if (it) showTip(e, it.f); else hideTip(); })
+   .on('mouseleave.cv', () => { if (C.on) hideTip(); })
+   .on('click.cv', (e) => { if (!C.on || e.defaultPrevented) return; const it = canvasHit(e); if (it) { select(it.id); zoomTo(it.f); } });
 
 // ---------- geography ----------
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
 async function nuts(level) {
-  const l = level === 'lau' || level === 'district' ? 3 : level;
+  const l = level === 'lau' || level === 'district' || level === 'reg' ? 3 : level;
   if (!cache.nuts[l]) {
     const t = await getJSON(`geo/nuts/${l}.json`);
     cache.nuts[l] = { regions: topojson.feature(t, t.objects.nutsrg).features, others: topojson.feature(t, t.objects.cntrg).features,
@@ -184,10 +364,11 @@ function setupProjection(bbox) {
   // Data are already in the European LAEA projection (EPSG:3035): fit the main EU area, flip y.
   const focus = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[2500000, 1400000], [6400000, 5300000]] } };
   path = d3.geoPath(d3.geoIdentity().reflectY(true).fitExtent([[8, 8], [W - 8, H - 8]], focus));
+  canvasSize(); canvasClear();
 }
 
 // ---------- zoom ----------
-const zoom = d3.zoom().scaleExtent([1, 80]).on('zoom', (e) => { root.attr('transform', e.transform); hideTip(); });
+const zoom = d3.zoom().scaleExtent([1, 80]).on('zoom', (e) => { root.attr('transform', e.transform); stripeZoom(e.transform.k); canvasZoom(e.transform); hideTip(); });
 svg.call(zoom).on('dblclick.zoom', null);
 document.getElementById('zin').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.8);
 document.getElementById('zout').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.8);
@@ -209,15 +390,20 @@ function colourFn() {
   const lv = state.res?.levels?.[state.level] || {};
   if (!state.party && state.party !== '') return () => null;
   if (state.partyMode) {
-    const vals = Object.values(lv).map((a) => a.e[state.party] || 0);
+    const vals = Object.values(lv).map((a) => G.sums(a)[state.party] || 0);
     const max = Math.max(5, d3.max(vals) || 0);
     const top = Math.ceil(max / 5) * 5;
-    const bins = 6, ramp = rampFor(epOf(state.party).color);
+    const bins = 6, ramp = rampFor(G.of(state.party).color);
     scale = { top, bins, ramp, step: top / bins };
-    return (a) => { const v = a.e[state.party] || 0; const b = Math.min(bins - 1, Math.floor(v / (top / bins))); return ramp((b + 1) / bins); };
+    return (a) => { const v = G.sums(a)[state.party] || 0; const b = Math.min(bins - 1, Math.floor(v / (top / bins))); return ramp((b + 1) / bins); };
   }
   scale = null;
-  return (a) => { const [w] = Object.entries(a.e).sort((x, y) => y[1] - x[1])[0] || []; return w == null ? null : epOf(w).color; };
+  return (a) => {
+    const w = leadOf(a);
+    if (w == null) return null;
+    if (state.by === 'ep' && w === '') { const i = unaffiliatedIdeo(a); if (i) return 's:' + ideoOf(i).color; }
+    return G.of(w).color;
+  };
 }
 
 // ---------- drawing ----------
@@ -228,7 +414,42 @@ async function draw() {
   if (!path) setupProjection(g.bbox);
   let lv = state.res?.levels?.[lvl] || {};
   let feats;
-  if (lvl === 'lau' || lvl === 'district') {
+  const g0 = await nuts(0);
+  if (lvl === 'lau') {
+    // Municipalities: painted on the canvas, country by country as their files arrive (nearest to the view first).
+    C.on = true; canvasClear();
+    gAreas.selectAll('path').remove(); gLines.selectAll('path').remove();
+    gBg.selectAll('path').data([...g0.regions, ...g0.others.filter((f) => !/^XJ|^XA/.test(f.properties.id))], (d) => d.properties.id)
+      .join('path').attr('class', 'bg').attr('d', path);
+    C.borders = new Path2D(path(g0.borders) || '');
+    const ccs = el.lauCountries || [];
+    const t = C.t, cx = (W / 2 - t.x) / t.k, cy = (H / 2 - t.y) / t.k;
+    const centre = (cc) => { const f = g0.regions.find((r) => r.properties.id === cc); if (!f) return 1e9; const [x, y] = path.centroid(f); return (x - cx) ** 2 + (y - cy) ** 2; };
+    const order = [...ccs].sort((a, b) => centre(a) - centre(b));
+    const token = (C.token = {});
+    let done = 0;
+    statusEl.hidden = false; statusEl.textContent = `Loading municipalities… 0 of ${ccs.length} countries`;
+    const missing = [];
+    await Promise.all(order.map(async (cc) => {
+      const [feats] = await Promise.all([subGeo('lau', cc), subResults('lau', [cc])]);
+      if (C.token !== token) return;
+      if (!feats.length) missing.push(cc);
+      const lvNow = state.res.levels.lau || {};
+      canvasAdd(feats, lvNow, colourFn());
+      done += 1;
+      statusEl.textContent = `Loading municipalities… ${done} of ${ccs.length} countries`;
+      clearTimeout(C.timer); C.timer = setTimeout(canvasRender, 60);
+    }));
+    if (C.token !== token) return;
+    lv = state.res.levels.lau || {};
+    canvasRecolour(lv, colourFn()); canvasRender();
+    statusEl.hidden = !missing.length;
+    statusEl.textContent = missing.length ? `Municipal boundaries for ${missing.join(', ')} aren't available yet.` : '';
+    finishDraw(lv, g0);
+    return;
+  }
+  C.on = false; C.token = null; canvasClear();
+  if (lvl === 'district') {
     const ccs = el[lvl + 'Countries'] || [];
     await subResults(lvl, ccs);
     lv = state.res.levels[lvl] || {};
@@ -236,6 +457,20 @@ async function draw() {
     const missing = ccs.filter((c) => !cache[lvl][c].length);
     statusEl.hidden = !(missing.length && !feats.length);
     statusEl.textContent = missing.length ? `${lvl === 'lau' ? 'Municipal' : 'District'} boundaries for ${missing.join(', ')} aren't available yet.` : '';
+  } else if (lvl === 'reg') {
+    // Each country at its own regional NUTS level (falling back to the nearest level with results).
+    const geos = { 1: await nuts(1), 2: await nuts(2), 3: await nuts(3) };
+    const L = state.res.levels, merged = {};
+    feats = [];
+    for (const cc of el?.countries || []) {
+      const want = REGIONAL_NUTS[cc] || 3;
+      const lev = [want, 3, 2, 1].map(String).find((l) => L[l] && Object.values(L[l]).some((a) => a.c === cc));
+      if (!lev) continue;
+      for (const f of geos[lev].regions) if (f.properties.id.slice(0, 2) === cc) feats.push(f);
+      for (const [code, a] of Object.entries(L[lev])) if (a.c === cc) merged[code] = a;
+    }
+    state.res.levels.reg = lv = merged;
+    statusEl.hidden = true;
   } else {
     // Only the countries this election covers; the rest stays plain background.
     const ccs = new Set(el?.countries || []);
@@ -243,7 +478,6 @@ async function draw() {
     statusEl.hidden = true;
   }
   // Background: every NUTS country plus non-NUTS countries (UK, Ukraine, …) at country level.
-  const g0 = await nuts(0);
   const bgFeats = [...g0.regions, ...g0.others.filter((f) => !/^XJ|^XA/.test(f.properties.id))];
   gBg.selectAll('path').data(bgFeats, (d) => d.properties.id).join('path').attr('class', 'bg').attr('d', path);
   // At country level, non-NUTS countries (e.g. UK, UA, MD) can carry results too.
@@ -252,11 +486,16 @@ async function draw() {
   gAreas.selectAll('path').data(feats, (d) => d.properties.id).join('path')
     .attr('d', path)
     .attr('class', (d) => 'area' + (lv[d.properties.id] ? '' : ' nodata') + (state.sel === d.properties.id ? ' sel' : ''))
-    .attr('fill', (d) => { const a = lv[d.properties.id]; return a ? (col(a) || 'var(--nodata)') : null; })
+    .attr('fill', (d) => { const a = lv[d.properties.id]; return a ? svgFill(col(a) || 'var(--nodata)') : null; })
     .on('mousemove', (e, d) => showTip(e, d))
     .on('mouseleave', hideTip)
     .on('click', (e, d) => { select(d.properties.id); zoomTo(d); });
   gLines.selectAll('path').data([g0.borders]).join('path').attr('class', 'cbn').attr('d', path);
+  finishDraw(lv, g0);
+}
+
+function finishDraw(lv, g0) {
+  const el = state.el;
   // Elections in a few countries open zoomed in on them; Europe-wide ones show the whole continent.
   if (state.autoZoom) {
     state.autoZoom = false;
@@ -271,7 +510,7 @@ async function draw() {
     }
   }
   drawLegend(lv);
-  if (!Object.keys(lv).length && state.el) { statusEl.hidden = false; statusEl.textContent = `No ${LEVEL_NAMES[lvl]} results for this election yet.`; }
+  if (!Object.keys(lv).length && state.el) { statusEl.hidden = false; statusEl.textContent = `No ${LEVEL_NAMES[state.level]} results for this election yet.`; }
   postHeight();
 }
 
@@ -282,20 +521,32 @@ function drawLegend(lv) {
   if (state.partyMode && scale) {
     const stops = d3.range(scale.bins).map((b) => `<span style="background:${scale.ramp((b + 1) / scale.bins)}"></span>`).join('');
     const labels = d3.range(scale.bins + 1).filter((i) => i % 2 === 0 || scale.bins <= 4).map((i) => `<span>${Math.round(i * scale.step)}%</span>`).join('');
-    el.innerHTML = `<b>${esc(epLabel(state.party))} · vote share</b><div class="ramp">${stops}</div><div class="rampl">${labels}</div>`;
+    el.innerHTML = `<b>${esc(G.label(state.party))} · vote share</b><div class="ramp">${stops}</div><div class="rampl">${labels}</div>`;
     return;
   }
-  const winners = new Set(Object.values(lv).map((a) => (Object.entries(a.e).sort((x, y) => y[1] - x[1])[0] || [])[0]).filter((x) => x != null));
-  const items = [...winners].sort((a, b) => epOf(a).i - epOf(b).i)
-    .map((id) => `<span class="it"><span class="sw" style="background:${epOf(id).color}"></span>${esc(epLabel(id))}</span>`).join('');
-  el.innerHTML = `<b>Strongest Europarty</b><div class="items">${items}</div>`;
+  const col = colourFn(), seen = new Map();
+  for (const a of Object.values(lv)) {
+    const w = leadOf(a); if (w == null) continue;
+    const f = col(a), key = w + '|' + f;
+    if (!seen.has(key)) seen.set(key, { w, f, ideo: isStripe(f) ? unaffiliatedIdeo(a) : null });
+  }
+  const items = [...seen.values()]
+    .sort((a, b) => G.of(a.w).i - G.of(b.w).i || (a.ideo ? ideoOf(a.ideo).i : -1) - (b.ideo ? ideoOf(b.ideo).i : -1))
+    .map((x) => `<span class="it"><span class="sw" style="${swatch(x.f)}"></span>${esc(G.label(x.w))}${x.ideo ? ` · ${esc(ideoOf(x.ideo).name)}` : ''}</span>`).join('');
+  el.innerHTML = `<b>${esc(leadTitle())}</b><div class="items">${items}</div>`;
+}
+
+function leadTitle() {
+  return state.lead === 'party' ? `${G.noun()[0].toUpperCase() + G.noun().slice(1)} of the strongest party` : `Strongest ${G.noun()}`;
 }
 
 // ---------- tooltip & panel ----------
 function areaOf(id) { return state.res?.levels?.[state.level]?.[id]; }
 function epRows(a, n) {
-  return Object.entries(a.e).sort((x, y) => y[1] - x[1]).slice(0, n)
-    .map(([id, v]) => `<div class="row"><span class="sw" style="background:${epOf(id).color}"></span><span>${esc(epLabel(id))}</span><span>${pct(v)}</span></div>`).join('');
+  if (state.lead === 'party' && !state.partyMode)      // single parties, marked with their Europarty / ideology colour
+    return (a.p || []).slice(0, n).map((p) => `<div class="row"><span class="sw" style="background:${G.of(G.ofParty(p)).color}"></span><span>${esc(p[0])}</span><span>${pct(p[2])}</span></div>`).join('');
+  return Object.entries(G.sums(a)).sort((x, y) => y[1] - x[1]).slice(0, n)
+    .map(([id, v]) => `<div class="row"><span class="sw" style="background:${G.of(id).color}"></span><span>${esc(G.label(id))}</span><span>${pct(v)}</span></div>`).join('');
 }
 function showTip(e, d) {
   const a = areaOf(d.properties.id);
@@ -314,18 +565,19 @@ function hideTip() { tip.hidden = true; }
 function select(id) {
   state.sel = id;
   gAreas.selectAll('path').classed('sel', (d) => d.properties.id === id);
+  if (C.on) canvasRender();
   const a = areaOf(id), panel = document.getElementById('panel');
   if (!a) { panel.hidden = true; postHeight(); return; }
-  const f = gAreas.selectAll('path').data().find((d) => d.properties.id === id);
+  const f = C.on ? C.byId.get(id)?.f : gAreas.selectAll('path').data().find((d) => d.properties.id === id);
   const name = a.n && a.n !== id ? a.n : f?.properties.na || id;
-  const eps = Object.entries(a.e).sort((x, y) => y[1] - x[1]);
+  const eps = Object.entries(G.sums(a)).sort((x, y) => y[1] - x[1]);
   const max = eps[0]?.[1] || 1;
   const hasVotes = a.p.some((p) => p.length > 3);
   panel.innerHTML = `<h2>${esc(name)}</h2><div class="meta">${esc(state.el.name)} · ${esc(LEVEL_NAMES[state.level])} ${esc(id)}${a.t ? ` · ${fmt(a.t)} votes` : ''}</div>
-    <div class="cols"><div><div class="ctl"><span>By Europarty</span></div><div class="bars">${eps.map(([ep, v]) =>
-      `<div class="bar"><span>${esc(epLabel(ep))}</span><span class="track"><span class="fill" style="display:block;width:${(100 * v / max).toFixed(1)}%;background:${epOf(ep).color}"></span></span><span class="v">${pct(v)}</span></div>`).join('')}</div></div>
-    <div><div class="ctl"><span>By party</span></div><table><thead><tr><th>Party</th><th>Europarty</th>${hasVotes ? '<th style="text-align:right">Votes</th>' : ''}<th style="text-align:right">%</th></tr></thead><tbody>${a.p.map((p) =>
-      `<tr><td>${esc(p[0])}</td><td>${esc(p[1] === '' ? '–' : p[1] === 'Patriots.eu' ? 'PfE' : p[1])}</td>${hasVotes ? `<td class="n">${p[3] != null ? fmt(p[3]) : ''}</td>` : ''}<td class="n">${pct(p[2])}</td></tr>`).join('')}</tbody></table></div></div>`;
+    <div class="cols"><div><div class="ctl"><span>By ${esc(G.noun())}</span></div><div class="bars">${eps.map(([ep, v]) =>
+      `<div class="bar"><span>${esc(G.label(ep))}</span><span class="track"><span class="fill" style="display:block;width:${(100 * v / max).toFixed(1)}%;background:${G.of(ep).color}"></span></span><span class="v">${pct(v)}</span></div>`).join('')}</div></div>
+    <div><div class="ctl"><span>By party</span></div><table><thead><tr><th>Party</th><th>${state.by === 'ideo' ? 'Ideology' : 'Europarty'}</th>${hasVotes ? '<th style="text-align:right">Votes</th>' : ''}<th style="text-align:right">%</th></tr></thead><tbody>${a.p.map((p) =>
+      `<tr><td>${esc(p[0])}</td><td>${esc(state.by === 'ideo' ? (p[4] ? ideoOf(p[4]).name : '–') : p[1] === '' ? '–' : p[1] === 'Patriots.eu' ? 'PfE' : p[1])}</td>${hasVotes ? `<td class="n">${p[3] != null ? fmt(p[3]) : ''}</td>` : ''}<td class="n">${pct(p[2])}</td></tr>`).join('')}</tbody></table></div></div>`;
   panel.hidden = false;
   postHeight();
 }
@@ -335,7 +587,7 @@ const q = document.getElementById('q'), qres = document.getElementById('qres');
 q.addEventListener('input', () => {
   const s = q.value.trim().toLowerCase(); qres.innerHTML = '';
   if (s.length < 2) { qres.hidden = true; return; }
-  const feats = gAreas.selectAll('path').data();
+  const feats = C.on ? C.items.map((it) => it.f) : gAreas.selectAll('path').data();
   const hits = feats.map((d) => ({ d, name: areaOf(d.properties.id)?.n || d.properties.na || d.properties.id }))
     .filter((x) => x.name.toLowerCase().includes(s) || x.d.properties.id.toLowerCase().startsWith(s)).slice(0, 12);
   qres.innerHTML = hits.map((x, i) => `<li role="option" data-i="${i}">${esc(x.name)} <small>${esc(x.d.properties.id)}</small></li>`).join('') || '<li><small>No match at this level</small></li>';
@@ -349,16 +601,18 @@ document.addEventListener('click', (e) => { if (!e.target.closest('.search')) qr
 function fillParties() {
   const sel = document.getElementById('party');
   const present = new Set();
-  Object.values(state.res?.levels || {}).forEach((lv) => Object.values(lv).forEach((a) => Object.keys(a.e).forEach((k) => present.add(k))));
-  const opts = [...present].sort((a, b) => epOf(a).i - epOf(b).i);
-  sel.innerHTML = '<option value="__win">Strongest Europarty</option>' + opts.map((id) => `<option value="${esc(id)}">${esc(epLabel(id))}</option>`).join('');
+  Object.values(state.res?.levels || {}).forEach((lv) => Object.values(lv).forEach((a) => Object.keys(G.sums(a)).forEach((k) => present.add(k))));
+  const opts = [...present].sort((a, b) => G.of(a).i - G.of(b).i);
+  document.getElementById('partylbl').textContent = state.by === 'ideo' ? 'Ideology' : 'Europarty';
+  sel.innerHTML = `<option value="__win">${esc(leadTitle())}</option>` + opts.map((id) => `<option value="${esc(id)}">${esc(G.label(id))}</option>`).join('');
   const want = state.partyMode && present.has(state.party) ? state.party : '__win';
   sel.value = want; state.partyMode = want !== '__win'; if (!state.partyMode) state.party = '';
 }
 function fillLevels() {
   const avail = new Set(state.el?.levels || []);
+  if (['1', '2', '3'].some((l) => avail.has(l))) avail.add('reg');
   document.querySelectorAll('#levels button').forEach((b) => { b.disabled = !avail.has(b.dataset.l); });
-  if (!avail.has(state.level)) state.level = ['3', '2', '1', '0', 'district', 'lau'].find((l) => avail.has(l)) || '0';
+  if (!avail.has(state.level)) state.level = ['reg', '0', 'district', 'lau'].find((l) => avail.has(l)) || '0';
   if (params.get('level') && avail.has(params.get('level')) && !state._lvlSet) { state.level = params.get('level'); }
   state._lvlSet = true;
   document.querySelectorAll('#levels button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === state.level)));
@@ -367,7 +621,7 @@ async function loadElection(id) {
   state.el = state.elections.find((e) => e.id === id);
   if (!state.el) return;
   state.res = cache.res[id] || (cache.res[id] = await getJSON(`data/results/${encodeURIComponent(id)}.json`));
-  document.getElementById('sub').textContent = `${state.el.name}${state.el.date ? ` · ${new Date(state.el.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''} · ${TYPE_NAMES[state.el.type] || state.el.type} election`;
+  document.getElementById('sub').textContent = `${state.el.name}${state.el.date ? ` · ${new Date(state.el.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}`;
   state.sel = null; document.getElementById('panel').hidden = true;
   state.autoZoom = true;
   fillLevels(); fillParties();
@@ -378,12 +632,36 @@ async function loadElection(id) {
 }
 document.getElementById('election').onchange = (e) => loadElection(e.target.value);
 document.getElementById('party').onchange = (e) => { state.partyMode = e.target.value !== '__win'; state.party = state.partyMode ? e.target.value : ''; draw(); };
+function setToggle(group, key) {
+  document.querySelectorAll(`#${group} button`).forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.v === state[key]));
+    b.onclick = () => {
+      if (state[key] === b.dataset.v) return;
+      if (key === 'by') { state.partyMode = false; state.party = ''; }      // a Europarty is not an ideology
+      state[key] = b.dataset.v; setToggle(group, key); fillParties(); draw();
+      if (state.sel) select(state.sel);
+    };
+  });
+}
+setToggle('by', 'by'); setToggle('lead', 'lead');
 document.querySelectorAll('#levels button').forEach((b) => b.onclick = () => {
   if (b.disabled) return;
   state.level = b.dataset.l; state.sel = null; document.getElementById('panel').hidden = true; q.value = '';
   document.querySelectorAll('#levels button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   fillParties(); draw();
 });
+
+// ---------- "submit more results": a Google Form, loaded only when asked for ----------
+// Paste the form's embed link here (Google Forms → Send → <> → the src="…" address, ending in viewform?embedded=true).
+const SUBMIT_FORM = '';
+if (SUBMIT_FORM) {
+  document.getElementById('submit').hidden = false;
+  document.getElementById('submitopen').onclick = (e) => {
+    e.target.hidden = true;
+    document.getElementById('submitform').innerHTML = `<iframe src="${esc(SUBMIT_FORM)}" title="Submit election results" loading="lazy"></iframe>`;
+    postHeight();
+  };
+}
 
 // ---------- embedding: tell the parent page how tall this page is ----------
 function postHeight() { try { parent.postMessage({ height: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
