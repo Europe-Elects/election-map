@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>European Election Map – Europe Elects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f8f6;--surface:#fff;--fg:#14213d;--muted:#5b616e;--rule:#e3e3de;--navy:#003399;--yellow:#ffcc00;
+  --land:#ededea;--nodata:#e2e3e0;--sea:#f8f8f6;--line:#ffffff;--cline:#5b616e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Advent Pro',system-ui,sans-serif;font-size:16px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 2px;letter-spacing:.02em;text-transform:uppercase}
+.sub{color:var(--muted);margin:0 0 12px;font-size:15px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:10px}
+.ctl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ctl>span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+select,input[type=search]{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--fg);max-width:100%}
+select{min-width:180px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:15px;font-weight:600;border:0;border-right:1px solid var(--rule);background:none;padding:6px 10px;cursor:pointer;color:var(--fg)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg button:disabled{color:#b9bcc4;cursor:not-allowed}
+.search{position:relative}
+.search ul{position:absolute;z-index:20;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--rule);border-radius:6px;max-height:240px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.search li{padding:6px 8px;cursor:pointer;font-size:15px}
+.search li:hover,.search li[aria-selected=true]{background:#eef2fb}
+.search li small{color:var(--muted)}
+.stage{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+#map{display:block;width:100%;height:clamp(420px,72vh,760px);background:var(--sea);touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+.area{stroke:var(--line);stroke-width:.4;vector-effect:non-scaling-stroke}
+.area.nodata{fill:var(--nodata)}
+.area:hover{stroke:var(--fg);stroke-width:1.4}
+.area.sel{stroke:var(--fg);stroke-width:2}
+.bg{fill:var(--land);stroke:#fff;stroke-width:.4;vector-effect:non-scaling-stroke}
+.cbn{fill:none;stroke:var(--cline);stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.zoom button{width:34px;height:34px;font:inherit;font-size:20px;font-weight:700;border:1px solid var(--rule);border-radius:6px;background:var(--surface);cursor:pointer;color:var(--fg)}
+.legend{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:14px;max-width:min(420px,calc(100% - 20px))}
+.legend b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.legend .items{display:flex;flex-wrap:wrap;gap:3px 10px}
+.legend .it{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.legend .sw{width:12px;height:12px;border-radius:2px;flex:none}
+.ramp{display:flex;align-items:stretch;height:12px;border-radius:2px;overflow:hidden;width:min(300px,70vw)}
+.ramp span{flex:1}
+.rampl{display:flex;justify-content:space-between;width:min(300px,70vw);font-size:12px;color:var(--muted);margin-top:2px}
+.status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:var(--muted);font-size:18px;text-align:center;padding:20px}
+.tip{position:absolute;z-index:30;pointer-events:none;background:#14213d;color:#fff;border-radius:6px;padding:8px 10px;font-size:14px;min-width:200px;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.tip h3{margin:0 0 4px;font-size:16px}
+.tip .meta{color:#c8cfdd;font-size:12px;margin-bottom:6px}
+.row{display:grid;grid-template-columns:10px 1fr auto;gap:6px;align-items:center;line-height:1.35}
+.row .sw{width:10px;height:10px;border-radius:2px}
+.panel{margin-top:12px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.panel h2{font-size:18px;margin:0 0 2px}
+.panel .meta{color:var(--muted);font-size:14px;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.bars .bar{display:grid;grid-template-columns:minmax(90px,170px) 1fr 52px;gap:8px;align-items:center;margin:3px 0;font-size:15px}
+.bars .track{height:12px;background:#f0f0ec;border-radius:2px;overflow:hidden}
+.bars .fill{height:100%;border-radius:0 2px 2px 0}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--rule)}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:13px;margin-top:10px}
+@media (max-width:600px){.wrap{padding:12px}select{min-width:0;width:100%}.ctl{flex:1 1 100%}.seg button{padding:6px 8px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>European Election Map</h1>
+  <p class="sub" id="sub">Results by area, coloured by Europarty.</p>
+
+  <div class="controls">
+    <label class="ctl"><span>Election</span><select id="election"></select></label>
+    <div class="ctl"><span>Level</span>
+      <div class="seg" id="levels" role="group" aria-label="Administrative level">
+        <button data-l="0">Country</button><button data-l="1">NUTS 1</button><button data-l="2">NUTS 2</button><button data-l="3">NUTS 3</button><button data-l="lau">Municipality</button>
+      </div>
+    </div>
+    <label class="ctl"><span>Europarty</span><select id="party"><option value="">Strongest Europarty</option></select></label>
+    <div class="ctl search"><span>Find area</span>
+      <input type="search" id="q" placeholder="Name or code" autocomplete="off" aria-autocomplete="list" aria-controls="qres">
+      <ul id="qres" role="listbox" hidden></ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <svg id="map" role="img" aria-label="Map of election results in Europe"></svg>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view" style="font-size:15px">⟲</button></div>
+    <div class="legend" id="legend" hidden></div>
+    <div class="status" id="status">Loading…</div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+
+  <section class="panel" id="panel" hidden></section>
+  <p class="note">Hover an area for its results, click to zoom in and see the full results. Boundaries: © EuroGeographics for the administrative boundaries (Eurostat GISCO, NUTS 2024<span id="launote"></span>). Results: Europe Elects.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+// Europarties, left to right, with the colours used across Europe Elects.
+const EUROPARTIES = [
+  ['ECL', 'ECL', 'Far-left', '#7c0000'],
+  ['PEL', 'Party of the European Left', 'Left-wing', '#990000'],
+  ['ELA', 'European Left Alliance', 'Left-wing', '#fb1d79'],
+  ['Animal Politics EU', 'Animal Politics EU', 'Animal rights', '#009076'],
+  ['EGP', 'European Green Party', 'Green', '#009900'],
+  ['EFA', 'European Free Alliance', 'Regionalist', '#008080'],
+  ['PPEU', 'European Pirate Party', 'Pirate', '#9c36b8'],
+  ['Volt', 'Volt Europa', 'Pro-European', '#502379'],
+  ['PES', 'Party of European Socialists', 'Centre-left', '#FF0000'],
+  ['EDP', 'European Democratic Party', 'Centrist', '#fa8c00'],
+  ['ALDE', 'ALDE Party', 'Liberal', '#FFD700'],
+  ['EPP', "European People's Party", 'Centre-right', '#3399FF'],
+  ['ECPP', 'European Christian Political Party', 'Christian-democratic', '#a16585'],
+  ['ECR', 'European Conservatives and Reformists', 'National-conservative', '#0000FF'],
+  ['Patriots.eu', 'Patriots.eu', 'Right-wing', '#000000'],
+  ['ESN', 'Europe of Sovereign Nations', 'Far-right', '#70463A'],
+  ['', 'No Europarty', '', '#8A9099'],
+];
+const EP = Object.fromEntries(EUROPARTIES.map(([id, name, ideo, color], i) => [id, { id, name, ideo, color, i }]));
+const epOf = (id) => EP[id] || { id, name: id, ideo: '', color: '#5B6170', i: 99 };
+const epLabel = (id) => { const e = epOf(id); return id === '' ? 'No Europarty' : (e.ideo ? `${e.ideo} ${id === 'Patriots.eu' ? 'PfE' : id}` : id); };
+const LEVEL_NAMES = { 0: 'Country', 1: 'NUTS 1', 2: 'NUTS 2', 3: 'NUTS 3', lau: 'Municipality' };
+const TYPE_NAMES = { EP: 'European Parliament', national: 'National', regional: 'Regional', local: 'Local' };
+const pct = (v) => (v == null ? '–' : `${v.toFixed(1)}%`);
+const fmt = d3.format(',');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const params = new URLSearchParams(location.search);
+const state = { elections: [], el: null, res: null, level: null, party: params.get('party') || '', sel: null };
+const cache = { nuts: {}, lau: {}, res: {} };
+
+const svg = d3.select('#map'), root = svg.append('g'), gBg = root.append('g'), gAreas = root.append('g'), gLines = root.append('g');
+const tip = document.getElementById('tip'), statusEl = document.getElementById('status');
+let path, W = 0, H = 0;
+
+// ---------- geography ----------
+const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
+async function nuts(level) {
+  const l = level === 'lau' ? 3 : level;
+  if (!cache.nuts[l]) {
+    const t = await getJSON(`geo/nuts/${l}.json`);
+    cache.nuts[l] = { regions: topojson.feature(t, t.objects.nutsrg).features, others: topojson.feature(t, t.objects.cntrg).features,
+      borders: topojson.feature(t, t.objects.cntbn), nutsBorders: topojson.feature(t, t.objects.nutsbn), bbox: t.bbox };
+  }
+  return cache.nuts[l];
+}
+async function lau(cc) {
+  if (!(cc in cache.lau)) {
+    try { const t = await getJSON(`geo/lau/${cc}.json`); cache.lau[cc] = topojson.feature(t, t.objects.lau || Object.values(t.objects)[0]).features; }
+    catch (e) { console.warn('No municipal boundaries for', cc, e.message); cache.lau[cc] = []; }
+  }
+  return cache.lau[cc];
+}
+
+function setupProjection(bbox) {
+  const r = svg.node().getBoundingClientRect(); W = r.width; H = r.height;
+  svg.attr('viewBox', `0 0 ${W} ${H}`);
+  // Data are already in the European LAEA projection (EPSG:3035): fit the main EU area, flip y.
+  const focus = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[2500000, 1400000], [6400000, 5300000]] } };
+  path = d3.geoPath(d3.geoIdentity().reflectY(true).fitExtent([[8, 8], [W - 8, H - 8]], focus));
+}
+
+// ---------- zoom ----------
+const zoom = d3.zoom().scaleExtent([1, 80]).on('zoom', (e) => { root.attr('transform', e.transform); hideTip(); });
+svg.call(zoom).on('dblclick.zoom', null);
+document.getElementById('zin').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.8);
+document.getElementById('zout').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.8);
+document.getElementById('zreset').onclick = () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity);
+function zoomTo(f) {
+  const [[x0, y0], [x1, y1]] = path.bounds(f);
+  const k = Math.min(state.level === "lau" ? 40 : 14, 0.55 / Math.max((x1 - x0) / W, (y1 - y0) / H));
+  svg.transition().duration(650).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+}
+
+// ---------- colours ----------
+function rampFor(color) {
+  const c = d3.lab(color);
+  const end = c.l > 70 ? d3.lab(c.l - 25, c.a, c.b) : c;   // light colours (yellow) get a darker top end
+  return d3.interpolateLab('#f3f3ef', end.formatHex());
+}
+let scale = null;
+function colourFn() {
+  const lv = state.res?.levels?.[state.level] || {};
+  if (!state.party && state.party !== '') return () => null;
+  if (state.partyMode) {
+    const vals = Object.values(lv).map((a) => a.e[state.party] || 0);
+    const max = Math.max(5, d3.max(vals) || 0);
+    const top = Math.ceil(max / 5) * 5;
+    const bins = 6, ramp = rampFor(epOf(state.party).color);
+    scale = { top, bins, ramp, step: top / bins };
+    return (a) => { const v = a.e[state.party] || 0; const b = Math.min(bins - 1, Math.floor(v / (top / bins))); return ramp((b + 1) / bins); };
+  }
+  scale = null;
+  return (a) => { const [w] = Object.entries(a.e).sort((x, y) => y[1] - x[1])[0] || []; return w == null ? null : epOf(w).color; };
+}
+
+// ---------- drawing ----------
+async function draw() {
+  const lvl = state.level, el = state.el;
+  hideTip();
+  const g = await nuts(lvl);
+  if (!path) setupProjection(g.bbox);
+  const lv = state.res?.levels?.[lvl] || {};
+  let feats;
+  if (lvl === 'lau') {
+    const ccs = el.lauCountries || [];
+    feats = (await Promise.all(ccs.map(lau))).flat();
+    const missing = ccs.filter((c) => !cache.lau[c].length);
+    statusEl.hidden = !(missing.length && !feats.length);
+    statusEl.textContent = missing.length ? `Municipal boundaries for ${missing.join(', ')} aren't built yet.` : '';
+  } else {
+    // Only the countries this election covers; the rest stays plain background.
+    const ccs = new Set(el?.countries || []);
+    feats = g.regions.filter((f) => ccs.has(f.properties.id.slice(0, 2)));
+    statusEl.hidden = true;
+  }
+  // Background: every NUTS country plus non-NUTS countries (UK, Ukraine, …) at country level.
+  const g0 = await nuts(0);
+  const bgFeats = [...g0.regions, ...g0.others.filter((f) => !/^XJ|^XA/.test(f.properties.id))];
+  gBg.selectAll('path').data(bgFeats, (d) => d.properties.id).join('path').attr('class', 'bg').attr('d', path);
+  // At country level, non-NUTS countries (e.g. UK, UA, MD) can carry results too.
+  if (lvl === '0') feats = [...feats, ...g0.others.filter((f) => lv[f.properties.id])];
+  const col = colourFn();
+  gAreas.selectAll('path').data(feats, (d) => d.properties.id).join('path')
+    .attr('d', path)
+    .attr('class', (d) => 'area' + (lv[d.properties.id] ? '' : ' nodata') + (state.sel === d.properties.id ? ' sel' : ''))
+    .attr('fill', (d) => { const a = lv[d.properties.id]; return a ? (col(a) || 'var(--nodata)') : null; })
+    .on('mousemove', (e, d) => showTip(e, d))
+    .on('mouseleave', hideTip)
+    .on('click', (e, d) => { select(d.properties.id); zoomTo(d); });
+  gLines.selectAll('path').data([g0.borders]).join('path').attr('class', 'cbn').attr('d', path);
+  drawLegend(lv);
+  if (!Object.keys(lv).length && state.el) { statusEl.hidden = false; statusEl.textContent = `No ${LEVEL_NAMES[lvl]} results for this election yet.`; }
+  postHeight();
+}
+
+function drawLegend(lv) {
+  const el = document.getElementById('legend');
+  if (!Object.keys(lv).length) { el.hidden = true; return; }
+  el.hidden = false;
+  if (state.partyMode && scale) {
+    const stops = d3.range(scale.bins).map((b) => `<span style="background:${scale.ramp((b + 1) / scale.bins)}"></span>`).join('');
+    const labels = d3.range(scale.bins + 1).filter((i) => i % 2 === 0 || scale.bins <= 4).map((i) => `<span>${Math.round(i * scale.step)}%</span>`).join('');
+    el.innerHTML = `<b>${esc(epLabel(state.party))} · vote share</b><div class="ramp">${stops}</div><div class="rampl">${labels}</div>`;
+    return;
+  }
+  const winners = new Set(Object.values(lv).map((a) => (Object.entries(a.e).sort((x, y) => y[1] - x[1])[0] || [])[0]).filter((x) => x != null));
+  const items = [...winners].sort((a, b) => epOf(a).i - epOf(b).i)
+    .map((id) => `<span class="it"><span class="sw" style="background:${epOf(id).color}"></span>${esc(epLabel(id))}</span>`).join('');
+  el.innerHTML = `<b>Strongest Europarty</b><div class="items">${items}</div>`;
+}
+
+// ---------- tooltip & panel ----------
+function areaOf(id) { return state.res?.levels?.[state.level]?.[id]; }
+function epRows(a, n) {
+  return Object.entries(a.e).sort((x, y) => y[1] - x[1]).slice(0, n)
+    .map(([id, v]) => `<div class="row"><span class="sw" style="background:${epOf(id).color}"></span><span>${esc(epLabel(id))}</span><span>${pct(v)}</span></div>`).join('');
+}
+function showTip(e, d) {
+  const a = areaOf(d.properties.id);
+  const name = a?.n && a.n !== d.properties.id ? a.n : d.properties.na || d.properties.id;
+  tip.innerHTML = `<h3>${esc(name)}</h3><div class="meta">${esc(LEVEL_NAMES[state.level])} · ${esc(d.properties.id)}</div>` +
+    (a ? epRows(a, 6) : '<div class="meta">No results</div>');
+  tip.hidden = false;
+  const s = tip.parentElement.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = e.clientX - s.left + 14, y = e.clientY - s.top + 14;
+  if (x + tw > s.width - 6) x = e.clientX - s.left - tw - 14;
+  if (y + th > s.height - 6) y = Math.max(6, e.clientY - s.top - th - 14);
+  tip.style.left = `${x}px`; tip.style.top = `${y}px`;
+}
+function hideTip() { tip.hidden = true; }
+
+function select(id) {
+  state.sel = id;
+  gAreas.selectAll('path').classed('sel', (d) => d.properties.id === id);
+  const a = areaOf(id), panel = document.getElementById('panel');
+  if (!a) { panel.hidden = true; postHeight(); return; }
+  const f = gAreas.selectAll('path').data().find((d) => d.properties.id === id);
+  const name = a.n && a.n !== id ? a.n : f?.properties.na || id;
+  const eps = Object.entries(a.e).sort((x, y) => y[1] - x[1]);
+  const max = eps[0]?.[1] || 1;
+  const hasVotes = a.p.some((p) => p.length > 3);
+  panel.innerHTML = `<h2>${esc(name)}</h2><div class="meta">${esc(state.el.name)} · ${esc(LEVEL_NAMES[state.level])} ${esc(id)}${a.t ? ` · ${fmt(a.t)} votes` : ''}</div>
+    <div class="cols"><div><div class="ctl"><span>By Europarty</span></div><div class="bars">${eps.map(([ep, v]) =>
+      `<div class="bar"><span>${esc(epLabel(ep))}</span><span class="track"><span class="fill" style="display:block;width:${(100 * v / max).toFixed(1)}%;background:${epOf(ep).color}"></span></span><span class="v">${pct(v)}</span></div>`).join('')}</div></div>
+    <div><div class="ctl"><span>By party</span></div><table><thead><tr><th>Party</th><th>Europarty</th>${hasVotes ? '<th style="text-align:right">Votes</th>' : ''}<th style="text-align:right">%</th></tr></thead><tbody>${a.p.map((p) =>
+      `<tr><td>${esc(p[0])}</td><td>${esc(p[1] === '' ? '–' : p[1] === 'Patriots.eu' ? 'PfE' : p[1])}</td>${hasVotes ? `<td class="n">${p[3] != null ? fmt(p[3]) : ''}</td>` : ''}<td class="n">${pct(p[2])}</td></tr>`).join('')}</tbody></table></div></div>`;
+  panel.hidden = false;
+  postHeight();
+}
+
+// ---------- search ----------
+const q = document.getElementById('q'), qres = document.getElementById('qres');
+q.addEventListener('input', () => {
+  const s = q.value.trim().toLowerCase(); qres.innerHTML = '';
+  if (s.length < 2) { qres.hidden = true; return; }
+  const feats = gAreas.selectAll('path').data();
+  const hits = feats.map((d) => ({ d, name: areaOf(d.properties.id)?.n || d.properties.na || d.properties.id }))
+    .filter((x) => x.name.toLowerCase().includes(s) || x.d.properties.id.toLowerCase().startsWith(s)).slice(0, 12);
+  qres.innerHTML = hits.map((x, i) => `<li role="option" data-i="${i}">${esc(x.name)} <small>${esc(x.d.properties.id)}</small></li>`).join('') || '<li><small>No match at this level</small></li>';
+  qres.hidden = false;
+  qres.querySelectorAll('li[data-i]').forEach((li) => li.onclick = () => { const h = hits[+li.dataset.i]; qres.hidden = true; q.value = h.name; select(h.d.properties.id); zoomTo(h.d); });
+});
+q.addEventListener('keydown', (e) => { if (e.key === 'Enter') qres.querySelector('li[data-i]')?.click(); if (e.key === 'Escape') qres.hidden = true; });
+document.addEventListener('click', (e) => { if (!e.target.closest('.search')) qres.hidden = true; });
+
+// ---------- controls ----------
+function fillParties() {
+  const sel = document.getElementById('party');
+  const present = new Set();
+  Object.values(state.res?.levels || {}).forEach((lv) => Object.values(lv).forEach((a) => Object.keys(a.e).forEach((k) => present.add(k))));
+  const opts = [...present].sort((a, b) => epOf(a).i - epOf(b).i);
+  sel.innerHTML = '<option value="__win">Strongest Europarty</option>' + opts.map((id) => `<option value="${esc(id)}">${esc(epLabel(id))}</option>`).join('');
+  const want = state.partyMode && present.has(state.party) ? state.party : '__win';
+  sel.value = want; state.partyMode = want !== '__win'; if (!state.partyMode) state.party = '';
+}
+function fillLevels() {
+  const avail = new Set(state.el?.levels || []);
+  document.querySelectorAll('#levels button').forEach((b) => { b.disabled = !avail.has(b.dataset.l); });
+  if (!avail.has(state.level)) state.level = ['3', '2', '1', '0', 'lau'].find((l) => avail.has(l)) || '0';
+  if (params.get('level') && avail.has(params.get('level')) && !state._lvlSet) { state.level = params.get('level'); }
+  state._lvlSet = true;
+  document.querySelectorAll('#levels button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === state.level)));
+}
+async function loadElection(id) {
+  state.el = state.elections.find((e) => e.id === id);
+  if (!state.el) return;
+  state.res = cache.res[id] || (cache.res[id] = await getJSON(`data/results/${encodeURIComponent(id)}.json`));
+  document.getElementById('sub').textContent = `${state.el.name}${state.el.date ? ` · ${new Date(state.el.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''} · ${TYPE_NAMES[state.el.type] || state.el.type} election`;
+  state.sel = null; document.getElementById('panel').hidden = true;
+  fillLevels(); fillParties();
+  document.getElementById('launote').textContent = state.el.levels.includes('lau') ? '; LAU' : '';
+  await draw();
+}
+document.getElementById('election').onchange = (e) => loadElection(e.target.value);
+document.getElementById('party').onchange = (e) => { state.partyMode = e.target.value !== '__win'; state.party = state.partyMode ? e.target.value : ''; draw(); };
+document.querySelectorAll('#levels button').forEach((b) => b.onclick = () => {
+  if (b.disabled) return;
+  state.level = b.dataset.l; state.sel = null; document.getElementById('panel').hidden = true; q.value = '';
+  document.querySelectorAll('#levels button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  fillParties(); draw();
+});
+
+// ---------- embedding: tell the parent page how tall this page is ----------
+function postHeight() { try { parent.postMessage({ height: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
+new ResizeObserver(postHeight).observe(document.body);
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { path = null; draw(); }, 200); });
+
+// ---------- start ----------
+(async () => {
+  try { state.elections = await getJSON('data/elections.json'); } catch (e) { state.elections = []; }
+  const sel = document.getElementById('election');
+  if (!state.elections.length) {
+    sel.innerHTML = '<option>No elections yet</option>'; sel.disabled = true;
+    state.level = '0'; fillLevels(); await draw();
+    statusEl.hidden = false; statusEl.textContent = 'No results have been added yet.';
+    return;
+  }
+  const groups = d3.group(state.elections, (e) => e.type);
+  sel.innerHTML = ['EP', 'national', 'regional', 'local'].filter((t) => groups.has(t)).concat([...groups.keys()].filter((t) => !TYPE_NAMES[t]))
+    .map((t) => `<optgroup label="${esc(TYPE_NAMES[t] || t)}">${groups.get(t).map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('');
+  const start = params.get('election') && state.elections.some((e) => e.id === params.get('election')) ? params.get('election') : state.elections[0].id;
+  sel.value = start;
+  if (params.get('party')) { state.partyMode = true; state.party = params.get('party'); }
+  await loadElection(start);
+})();
+</script>
+</body>
+</html>

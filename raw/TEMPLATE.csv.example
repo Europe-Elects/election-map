@@ -1,0 +1,4 @@
+election,election_name,date,type,country,level,code,name,party,europarty,votes,share,nuts3
+ep2024,European Parliament 2024,2024-06-09,EP,DE,0,DE,Germany,CDU/CSU,EPP,,30.0,
+ep2024,European Parliament 2024,2024-06-09,EP,DE,3,DE212,"München, Kreisfreie Stadt",CSU,EPP,250000,,
+ep2024,European Parliament 2024,2024-06-09,EP,BE,lau,BE_21004,Bruxelles,PS,PES,12000,,BE100
