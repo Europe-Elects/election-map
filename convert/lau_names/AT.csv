@@ -1,0 +1,2188 @@
+code,name,nuts3
+10101,Eisenstadt,AT112
+10199,Wahlkarten - Eisenstadt Stadt,AT112
+10201,Rust,AT112
+10299,Wahlkarten - Rust Stadt,AT112
+10301,Breitenbrunn am Neusiedler See,AT112
+10302,Donnerskirchen,AT112
+10303,Großhöflein,AT112
+10304,Hornstein,AT112
+10305,Klingenbach,AT112
+10306,Leithaprodersdorf,AT112
+10307,Mörbisch am See,AT112
+10308,Müllendorf,AT112
+10309,Neufeld an der Leitha,AT112
+10310,Oggau am Neusiedler See,AT112
+10311,Oslip,AT112
+10312,Purbach am Neusiedler See,AT112
+10313,Sankt Margarethen im Burgenland,AT112
+10314,Schützen am Gebirge,AT112
+10315,Siegendorf,AT112
+10316,Steinbrunn,AT112
+10317,Trausdorf an der Wulka,AT112
+10318,Wimpassing an der Leitha,AT112
+10319,Wulkaprodersdorf,AT112
+10320,Loretto,AT112
+10321,Stotzing,AT112
+10322,Zillingtal,AT112
+10323,Zagersdorf,AT112
+10399,Wahlkarten - Eisenstadt - Umgebung,AT112
+10401,Bocksdorf,AT113
+10402,Burgauberg-Neudauberg,AT113
+10403,Eberau,AT113
+10404,Gerersdorf-Sulz,AT113
+10405,Güssing,AT113
+10406,Güttenbach,AT113
+10407,Heiligenbrunn,AT113
+10408,Kukmirn,AT113
+10409,Neuberg im Burgenland,AT113
+10410,Neustift bei Güssing,AT113
+10411,Olbendorf,AT113
+10412,Ollersdorf im Burgenland,AT113
+10413,Sankt Michael im Burgenland,AT113
+10414,Stegersbach,AT113
+10415,Stinatz,AT113
+10416,Strem,AT113
+10417,Tobaj,AT113
+10418,Hackerberg,AT113
+10419,Wörterberg,AT113
+10420,Großmürbisch,AT113
+10421,Inzenhof,AT113
+10422,Kleinmürbisch,AT113
+10423,Tschanigraben,AT113
+10424,Heugraben,AT113
+10425,Rohr im Burgenland,AT113
+10426,Bildein,AT113
+10427,Rauchwart,AT113
+10428,Moschendorf,AT113
+10499,Wahlkarten - Güssing,AT113
+10501,Deutsch Kaltenbrunn,AT113
+10502,Eltendorf,AT113
+10503,Heiligenkreuz im Lafnitztal,AT113
+10504,Jennersdorf,AT113
+10505,Minihof-Liebau,AT113
+10506,Mogersdorf,AT113
+10507,Neuhaus am Klausenbach,AT113
+10508,Rudersdorf,AT113
+10509,Sankt Martin an der Raab,AT113
+10510,Weichselbaum,AT113
+10511,Königsdorf,AT113
+10512,Mühlgraben,AT113
+10599,Wahlkarten - Jennersdorf,AT113
+10601,Draßburg,AT112
+10602,Forchtenstein,AT112
+10603,Hirm,AT112
+10604,Loipersbach im Burgenland,AT112
+10605,Marz,AT112
+10606,Mattersburg,AT112
+10607,Neudörfl,AT112
+10608,Pöttelsdorf,AT112
+10609,Pöttsching,AT112
+10610,Rohrbach bei Mattersburg,AT112
+10611,Bad Sauerbrunn,AT112
+10612,Schattendorf,AT112
+10613,Sieggraben,AT112
+10614,Sigleß,AT112
+10615,Wiesen,AT112
+10616,Antau,AT112
+10617,Baumgarten,AT112
+10618,Zemendorf-Stöttera,AT112
+10619,Krensdorf,AT112
+10699,Wahlkarten - Mattersburg,AT112
+10701,Andau,AT112
+10702,Apetlon,AT112
+10703,Bruckneudorf,AT112
+10704,Deutsch Jahrndorf,AT112
+10705,Frauenkirchen,AT112
+10706,Gattendorf,AT112
+10707,Gols,AT112
+10708,Halbturn,AT112
+10709,Illmitz,AT112
+10710,Jois,AT112
+10711,Kittsee,AT112
+10712,Mönchhof,AT112
+10713,Neusiedl am See,AT112
+10714,Nickelsdorf,AT112
+10715,Pama,AT112
+10716,Pamhagen,AT112
+10717,Parndorf,AT112
+10718,Podersdorf am See,AT112
+10719,Sankt Andrä am Zicksee,AT112
+10720,Tadten,AT112
+10721,Wallern im Burgenland,AT112
+10722,Weiden am See,AT112
+10723,Winden am See,AT112
+10724,Zurndorf,AT112
+10725,Neudorf,AT112
+10726,Potzneusiedl,AT112
+10727,Edelstal,AT112
+10799,Wahlkarten - Neusiedl am See,AT112
+10801,Deutschkreutz,AT111
+10802,Draßmarkt,AT111
+10803,Frankenau-Unterpullendorf,AT111
+10804,Großwarasdorf,AT111
+10805,Horitschon,AT111
+10806,Kaisersdorf,AT111
+10807,Kobersdorf,AT111
+10808,Lackenbach,AT111
+10809,Lockenhaus,AT111
+10810,Lutzmannsburg,AT111
+10811,Mannersdorf an der Rabnitz,AT111
+10812,Markt Sankt Martin,AT111
+10813,Neckenmarkt,AT111
+10814,Neutal,AT111
+10815,Nikitsch,AT111
+10816,Oberpullendorf,AT111
+10817,Pilgersdorf,AT111
+10818,Piringsdorf,AT111
+10819,Raiding,AT111
+10820,Ritzing,AT111
+10821,Steinberg-Dörfl,AT111
+10822,Stoob,AT111
+10823,Weppersdorf,AT111
+10824,Lackendorf,AT111
+10825,Unterfrauenhaid,AT111
+10826,Unterrabnitz-Schwendgraben,AT111
+10827,Weingraben,AT111
+10828,Oberloisdorf,AT111
+10899,Wahlkarten - Oberpullendorf,AT111
+10901,Bad Tatzmannsdorf,AT113
+10902,Bernstein,AT113
+10903,Deutsch Schützen-Eisenberg,AT113
+10904,Grafenschachen,AT113
+10905,Großpetersdorf,AT113
+10906,Hannersdorf,AT113
+10907,Kemeten,AT113
+10908,Kohfidisch,AT113
+10909,Litzelsdorf,AT113
+10910,Loipersdorf-Kitzladen,AT113
+10911,Mariasdorf,AT113
+10912,Markt Allhau,AT113
+10913,Markt Neuhodis,AT113
+10914,Mischendorf,AT113
+10915,Oberdorf im Burgenland,AT113
+10916,Oberschützen,AT113
+10917,Oberwart,AT113
+10918,Pinkafeld,AT113
+10919,Rechnitz,AT113
+10920,Riedlingsdorf,AT113
+10921,Rotenturm an der Pinka,AT113
+10922,Schachendorf,AT113
+10923,Stadtschlaining,AT113
+10924,Unterkohlstätten,AT113
+10925,Unterwart,AT113
+10926,Weiden bei Rechnitz,AT113
+10927,Wiesfleck,AT113
+10928,Wolfau,AT113
+10929,Neustift an der Lafnitz,AT113
+10930,Jabing,AT113
+10931,Badersdorf,AT113
+10932,Schandorf,AT113
+10999,Wahlkarten - Oberwart,AT113
+20101,Klagenfurt am Wörthersee,AT211
+20199,Wahlkarten - Klagenfurt Stadt,AT211
+20201,Villach,AT211
+20299,Wahlkarten - Villach Stadt,AT211
+20302,Dellach,AT212
+20305,Hermagor-Pressegger See,AT212
+20306,Kirchbach,AT212
+20307,Kötschach-Mauthen,AT212
+20316,St. Stefan im Gailtal,AT212
+20320,Gitschtal,AT212
+20321,Lesachtal,AT212
+20399,Wahlkarten - Hermagor,AT212
+20402,Ebenthal in Kärnten,AT211
+20403,Feistritz im Rosental,AT211
+20405,Ferlach,AT211
+20409,Grafenstein,AT211
+20412,Keutschach am See,AT211
+20414,Köttmannsdorf,AT211
+20415,Krumpendorf am Wörthersee,AT211
+20416,Ludmannsdorf,AT211
+20417,Maria Rain,AT211
+20418,Maria Saal,AT211
+20419,Maria Wörth,AT211
+20421,Moosburg,AT211
+20424,Pörtschach am Wörther See,AT211
+20425,Poggersdorf,AT211
+20428,St. Margareten im Rosental,AT211
+20432,Schiefling am Wörthersee,AT211
+20435,Techelsberg am Wörther See,AT211
+20441,Zell,AT211
+20442,Magdalensberg,AT211
+20499,Wahlkarten - Klagenfurt-Land,AT211
+20501,Althofen,AT213
+20502,Brückl,AT213
+20503,Deutsch-Griffen,AT213
+20504,Eberstein,AT213
+20505,Friesach,AT213
+20506,Glödnitz,AT213
+20508,Gurk,AT213
+20509,Guttaring,AT213
+20511,Hüttenberg,AT213
+20512,Kappel am Krappfeld,AT213
+20513,Klein St. Paul,AT213
+20515,Liebenfels,AT213
+20518,Metnitz,AT213
+20519,Micheldorf,AT213
+20520,Mölbling,AT213
+20523,St. Georgen am Längsee,AT213
+20527,Sankt Veit an der Glan,AT213
+20530,Straßburg,AT213
+20531,Weitensfeld im Gurktal,AT213
+20534,Frauenstein,AT213
+20599,Wahlkarten - Sankt Veit an der Glan,AT213
+20601,Bad Kleinkirchheim,AT212
+20602,Baldramsdorf,AT212
+20603,Berg im Drautal,AT212
+20604,Dellach im Drautal,AT212
+20605,Großkirchheim,AT212
+20607,Flattach,AT212
+20608,Gmünd in Kärnten,AT212
+20609,Greifenburg,AT212
+20610,Heiligenblut am Großglockner,AT212
+20611,Irschen,AT212
+20613,Kleblach-Lind,AT212
+20616,Lendorf,AT212
+20618,Mallnitz,AT212
+20619,Malta,AT212
+20620,Millstatt am See,AT212
+20622,Mörtschach,AT212
+20624,Mühldorf,AT212
+20625,Oberdrauburg,AT212
+20627,Obervellach,AT212
+20630,Radenthein,AT212
+20631,Rangersdorf,AT212
+20632,Rennweg am Katschberg,AT212
+20633,Sachsenburg,AT212
+20634,Seeboden am Millstätter See,AT212
+20635,Spittal an der Drau,AT212
+20636,Stall,AT212
+20637,Steinfeld,AT212
+20638,Trebesing,AT212
+20639,Weißensee,AT212
+20640,Winklern,AT212
+20642,Krems in Kärnten,AT212
+20643,Lurnfeld,AT212
+20644,Reißeck,AT212
+20699,Wahlkarten - Spittal an der Drau,AT212
+20701,Afritz am See,AT211
+20702,Arnoldstein,AT211
+20703,Arriach,AT211
+20705,Bad Bleiberg,AT211
+20707,Feistritz an der Gail,AT211
+20708,Feld am See,AT211
+20710,Ferndorf,AT211
+20711,Finkenstein am Faaker See,AT211
+20712,Fresach,AT211
+20713,Hohenthurn,AT211
+20719,Nötsch im Gailtal,AT211
+20720,Paternion,AT211
+20721,Rosegg,AT211
+20722,St. Jakob im Rosental,AT211
+20723,Stockenboi,AT211
+20724,Treffen am Ossiacher See,AT211
+20725,Velden am Wörther See,AT211
+20726,Weißenstein,AT211
+20727,Wernberg,AT211
+20799,Wahlkarten - Villach-Land,AT211
+20801,Bleiburg,AT213
+20802,Diex,AT213
+20803,Eberndorf,AT213
+20804,Eisenkappel-Vellach,AT213
+20805,Feistritz ob Bleiburg,AT213
+20806,Gallizien,AT213
+20807,Globasnitz,AT213
+20808,Griffen,AT213
+20810,Neuhaus,AT213
+20812,Ruden,AT213
+20813,St. Kanzian am Klopeiner See,AT213
+20815,Sittersdorf,AT213
+20817,Völkermarkt,AT213
+20899,Wahlkarten - Völkermarkt,AT213
+20901,Bad St. Leonhard im Lavanttal,AT213
+20905,Frantschach-St. Gertraud,AT213
+20909,Lavamünd,AT213
+20911,Preitenegg,AT213
+20912,Reichenfels,AT213
+20913,St. Andrä,AT213
+20914,St. Georgen im Lavanttal,AT213
+20918,St. Paul im Lavanttal,AT213
+20923,Wolfsberg,AT213
+20999,Wahlkarten - Wolfsberg,AT213
+21001,Albeck,AT212
+21002,Feldkirchen in Kärnten,AT212
+21003,Glanegg,AT212
+21004,Gnesau,AT212
+21005,Himmelberg,AT212
+21006,Ossiach,AT212
+21007,Reichenau,AT212
+21008,St. Urban,AT212
+21009,Steindorf am Ossiacher See,AT212
+21010,Steuerberg,AT212
+21099,Wahlkarten - Feldkirchen,AT212
+30101,Krems an der Donau,AT124
+30199,Wahlkarten - Krems an der Donau,AT124
+30201,St. Pölten,AT123
+30299,Wahlkarten - Sankt Pölten Stadt,AT123
+30301,Waidhofen an der Ybbs,AT121
+30399,Wahlkarten - Waidhofen an der Ybbs Stadt,AT121
+30401,Wiener Neustadt,AT122
+30499,Wahlkarten - Wiener Neustadt Stadt,AT122
+30501,Allhartsberg,AT121
+30502,Amstetten,AT121
+30503,Ardagger,AT121
+30504,Aschbach-Markt,AT121
+30506,Behamberg,AT121
+30507,Biberbach,AT121
+30508,Ennsdorf,AT121
+30509,Ernsthofen,AT121
+30510,Ertl,AT121
+30511,Euratsfeld,AT121
+30512,Ferschnitz,AT121
+30514,Haag,AT121
+30515,Haidershofen,AT121
+30516,Hollenstein an der Ybbs,AT121
+30517,Kematen an der Ybbs,AT121
+30520,Neuhofen an der Ybbs,AT121
+30521,Neustadtl an der Donau,AT121
+30522,Oed-Oehling,AT121
+30524,Opponitz,AT121
+30526,St. Georgen am Reith,AT121
+30527,St. Georgen am Ybbsfelde,AT121
+30529,St. Pantaleon-Erla,AT121
+30530,St. Peter in der Au,AT121
+30531,St. Valentin,AT121
+30532,Seitenstetten,AT121
+30533,Sonntagberg,AT121
+30534,Strengberg,AT121
+30536,Viehdorf,AT121
+30538,Wallsee-Sindelburg,AT121
+30539,Weistrach,AT121
+30541,Winklarn,AT121
+30542,Wolfsbach,AT121
+30543,Ybbsitz,AT121
+30544,Zeillern,AT121
+30599,Wahlkarten - Amstetten,AT121
+30601,Alland,AT127
+30602,Altenmarkt an der Triesting,AT122
+30603,Bad Vöslau,AT127
+30604,Baden,AT127
+30605,Berndorf,AT122
+30607,Ebreichsdorf,AT127
+30608,Enzesfeld-Lindabrunn,AT122
+30609,Furth an der Triesting,AT122
+30612,Günselsdorf,AT127
+30613,Heiligenkreuz,AT127
+30614,Hernstein,AT122
+30615,Hirtenberg,AT122
+30616,Klausen-Leopoldsdorf,AT127
+30618,Kottingbrunn,AT127
+30620,Leobersdorf,AT127
+30621,Mitterndorf an der Fischa,AT127
+30623,Oberwaltersdorf,AT127
+30625,Pfaffstätten,AT127
+30626,Pottendorf,AT127
+30627,Pottenstein,AT122
+30629,Reisenberg,AT127
+30631,Schönau an der Triesting,AT127
+30633,Seibersdorf,AT127
+30635,Sooß,AT127
+30636,Tattendorf,AT127
+30637,Teesdorf,AT127
+30639,Traiskirchen,AT127
+30641,Trumau,AT127
+30645,Weissenbach an der Triesting,AT122
+30646,Blumau-Neurißhof,AT127
+30699,Wahlkarten - Baden,AT127
+30701,Au am Leithaberge,AT127
+30702,Bad Deutsch-Altenburg,AT127
+30703,Berg,AT127
+30704,Bruck an der Leitha,AT127
+30706,Enzersdorf an der Fischa,AT127
+30708,Göttlesbrunn-Arbesthal,AT127
+30709,Götzendorf an der Leitha,AT127
+30710,Hainburg a.d. Donau,AT127
+30711,Haslau-Maria Ellend,AT127
+30712,Höflein,AT127
+30713,Hof am Leithaberge,AT127
+30715,Hundsheim,AT127
+30716,Mannersdorf am Leithagebirge,AT127
+30718,Petronell-Carnuntum,AT127
+30719,Prellenkirchen,AT127
+30721,Rohrau,AT127
+30722,Scharndorf,AT127
+30724,Sommerein,AT127
+30726,Trautmannsdorf an der Leitha,AT127
+30728,Wolfsthal,AT127
+30729,Ebergassing,AT127
+30730,Fischamend,AT127
+30731,Gramatneusiedl,AT127
+30732,Himberg,AT127
+30733,Klein-Neusiedl,AT127
+30734,Lanzendorf,AT127
+30735,Leopoldsdorf,AT127
+30736,Maria-Lanzendorf,AT127
+30737,Moosbrunn,AT127
+30738,Rauchenwarth,AT127
+30739,Schwadorf,AT127
+30740,Schwechat,AT127
+30741,Zwölfaxing,AT127
+30799,Wahlkarten - Bruck an der Leitha,AT127
+30801,Aderklaa,AT126
+30802,Andlersdorf,AT126
+30803,Angern an der March,AT126
+30804,Auersthal,AT126
+30805,Bad Pirawarth,AT126
+30808,Deutsch-Wagram,AT126
+30810,Drösing,AT125
+30811,Dürnkrut,AT125
+30812,Ebenthal,AT126
+30813,Eckartsau,AT126
+30814,Engelhartstetten,AT126
+30817,Gänserndorf,AT126
+30819,Glinzendorf,AT126
+30821,Groß-Enzersdorf,AT126
+30822,Großhofen,AT126
+30824,Groß-Schweinbarth,AT126
+30825,Haringsee,AT126
+30826,Hauskirchen,AT125
+30827,Hohenau an der March,AT125
+30828,Hohenruppersdorf,AT126
+30829,Jedenspeigen,AT125
+30830,Lassee,AT126
+30831,Leopoldsdorf im Marchfeld,AT126
+30834,Mannsdorf an der Donau,AT126
+30835,Marchegg,AT126
+30836,Markgrafneusiedl,AT126
+30838,Matzen-Raggendorf,AT126
+30841,Neusiedl an der Zaya,AT125
+30842,Obersiebenbrunn,AT126
+30844,Orth an der Donau,AT126
+30845,Palterndorf-Dobermannsdorf,AT125
+30846,Parbasdorf,AT126
+30848,Prottes,AT126
+30849,Raasdorf,AT126
+30850,Ringelsdorf-Niederabsdorf,AT125
+30852,Schönkirchen-Reyersdorf,AT126
+30854,Spannberg,AT126
+30856,Strasshof an der Nordbahn,AT126
+30857,Sulz im Weinviertel,AT125
+30858,Untersiebenbrunn,AT126
+30859,Velm-Götzendorf,AT126
+30860,Weikendorf,AT126
+30863,Zistersdorf,AT125
+30865,Weiden an der March,AT126
+30899,Wahlkarten - Gänserndorf,AT126
+30902,Amaliendorf-Aalfang,AT124
+30903,Brand-Nagelberg,AT124
+30904,Eggern,AT124
+30906,Eisgarn,AT124
+30908,Gmünd,AT124
+30909,Großdietmanns,AT124
+30910,Bad Großpertholz,AT124
+30912,Großschönau,AT124
+30913,Moorbad Harbach,AT124
+30915,Haugschlag,AT124
+30916,Heidenreichstein,AT124
+30917,Hirschbach,AT124
+30920,Hoheneich,AT124
+30921,Kirchberg am Walde,AT124
+30925,Litschau,AT124
+30929,Reingers,AT124
+30932,St. Martin,AT124
+30935,Schrems,AT124
+30939,Unserfrau-Altweitra,AT124
+30940,Waldenstein,AT124
+30942,Weitra,AT124
+30999,Wahlkarten - Gmünd,AT124
+31001,Alberndorf im Pulkautal,AT125
+31008,Göllersdorf,AT125
+31009,Grabern,AT125
+31014,Guntersdorf,AT125
+31015,Hadres,AT125
+31016,Hardegg,AT125
+31018,Haugsdorf,AT125
+31019,Heldenberg,AT125
+31021,Hohenwarth-Mühlbach a.M.,AT125
+31022,Hollabrunn,AT125
+31025,Mailberg,AT125
+31026,Maissau,AT125
+31028,Nappersdorf-Kammersdorf,AT125
+31033,Pernersdorf,AT125
+31035,Pulkau,AT125
+31036,Ravelsbach,AT125
+31037,Retz,AT125
+31038,Retzbach,AT125
+31041,Schrattenthal,AT125
+31042,Seefeld-Kadolz,AT125
+31043,Sitzendorf an der Schmida,AT125
+31051,Wullersdorf,AT125
+31052,Zellerndorf,AT125
+31053,Ziersdorf,AT125
+31099,Wahlkarten - Hollabrunn,AT125
+31101,Altenburg,AT124
+31102,Brunn an der Wild,AT124
+31103,Burgschleinitz-Kühnring,AT124
+31104,Drosendorf-Zissersdorf,AT124
+31105,Eggenburg,AT124
+31106,Gars am Kamp,AT124
+31107,Geras,AT124
+31109,Horn,AT124
+31110,Irnfritz-Messern,AT124
+31111,Japons,AT124
+31113,Langau,AT124
+31114,Meiseldorf,AT124
+31117,Pernegg,AT124
+31119,Röhrenbach,AT124
+31120,Röschitz,AT124
+31121,Rosenburg-Mold,AT124
+31123,St. Bernhard-Frauenhofen,AT124
+31124,Sigmundsherberg,AT124
+31129,Weitersfeld,AT124
+31130,Straning-Grafenberg,AT124
+31199,Wahlkarten - Horn,AT124
+31201,Bisamberg,AT126
+31202,Enzersfeld im Weinviertel,AT126
+31203,Ernstbrunn,AT126
+31204,Großmugl,AT126
+31205,Großrußbach,AT126
+31206,Hagenbrunn,AT126
+31207,Harmannsdorf,AT126
+31208,Hausleiten,AT126
+31213,Korneuburg,AT126
+31214,Langenzersdorf,AT126
+31215,Leitzersdorf,AT126
+31216,Leobendorf,AT126
+31224,Rußbach,AT126
+31226,Sierndorf,AT126
+31227,Spillern,AT126
+31228,Stetteldorf am Wagram,AT126
+31229,Stetten,AT126
+31230,Stockerau,AT126
+31234,Niederhollabrunn,AT126
+31235,Gerasdorf bei Wien,AT126
+31299,Wahlkarten - Korneuburg,AT126
+31301,Aggsbach,AT124
+31302,Albrechtsberg an der Großen Krems,AT124
+31303,Bergern im Dunkelsteinerwald,AT124
+31304,Dürnstein,AT124
+31308,Grafenegg,AT124
+31309,Furth bei Göttweig,AT124
+31310,Gedersdorf,AT124
+31311,Gföhl,AT124
+31315,Hadersdorf-Kammern,AT124
+31319,Jaidhof,AT124
+31321,Krumau am Kamp,AT124
+31322,Langenlois,AT124
+31323,Lengenfeld,AT124
+31324,Lichtenau im Waldviertel,AT124
+31326,Maria Laach am Jauerling,AT124
+31327,Mautern an der Donau,AT124
+31330,Mühldorf,AT124
+31333,Paudorf,AT124
+31336,Rastenfeld,AT124
+31337,Rohrendorf bei Krems,AT124
+31338,Rossatz-Arnsdorf,AT124
+31340,St. Leonhard am Hornerwald,AT124
+31343,Senftenberg,AT124
+31344,Spitz,AT124
+31346,Straß im Straßertale,AT124
+31347,Stratzing,AT124
+31350,Weinzierl am Walde,AT124
+31351,Weißenkirchen in der Wachau,AT124
+31355,Schönberg am Kamp,AT124
+31356,Droß,AT124
+31399,Wahlkarten - Krems Land,AT124
+31401,Annaberg,AT122
+31402,Eschenau,AT122
+31403,Hainfeld,AT122
+31404,Hohenberg,AT122
+31405,Kaumberg,AT122
+31406,Kleinzell,AT122
+31407,Lilienfeld,AT122
+31408,Mitterbach am Erlaufsee,AT122
+31409,Ramsau,AT122
+31410,Rohrbach an der Gölsen,AT122
+31411,St. Aegyd am Neuwalde,AT122
+31412,St. Veit an der Gölsen,AT122
+31413,Traisen,AT122
+31414,Türnitz,AT122
+31499,Wahlkarten - Lilienfeld,AT122
+31502,Artstetten-Pöbring,AT121
+31503,Bergland,AT121
+31504,Bischofstetten,AT121
+31505,Blindenmarkt,AT121
+31506,Dorfstetten,AT121
+31507,Dunkelsteinerwald,AT121
+31508,Erlauf,AT121
+31509,Golling an der Erlauf,AT121
+31511,Hofamt Priel,AT121
+31513,Hürm,AT121
+31514,Kilb,AT121
+31515,Kirnberg an der Mank,AT121
+31516,Klein-Pöchlarn,AT121
+31517,Krummnußbaum,AT121
+31519,Leiben,AT121
+31520,Loosdorf,AT121
+31521,Mank,AT121
+31522,Marbach an der Donau,AT121
+31523,Maria Taferl,AT121
+31524,Melk,AT121
+31525,Münichreith-Laimbach,AT121
+31527,Neumarkt an der Ybbs,AT121
+31528,Nöchling,AT121
+31530,Persenbeug-Gottsdorf,AT121
+31531,Petzenkirchen,AT121
+31533,Pöchlarn,AT121
+31534,Pöggstall,AT121
+31535,Raxendorf,AT121
+31537,Ruprechtshofen,AT121
+31539,St. Leonhard am Forst,AT121
+31540,St. Martin-Karlsbach,AT121
+31541,St. Oswald,AT121
+31542,Schönbühel-Aggsbach,AT121
+31543,Schollach,AT121
+31546,Weiten,AT121
+31549,Ybbs an der Donau,AT121
+31550,Zelking-Matzleinsdorf,AT121
+31551,Texingtal,AT121
+31552,Yspertal,AT121
+31553,Emmersdorf an der Donau,AT121
+31599,Wahlkarten - Melk,AT121
+31601,Altlichtenwarth,AT125
+31603,Asparn an der Zaya,AT125
+31604,Bernhardsthal,AT125
+31605,Bockfließ,AT126
+31606,Drasenhofen,AT125
+31608,Falkenstein,AT125
+31609,Fallbach,AT125
+31611,Gaubitsch,AT125
+31612,Gaweinstal,AT125
+31613,Gnadendorf,AT125
+31614,Großebersdorf,AT126
+31615,Großengersdorf,AT126
+31616,Großharras,AT125
+31617,Großkrut,AT125
+31620,Hausbrunn,AT125
+31621,Herrnbaumgarten,AT125
+31622,Hochleithen,AT126
+31627,Kreuttal,AT126
+31628,Kreuzstetten,AT126
+31629,Laa an der Thaya,AT125
+31630,Ladendorf,AT125
+31633,Mistelbach,AT125
+31634,Neudorf im Weinviertel,AT125
+31636,Niederleis,AT125
+31642,Pillichsdorf,AT126
+31644,Poysdorf,AT125
+31645,Rabensburg,AT125
+31646,Schrattenberg,AT125
+31649,Staatz,AT125
+31650,Stronsdorf,AT125
+31651,Ulrichskirchen-Schleinbach,AT126
+31652,Unterstinkenbrunn,AT125
+31653,Wildendürnbach,AT125
+31654,Wilfersdorf,AT125
+31655,Wolkersdorf im Weinviertel,AT126
+31658,Ottenthal,AT125
+31699,Wahlkarten - Mistelbach,AT125
+31701,Achau,AT127
+31702,Biedermannsdorf,AT127
+31703,Breitenfurt bei Wien,AT127
+31704,Brunn am Gebirge,AT127
+31706,Gaaden,AT127
+31707,Gießhübl,AT127
+31709,Gumpoldskirchen,AT127
+31710,Guntramsdorf,AT127
+31711,Hennersdorf,AT127
+31712,Hinterbrühl,AT127
+31713,Kaltenleutgeben,AT127
+31714,Laab im Walde,AT127
+31715,Laxenburg,AT127
+31716,Maria Enzersdorf,AT127
+31717,Mödling,AT127
+31718,Münchendorf,AT127
+31719,Perchtoldsdorf,AT127
+31723,Vösendorf,AT127
+31725,Wiener Neudorf,AT127
+31726,Wienerwald,AT127
+31799,Wahlkarten - Mödling,AT127
+31801,Altendorf,AT122
+31802,Aspang-Markt,AT122
+31803,Aspangberg-St. Peter,AT122
+31804,Breitenau,AT122
+31805,Breitenstein,AT122
+31806,Buchbach,AT122
+31807,Edlitz,AT122
+31808,Enzenreith,AT122
+31809,Feistritz am Wechsel,AT122
+31810,Gloggnitz,AT122
+31811,Grafenbach-St. Valentin,AT122
+31812,Grimmenstein,AT122
+31813,Grünbach am Schneeberg,AT122
+31814,Kirchberg am Wechsel,AT122
+31815,Mönichkirchen,AT122
+31817,Natschbach-Loipersbach,AT122
+31818,Neunkirchen,AT122
+31820,Otterthal,AT122
+31821,Payerbach,AT122
+31823,Pitten,AT122
+31825,Prigglitz,AT122
+31826,Puchberg am Schneeberg,AT122
+31827,Raach am Hochgebirge,AT122
+31829,Reichenau an der Rax,AT122
+31830,St. Corona am Wechsel,AT122
+31831,St. Egyden am Steinfeld,AT122
+31832,Scheiblingkirchen-Thernberg,AT122
+31833,Schottwien,AT122
+31834,Schrattenbach,AT122
+31835,Schwarzau am Steinfeld,AT122
+31836,Schwarzau im Gebirge,AT122
+31837,Seebenstein,AT122
+31838,Semmering,AT122
+31839,Ternitz,AT122
+31840,Thomasberg,AT122
+31841,Trattenbach,AT122
+31842,Bürg-Vöstenhof,AT122
+31843,Warth,AT122
+31844,Wartmannstetten,AT122
+31845,Willendorf,AT122
+31846,Wimpassing im Schwarzatale,AT122
+31847,Würflach,AT122
+31848,Zöbern,AT122
+31849,Höflein an der Hohen Wand,AT122
+31899,Wahlkarten - Neunkirchen,AT122
+31901,Altlengbach,AT123
+31902,Asperhofen,AT123
+31903,Böheimkirchen,AT123
+31904,Brand-Laaben,AT123
+31905,Eichgraben,AT123
+31906,Frankenfels,AT123
+31907,Gerersdorf,AT123
+31909,Hofstetten-Grünau,AT123
+31910,Hafnerbach,AT123
+31911,Haunoldstein,AT123
+31912,Herzogenburg,AT123
+31913,Inzersdorf-Getzersdorf,AT123
+31915,Kapelln,AT123
+31916,Karlstetten,AT123
+31917,Kasten bei Böheimkirchen,AT123
+31918,Kirchberg an der Pielach,AT123
+31919,Kirchstetten,AT123
+31920,Loich,AT123
+31921,Maria-Anzbach,AT123
+31922,Markersdorf-Haindorf,AT123
+31923,Michelbach,AT123
+31925,Neidling,AT123
+31926,Neulengbach,AT123
+31927,Neustift-Innermanzing,AT123
+31928,Nußdorf ob der Traisen,AT123
+31929,Ober-Grafendorf,AT123
+31930,Obritzberg-Rust,AT123
+31932,Prinzersdorf,AT123
+31934,Pyhra,AT123
+31935,Rabenstein an der Pielach,AT123
+31938,St. Margarethen an der Sierning,AT123
+31939,Schwarzenbach an der Pielach,AT123
+31940,Statzendorf,AT123
+31941,Stössing,AT123
+31943,Traismauer,AT123
+31945,Weinburg,AT123
+31946,Perschling,AT123
+31947,Wilhelmsburg,AT123
+31948,Wölbling,AT123
+31949,Gablitz,AT126
+31950,Mauerbach,AT126
+31951,Pressbaum,AT126
+31952,Purkersdorf,AT126
+31953,Tullnerbach,AT126
+31954,Wolfsgraben,AT126
+31999,Wahlkarten - Sankt Pölten Land,AT123
+32001,Gaming,AT121
+32002,Göstling an der Ybbs,AT121
+32003,Gresten,AT121
+32004,Gresten-Land,AT121
+32005,Lunz am See,AT121
+32006,Oberndorf an der Melk,AT121
+32007,Puchenstuben,AT121
+32008,Purgstall an der Erlauf,AT121
+32009,Randegg,AT121
+32010,Reinsberg,AT121
+32011,St. Anton an der Jeßnitz,AT121
+32012,St. Georgen an der Leys,AT121
+32013,Scheibbs,AT121
+32014,Steinakirchen am Forst,AT121
+32015,Wang,AT121
+32016,Wieselburg,AT121
+32017,Wieselburg-Land,AT121
+32018,Wolfpassing,AT121
+32099,Wahlkarten - Scheibbs,AT121
+32101,Absdorf,AT126
+32104,Atzenbrugg,AT126
+32106,Fels am Wagram,AT126
+32107,Grafenwörth,AT126
+32109,Großriedenthal,AT126
+32110,Großweikersdorf,AT126
+32112,Judenau-Baumgarten,AT126
+32114,Kirchberg am Wagram,AT126
+32115,Königsbrunn am Wagram,AT126
+32116,Königstetten,AT126
+32119,Langenrohr,AT126
+32120,Michelhausen,AT126
+32131,Sieghartskirchen,AT126
+32132,Sitzenberg-Reidling,AT126
+32134,Tulbing,AT126
+32135,Tulln an der Donau,AT126
+32139,Würmla,AT126
+32140,Zeiselmauer-Wolfpassing,AT126
+32141,Zwentendorf an der Donau,AT126
+32142,St. Andrä-Wördern,AT126
+32143,Muckendorf-Wipfing,AT126
+32144,Klosterneuburg,AT126
+32199,Wahlkarten - Tulln,AT126
+32202,Dietmanns,AT124
+32203,Dobersberg,AT124
+32206,Gastern,AT124
+32207,Groß-Siegharts,AT124
+32209,Karlstein an der Thaya,AT124
+32210,Kautzen,AT124
+32212,Ludweis-Aigen,AT124
+32214,Pfaffenschlag bei Waidhofen a.d.Thaya,AT124
+32216,Raabs an der Thaya,AT124
+32217,Thaya,AT124
+32219,Vitis,AT124
+32220,Waidhofen an der Thaya,AT124
+32221,Waidhofen an der Thaya-Land,AT124
+32222,Waldkirchen an der Thaya,AT124
+32223,Windigsteig,AT124
+32299,Wahlkarten - Waidhofen an der Thaya,AT124
+32301,Bad Fischau-Brunn,AT122
+32302,Bad Schönau,AT122
+32304,Ebenfurth,AT122
+32305,Eggendorf,AT122
+32306,Bad Erlach,AT122
+32307,Felixdorf,AT122
+32308,Gutenstein,AT122
+32309,Hochneukirchen-Gschaidt,AT122
+32310,Hochwolkersdorf,AT122
+32311,Hohe Wand,AT122
+32312,Hollenthon,AT122
+32313,Katzelsdorf,AT122
+32314,Kirchschlag in der Buckligen Welt,AT122
+32315,Krumbach,AT122
+32316,Lanzenkirchen,AT122
+32317,Lichtenegg,AT122
+32318,Lichtenwörth,AT122
+32319,Markt Piesting,AT122
+32320,Matzendorf-Hölles,AT122
+32321,Miesenbach,AT122
+32322,Muggendorf,AT122
+32323,Pernitz,AT122
+32324,Rohr im Gebirge,AT122
+32325,Bromberg,AT122
+32326,Schwarzenbach,AT122
+32327,Sollenau,AT122
+32330,Theresienfeld,AT122
+32331,Waidmannsfeld,AT122
+32332,Waldegg,AT122
+32333,Walpersbach,AT122
+32334,Weikersdorf am Steinfelde,AT122
+32335,Wiesmath,AT122
+32336,Winzendorf-Muthmannsdorf,AT122
+32337,Wöllersdorf-Steinabrückl,AT122
+32338,Zillingdorf,AT122
+32399,Wahlkarten - Wiener Neustadt Land,AT122
+32501,Allentsteig,AT124
+32502,Arbesbach,AT124
+32503,Bärnkopf,AT124
+32504,Echsenbach,AT124
+32505,Göpfritz an der Wild,AT124
+32506,Grafenschlag,AT124
+32508,Groß Gerungs,AT124
+32509,Großgöttfritz,AT124
+32511,Gutenbrunn,AT124
+32514,Kirchschlag,AT124
+32515,Kottes-Purk,AT124
+32516,Langschlag,AT124
+32517,Martinsberg,AT124
+32518,Ottenschlag,AT124
+32519,Altmelon,AT124
+32520,Pölla,AT124
+32521,Rappottenstein,AT124
+32522,Sallingberg,AT124
+32523,Schönbach,AT124
+32524,Schwarzenau,AT124
+32525,Schweiggers,AT124
+32528,Bad Traunstein,AT124
+32529,Waldhausen,AT124
+32530,Zwettl-Niederösterreich,AT124
+32599,Wahlkarten - Zwettl,AT124
+40101,Linz,AT312
+40199,Wahlkarten - Linz Stadt,AT312
+40201,Steyr,AT314
+40299,Wahlkarten - Steyr Stadt,AT314
+40301,Wels,AT312
+40399,Wahlkarten - Wels Stadt,AT312
+40401,Altheim,AT311
+40402,Aspach,AT311
+40403,Auerbach,AT311
+40404,Braunau am Inn,AT311
+40405,Burgkirchen,AT311
+40406,Eggelsberg,AT311
+40407,Feldkirchen bei Mattighofen,AT311
+40408,Franking,AT311
+40409,Geretsberg,AT311
+40410,Gilgenberg am Weilhart,AT311
+40411,Haigermoos,AT311
+40412,Handenberg,AT311
+40413,Helpfau-Uttendorf,AT311
+40414,Hochburg-Ach,AT311
+40415,Höhnhart,AT311
+40416,Jeging,AT311
+40417,Kirchberg bei Mattighofen,AT311
+40418,Lengau,AT311
+40419,Lochen am See,AT311
+40420,Maria Schmolln,AT311
+40421,Mattighofen,AT311
+40422,Mauerkirchen,AT311
+40423,Mining,AT311
+40424,Moosbach,AT311
+40425,Moosdorf,AT311
+40426,Munderfing,AT311
+40427,Neukirchen an der Enknach,AT311
+40428,Ostermiething,AT311
+40429,Palting,AT311
+40430,Perwang am Grabensee,AT311
+40431,Pfaffstätt,AT311
+40432,Pischelsdorf am Engelbach,AT311
+40433,Polling im Innkreis,AT311
+40434,Roßbach,AT311
+40435,St. Georgen am Fillmannsbach,AT311
+40436,St. Johann am Walde,AT311
+40437,St. Pantaleon,AT311
+40438,St. Peter am Hart,AT311
+40439,St. Radegund,AT311
+40440,St. Veit im Innkreis,AT311
+40441,Schalchen,AT311
+40442,Schwand im Innkreis,AT311
+40443,Tarsdorf,AT311
+40444,Treubach,AT311
+40445,Überackern,AT311
+40446,Weng im Innkreis,AT311
+40499,Wahlkarten - Braunau am Inn,AT311
+40501,Alkoven,AT312
+40502,Aschach an der Donau,AT312
+40503,Eferding,AT312
+40504,Fraham,AT312
+40505,Haibach ob der Donau,AT312
+40506,Hartkirchen,AT312
+40507,Hinzenbach,AT312
+40508,Prambachkirchen,AT312
+40509,Pupping,AT312
+40510,St. Marienkirchen an der Polsenz,AT312
+40511,Scharten,AT312
+40512,Stroheim,AT312
+40599,Wahlkarten - Eferding,AT312
+40601,Freistadt,AT313
+40602,Grünbach,AT313
+40603,Gutau,AT313
+40604,Hagenberg im Mühlkreis,AT313
+40605,Hirschbach im Mühlkreis,AT313
+40606,Kaltenberg,AT313
+40607,Kefermarkt,AT313
+40608,Königswiesen,AT313
+40609,Lasberg,AT313
+40610,Leopoldschlag,AT313
+40611,Liebenau,AT313
+40612,Neumarkt im Mühlkreis,AT313
+40613,Pierbach,AT313
+40614,Pregarten,AT313
+40615,Rainbach im Mühlkreis,AT313
+40616,Sandl,AT313
+40617,St. Leonhard bei Freistadt,AT313
+40618,St. Oswald bei Freistadt,AT313
+40619,Schönau im Mühlkreis,AT313
+40620,Tragwein,AT313
+40621,Unterweißenbach,AT313
+40622,Unterweitersdorf,AT313
+40623,Waldburg,AT313
+40624,Wartberg ob der Aist,AT313
+40625,Weitersfelden,AT313
+40626,Windhaag bei Freistadt,AT313
+40627,Bad Zell,AT313
+40699,Wahlkarten - Freistadt,AT313
+40701,Altmünster,AT315
+40702,Bad Goisern am Hallstättersee,AT315
+40703,Bad Ischl,AT315
+40704,Ebensee am Traunsee,AT315
+40705,Gmunden,AT315
+40706,Gosau,AT315
+40707,Grünau im Almtal,AT315
+40708,Gschwandt,AT315
+40709,Hallstatt,AT315
+40710,Kirchham,AT315
+40711,Laakirchen,AT315
+40712,Obertraun,AT315
+40713,Ohlsdorf,AT315
+40714,Pinsdorf,AT315
+40715,Roitham am Traunfall,AT315
+40716,St. Konrad,AT315
+40717,St. Wolfgang im Salzkammergut,AT315
+40718,Traunkirchen,AT315
+40719,Scharnstein,AT315
+40720,Vorchdorf,AT315
+40799,Wahlkarten - Gmunden,AT315
+40801,Aistersheim,AT311
+40802,Bad Schallerbach,AT311
+40804,Eschenau im Hausruckkreis,AT311
+40805,Gallspach,AT311
+40806,Gaspoltshofen,AT311
+40807,Geboltskirchen,AT311
+40808,Grieskirchen,AT311
+40809,Haag am Hausruck,AT311
+40810,Heiligenberg,AT311
+40811,Hofkirchen an der Trattnach,AT311
+40812,Kallham,AT311
+40813,Kematen am Innbach,AT311
+40814,Meggenhofen,AT311
+40815,Michaelnbach,AT311
+40816,Natternbach,AT311
+40817,Neukirchen am Walde,AT311
+40818,Neumarkt im Hausruckkreis,AT311
+40820,Pötting,AT311
+40821,Pollham,AT311
+40822,Pram,AT311
+40823,Rottenbach,AT311
+40824,St. Agatha,AT311
+40825,St. Georgen bei Grieskirchen,AT311
+40826,St. Thomas,AT311
+40827,Schlüßlberg,AT311
+40828,Steegen,AT311
+40829,Taufkirchen an der Trattnach,AT311
+40830,Tollet,AT311
+40831,Waizenkirchen,AT311
+40832,Wallern an der Trattnach,AT311
+40833,Weibern,AT311
+40834,Wendling,AT311
+40835,Peuerbach,AT311
+40899,Wahlkarten - Grieskirchen,AT311
+40901,Edlbach,AT314
+40902,Grünburg,AT314
+40903,Hinterstoder,AT314
+40904,Inzersdorf im Kremstal,AT314
+40905,Kirchdorf an der Krems,AT314
+40906,Klaus an der Pyhrnbahn,AT314
+40907,Kremsmünster,AT314
+40908,Micheldorf in Oberösterreich,AT314
+40909,Molln,AT314
+40910,Nußbach,AT314
+40911,Oberschlierbach,AT314
+40912,Pettenbach,AT314
+40913,Ried im Traunkreis,AT314
+40914,Rosenau am Hengstpaß,AT314
+40915,Roßleithen,AT314
+40916,St. Pankraz,AT314
+40917,Schlierbach,AT314
+40918,Spital am Pyhrn,AT314
+40919,Steinbach am Ziehberg,AT314
+40920,Steinbach an der Steyr,AT314
+40921,Vorderstoder,AT314
+40922,Wartberg an der Krems,AT314
+40923,Windischgarsten,AT314
+40999,Wahlkarten - Kirchdorf an der Krems,AT314
+41001,Allhaming,AT312
+41002,Ansfelden,AT312
+41003,Asten,AT312
+41004,Eggendorf im Traunkreis,AT312
+41005,Enns,AT312
+41006,Hargelsberg,AT312
+41007,Hörsching,AT312
+41008,Hofkirchen im Traunkreis,AT312
+41009,Kematen an der Krems,AT312
+41010,Kirchberg-Thening,AT312
+41011,Kronstorf,AT312
+41012,Leonding,AT312
+41013,St. Florian,AT312
+41014,Neuhofen an der Krems,AT312
+41015,Niederneukirchen,AT312
+41016,Oftering,AT312
+41017,Pasching,AT312
+41018,Piberbach,AT312
+41019,Pucking,AT312
+41020,St. Marien,AT312
+41021,Traun,AT312
+41022,Wilhering,AT312
+41099,Wahlkarten - Linz-Land,AT312
+41101,Allerheiligen im Mühlkreis,AT313
+41102,Arbing,AT313
+41103,Baumgartenberg,AT313
+41104,Dimbach,AT313
+41105,Grein,AT313
+41106,Katsdorf,AT313
+41107,Klam,AT313
+41108,Bad Kreuzen,AT313
+41109,Langenstein,AT313
+41110,Luftenberg an der Donau,AT313
+41111,Mauthausen,AT313
+41112,Mitterkirchen im Machland,AT313
+41113,Münzbach,AT313
+41114,Naarn im Machlande,AT313
+41115,Pabneukirchen,AT313
+41116,Perg,AT313
+41117,Rechberg,AT313
+41118,Ried in der Riedmark,AT313
+41119,St. Georgen am Walde,AT313
+41120,St. Georgen an der Gusen,AT313
+41121,St. Nikola an der Donau,AT313
+41122,St. Thomas am Blasenstein,AT313
+41123,Saxen,AT313
+41124,Schwertberg,AT313
+41125,Waldhausen im Strudengau,AT313
+41126,Windhaag bei Perg,AT313
+41199,Wahlkarten - Perg,AT313
+41201,Andrichsfurt,AT311
+41202,Antiesenhofen,AT311
+41203,Aurolzmünster,AT311
+41204,Eberschwang,AT311
+41205,Eitzing,AT311
+41206,Geiersberg,AT311
+41207,Geinberg,AT311
+41208,Gurten,AT311
+41209,Hohenzell,AT311
+41210,Kirchdorf am Inn,AT311
+41211,Kirchheim im Innkreis,AT311
+41212,Lambrechten,AT311
+41213,Lohnsburg am Kobernaußerwald,AT311
+41214,Mehrnbach,AT311
+41215,Mettmach,AT311
+41216,Mörschwang,AT311
+41217,Mühlheim am Inn,AT311
+41218,Neuhofen im Innkreis,AT311
+41219,Obernberg am Inn,AT311
+41220,Ort im Innkreis,AT311
+41221,Pattigham,AT311
+41222,Peterskirchen,AT311
+41223,Pramet,AT311
+41224,Reichersberg,AT311
+41225,Ried im Innkreis,AT311
+41226,St. Georgen bei Obernberg am Inn,AT311
+41227,St. Marienkirchen am Hausruck,AT311
+41228,St. Martin im Innkreis,AT311
+41229,Schildorn,AT311
+41230,Senftenbach,AT311
+41231,Taiskirchen im Innkreis,AT311
+41232,Tumeltsham,AT311
+41233,Utzenaich,AT311
+41234,Waldzell,AT311
+41235,Weilbach,AT311
+41236,Wippenham,AT311
+41299,Wahlkarten - Ried im Innkreis,AT311
+41304,Altenfelden,AT313
+41305,Arnreit,AT313
+41306,Atzesberg,AT313
+41307,Auberg,AT313
+41309,Haslach an der Mühl,AT313
+41311,Hörbich,AT313
+41312,Hofkirchen im Mühlkreis,AT313
+41313,Julbach,AT313
+41314,Kirchberg ob der Donau,AT313
+41315,Klaffer am Hochficht,AT313
+41316,Kleinzell im Mühlkreis,AT313
+41317,Kollerschlag,AT313
+41318,Lembach im Mühlkreis,AT313
+41319,Lichtenau im Mühlkreis,AT313
+41320,Nebelberg,AT313
+41321,Neufelden,AT313
+41322,Niederkappel,AT313
+41323,Niederwaldkirchen,AT313
+41324,Oberkappel,AT313
+41325,Oepping,AT313
+41326,Peilstein im Mühlviertel,AT313
+41327,Pfarrkirchen im Mühlkreis,AT313
+41328,Putzleinsdorf,AT313
+41329,Neustift im Mühlkreis,AT313
+41331,St. Johann am Wimberg,AT313
+41332,St. Martin im Mühlkreis,AT313
+41333,St. Oswald bei Haslach,AT313
+41334,St. Peter am Wimberg,AT313
+41336,St. Ulrich im Mühlkreis,AT313
+41337,St. Veit im Mühlkreis,AT313
+41338,Sarleinsbach,AT313
+41341,Schwarzenberg am Böhmerwald,AT313
+41342,Ulrichsberg,AT313
+41343,Aigen-Schlägl,AT313
+41344,Rohrbach-Berg,AT313
+41345,Helfenberg,AT313
+41346,St. Stefan-Afiesl,AT313
+41399,Wahlkarten - Rohrbach,AT313
+41401,Altschwendt,AT311
+41402,Andorf,AT311
+41403,Brunnenthal,AT311
+41404,Diersbach,AT311
+41405,Dorf an der Pram,AT311
+41406,Eggerding,AT311
+41407,Engelhartszell,AT311
+41408,Enzenkirchen,AT311
+41409,Esternberg,AT311
+41410,Freinberg,AT311
+41411,Kopfing im Innkreis,AT311
+41412,Mayrhof,AT311
+41413,Münzkirchen,AT311
+41414,Raab,AT311
+41415,Rainbach im Innkreis,AT311
+41416,Riedau,AT311
+41417,St. Aegidi,AT311
+41418,St. Florian am Inn,AT311
+41419,St. Marienkirchen bei Schärding,AT311
+41420,St. Roman,AT311
+41421,St. Willibald,AT311
+41422,Schärding,AT311
+41423,Schardenberg,AT311
+41424,Sigharting,AT311
+41425,Suben,AT311
+41426,Taufkirchen an der Pram,AT311
+41427,Vichtenstein,AT311
+41428,Waldkirchen am Wesen,AT311
+41429,Wernstein am Inn,AT311
+41430,Zell an der Pram,AT311
+41499,Wahlkarten - Schärding,AT311
+41501,Adlwang,AT314
+41502,Aschach an der Steyr,AT314
+41503,Bad Hall,AT314
+41504,Dietach,AT314
+41505,Gaflenz,AT314
+41506,Garsten,AT314
+41507,Großraming,AT314
+41508,Laussa,AT314
+41509,Losenstein,AT314
+41510,Maria Neustift,AT314
+41511,Pfarrkirchen bei Bad Hall,AT314
+41512,Reichraming,AT314
+41513,Rohr im Kremstal,AT314
+41514,St. Ulrich bei Steyr,AT314
+41515,Schiedlberg,AT314
+41516,Sierning,AT314
+41517,Ternberg,AT314
+41518,Waldneukirchen,AT314
+41521,Wolfern,AT314
+41522,Weyer,AT314
+41599,Wahlkarten - Steyr-Land,AT314
+41601,Alberndorf in der Riedmark,AT312
+41602,Altenberg bei Linz,AT312
+41603,Bad Leonfelden,AT313
+41604,Eidenberg,AT312
+41605,Engerwitzdorf,AT312
+41606,Feldkirchen an der Donau,AT312
+41607,Gallneukirchen,AT312
+41608,Goldwörth,AT312
+41609,Gramastetten,AT312
+41610,Haibach im Mühlkreis,AT313
+41611,Hellmonsödt,AT312
+41612,Herzogsdorf,AT312
+41613,Kirchschlag bei Linz,AT312
+41614,Lichtenberg,AT312
+41615,Oberneukirchen,AT313
+41616,Ottenschlag im Mühlkreis,AT313
+41617,Ottensheim,AT312
+41618,Puchenau,AT312
+41619,Reichenau im Mühlkreis,AT313
+41620,Reichenthal,AT313
+41621,St. Gotthard im Mühlkreis,AT312
+41622,Schenkenfelden,AT313
+41623,Sonnberg im Mühlkreis,AT312
+41624,Steyregg,AT312
+41626,Walding,AT312
+41627,Zwettl an der Rodl,AT313
+41628,Vorderweißenbach,AT313
+41699,Wahlkarten - Urfahr-Umgebung,AT312
+41701,Ampflwang im Hausruckwald,AT315
+41702,Attersee am Attersee,AT315
+41703,Attnang-Puchheim,AT315
+41704,Atzbach,AT315
+41705,Aurach am Hongar,AT315
+41706,Berg im Attergau,AT315
+41707,Desselbrunn,AT315
+41708,Fornach,AT315
+41709,Frankenburg am Hausruck,AT315
+41710,Frankenmarkt,AT315
+41711,Gampern,AT315
+41712,Innerschwand am Mondsee,AT315
+41713,Lenzing,AT315
+41714,Manning,AT315
+41715,Mondsee,AT315
+41716,Neukirchen an der Vöckla,AT315
+41717,Niederthalheim,AT315
+41718,Nußdorf am Attersee,AT315
+41719,Oberhofen am Irrsee,AT315
+41720,Oberndorf bei Schwanenstadt,AT315
+41721,Oberwang,AT315
+41722,Ottnang am Hausruck,AT315
+41723,Pfaffing,AT315
+41724,Pilsbach,AT315
+41725,Pitzenberg,AT315
+41726,Pöndorf,AT315
+41727,Puchkirchen am Trattberg,AT315
+41728,Pühret,AT315
+41729,Redleiten,AT315
+41730,Redlham,AT315
+41731,Regau,AT315
+41732,Rüstorf,AT315
+41733,Rutzenham,AT315
+41734,St. Georgen im Attergau,AT315
+41735,St. Lorenz,AT315
+41736,Schlatt,AT315
+41737,Schörfling am Attersee,AT315
+41738,Schwanenstadt,AT315
+41739,Seewalchen am Attersee,AT315
+41740,Steinbach am Attersee,AT315
+41741,Straß im Attergau,AT315
+41742,Tiefgraben,AT315
+41743,Timelkam,AT315
+41744,Ungenach,AT315
+41745,Unterach am Attersee,AT315
+41746,Vöcklabruck,AT315
+41747,Vöcklamarkt,AT315
+41748,Weißenkirchen im Attergau,AT315
+41749,Weyregg am Attersee,AT315
+41750,Wolfsegg am Hausruck,AT315
+41751,Zell am Moos,AT315
+41752,Zell am Pettenfirst,AT315
+41799,Wahlkarten - Vöcklabruck,AT315
+41801,Aichkirchen,AT312
+41802,Bachmanning,AT312
+41803,Bad Wimsbach-Neydharting,AT312
+41804,Buchkirchen,AT312
+41805,Eberstalzell,AT312
+41806,Edt bei Lambach,AT312
+41807,Fischlham,AT312
+41808,Gunskirchen,AT312
+41809,Holzhausen,AT312
+41810,Krenglbach,AT312
+41811,Lambach,AT312
+41812,Marchtrenk,AT312
+41813,Neukirchen bei Lambach,AT312
+41814,Offenhausen,AT312
+41815,Pennewang,AT312
+41816,Pichl bei Wels,AT312
+41817,Sattledt,AT312
+41818,Schleißheim,AT312
+41819,Sipbachzell,AT312
+41820,Stadl-Paura,AT312
+41821,Steinerkirchen an der Traun,AT312
+41822,Steinhaus,AT312
+41823,Thalheim bei Wels,AT312
+41824,Weißkirchen an der Traun,AT312
+41899,Wahlkarten - Wels-Land,AT312
+50101,Salzburg,AT323
+50199,Wahlkarten - Salzburg Stadt,AT323
+50201,Abtenau,AT323
+50202,Adnet,AT323
+50203,Annaberg-Lungötz,AT323
+50204,Golling an der Salzach,AT323
+50205,Hallein,AT323
+50206,Krispl,AT323
+50207,Kuchl,AT323
+50208,Oberalm,AT323
+50209,Puch bei Hallein,AT323
+50210,Rußbach am Paß Gschütt,AT323
+50211,Sankt Koloman,AT323
+50212,Scheffau am Tennengebirge,AT323
+50213,Bad Vigaun,AT323
+50299,Wahlkarten - Hallein,AT323
+50301,Anif,AT323
+50302,Anthering,AT323
+50303,Bergheim,AT323
+50304,Berndorf bei Salzburg,AT323
+50305,Bürmoos,AT323
+50306,Dorfbeuern,AT323
+50307,Ebenau,AT323
+50308,Elixhausen,AT323
+50309,Elsbethen,AT323
+50310,Eugendorf,AT323
+50311,Faistenau,AT323
+50312,Fuschl am See,AT323
+50313,Göming,AT323
+50314,Grödig,AT323
+50315,Großgmain,AT323
+50316,Hallwang,AT323
+50317,Henndorf am Wallersee,AT323
+50318,Hintersee,AT323
+50319,Hof bei Salzburg,AT323
+50320,Köstendorf,AT323
+50321,Koppl,AT323
+50322,Lamprechtshausen,AT323
+50323,Mattsee,AT323
+50324,Neumarkt am Wallersee,AT323
+50325,Nußdorf am Haunsberg,AT323
+50326,Oberndorf bei Salzburg,AT323
+50327,Obertrum am See,AT323
+50328,Plainfeld,AT323
+50329,Sankt Georgen bei Salzburg,AT323
+50330,Sankt Gilgen,AT323
+50331,Schleedorf,AT323
+50332,Seeham,AT323
+50335,Straßwalchen,AT323
+50336,Strobl,AT323
+50337,Thalgau,AT323
+50338,Wals-Siezenheim,AT323
+50339,Seekirchen am Wallersee,AT323
+50399,Wahlkarten - Salzburg-Umgebung,AT323
+50401,Altenmarkt im Pongau,AT322
+50402,Bad Hofgastein,AT322
+50403,Bad Gastein,AT322
+50404,Bischofshofen,AT322
+50405,Dorfgastein,AT322
+50406,Eben im Pongau,AT322
+50407,Filzmoos,AT322
+50408,Flachau,AT322
+50409,Forstau,AT322
+50410,Goldegg,AT322
+50411,Großarl,AT322
+50412,Hüttau,AT322
+50413,Hüttschlag,AT322
+50414,Kleinarl,AT322
+50415,Mühlbach am Hochkönig,AT322
+50416,Pfarrwerfen,AT322
+50417,Radstadt,AT322
+50418,Sankt Johann im Pongau,AT322
+50419,Sankt Martin am Tennengebirge,AT322
+50420,Sankt Veit im Pongau,AT322
+50421,Schwarzach im Pongau,AT322
+50422,Untertauern,AT322
+50423,Wagrain,AT322
+50424,Werfen,AT322
+50425,Werfenweng,AT322
+50499,Wahlkarten - Sankt Johann im Pongau,AT322
+50501,Göriach,AT321
+50502,Lessach,AT321
+50503,Mariapfarr,AT321
+50504,Mauterndorf,AT321
+50505,Muhr,AT321
+50506,Ramingstein,AT321
+50507,Sankt Andrä im Lungau,AT321
+50508,Sankt Margarethen im Lungau,AT321
+50509,Sankt Michael im Lungau,AT321
+50510,Tamsweg,AT321
+50511,Thomatal,AT321
+50512,Tweng,AT321
+50513,Unternberg,AT321
+50514,Weißpriach,AT321
+50515,Zederhaus,AT321
+50599,Wahlkarten - Tamsweg,AT321
+50601,Bramberg am Wildkogel,AT322
+50602,Bruck an der Großglocknerstraße,AT322
+50603,Dienten am Hochkönig,AT322
+50604,Fusch an der Großglocknerstraße,AT322
+50605,Hollersbach im Pinzgau,AT322
+50606,Kaprun,AT322
+50607,Krimml,AT322
+50608,Lend,AT322
+50609,Leogang,AT322
+50610,Lofer,AT322
+50611,Maishofen,AT322
+50612,Maria Alm am Steinernen Meer,AT322
+50613,Mittersill,AT322
+50614,Neukirchen am Großvenediger,AT322
+50615,Niedernsill,AT322
+50616,Piesendorf,AT322
+50617,Rauris,AT322
+50618,Saalbach-Hinterglemm,AT322
+50619,Saalfelden am Steinernen Meer,AT322
+50620,Sankt Martin bei Lofer,AT322
+50621,Stuhlfelden,AT322
+50622,Taxenbach,AT322
+50623,Unken,AT322
+50624,Uttendorf,AT322
+50625,Viehhofen,AT322
+50626,Wald im Pinzgau,AT322
+50627,Weißbach bei Lofer,AT322
+50628,Zell am See,AT322
+50699,Wahlkarten - Zell am See,AT322
+60101,Graz,AT221
+60199,Wahlkarten - Graz Stadt,AT221
+60305,Frauental an der Laßnitz,AT225
+60318,Lannach,AT225
+60323,Pölfing-Brunn,AT225
+60324,Preding,AT225
+60326,Sankt Josef (Weststeiermark),AT225
+60329,Sankt Peter im Sulmtal,AT225
+60341,Wettmannstätten,AT225
+60344,Deutschlandsberg,AT225
+60345,Eibiswald,AT225
+60346,Groß Sankt Florian,AT225
+60347,Sankt Martin im Sulmtal,AT225
+60348,Sankt Stefan ob Stainz,AT225
+60349,Bad Schwanberg,AT225
+60350,Stainz,AT225
+60351,Wies,AT225
+60399,Wahlkarten - Deutschlandsberg,AT225
+60608,Feldkirchen bei Graz,AT221
+60611,Gössendorf,AT221
+60613,Gratkorn,AT221
+60617,Hart bei Graz,AT221
+60618,Haselsdorf-Tobelbad,AT221
+60619,Hausmannstätten,AT221
+60623,Kainbach bei Graz,AT221
+60624,Kalsdorf bei Graz,AT221
+60626,Kumberg,AT221
+60628,Laßnitzhöhe,AT221
+60629,Lieboch,AT221
+60632,Peggau,AT221
+60639,Sankt Bartholomä,AT221
+60641,Sankt Oswald bei Plankenwarth,AT221
+60642,Sankt Radegund bei Graz,AT221
+60645,Semriach,AT221
+60646,Stattegg,AT221
+60647,Stiwoll,AT221
+60648,Thal,AT221
+60651,Übelbach,AT221
+60653,Vasoldsberg,AT221
+60654,Weinitzen,AT221
+60655,Werndorf,AT221
+60656,Wundschuh,AT221
+60659,Deutschfeistritz,AT221
+60660,Dobl-Zwaring,AT221
+60661,Eggersdorf bei Graz,AT221
+60662,Fernitz-Mellach,AT221
+60663,Frohnleiten,AT221
+60664,Gratwein-Straßengel,AT221
+60665,Hitzendorf,AT221
+60666,Nestelbach bei Graz,AT221
+60667,Raaba-Grambach,AT221
+60668,Sankt Marein bei Graz,AT221
+60669,Seiersberg-Pirka,AT221
+60670,Premstätten,AT221
+60699,Wahlkarten - Graz-Umgebung,AT221
+61001,Allerheiligen bei Wildon,AT225
+61002,Arnfels,AT225
+61007,Empersdorf,AT225
+61008,Gabersdorf,AT225
+61012,Gralla,AT225
+61013,Großklein,AT225
+61016,Heimschuh,AT225
+61017,Hengsberg,AT225
+61019,Kitzeck im Sausal,AT225
+61020,Lang,AT225
+61021,Lebring-Sankt Margarethen,AT225
+61024,Oberhaag,AT225
+61027,Ragnitz,AT225
+61030,Sankt Andrä-Höch,AT225
+61032,Sankt Johann im Saggautal,AT225
+61033,Sankt Nikolai im Sausal,AT225
+61043,Tillmitsch,AT225
+61045,Wagna,AT225
+61049,Ehrenhausen an der Weinstraße,AT225
+61050,Gamlitz,AT225
+61051,Gleinstätten,AT225
+61052,Heiligenkreuz am Waasen,AT225
+61053,Leibnitz,AT225
+61054,Leutschach an der Weinstraße,AT225
+61055,Sankt Georgen an der Stiefing,AT225
+61057,Schwarzautal,AT225
+61059,Wildon,AT225
+61060,Sankt Veit in der Südsteiermark,AT224
+61061,Straß in Steiermark,AT225
+61099,Wahlkarten - Leibnitz,AT225
+61101,Eisenerz,AT223
+61105,Kalwang,AT223
+61106,Kammern im Liesingtal,AT223
+61107,Kraubath an der Mur,AT223
+61108,Leoben,AT223
+61109,Mautern in Steiermark,AT223
+61110,Niklasdorf,AT223
+61111,Proleb,AT223
+61112,Radmer,AT223
+61113,Sankt Michael in Obersteiermark,AT223
+61114,Sankt Peter-Freienstein,AT223
+61115,Sankt Stefan ob Leoben,AT223
+61116,Traboch,AT223
+61118,Vordernberg,AT223
+61119,Wald am Schoberpaß,AT223
+61120,Trofaiach,AT223
+61199,Wahlkarten - Leoben,AT223
+61203,Aigen im Ennstal,AT222
+61204,Altaussee,AT222
+61205,Altenmarkt bei Sankt Gallen,AT222
+61206,Ardning,AT222
+61207,Bad Aussee,AT222
+61213,Gröbming,AT222
+61215,Grundlsee,AT222
+61217,Haus,AT222
+61222,Lassing,AT222
+61236,Ramsau am Dachstein,AT222
+61243,Selzthal,AT222
+61247,Trieben,AT222
+61251,Wildalpen,AT222
+61252,Wörschach,AT222
+61253,Admont,AT222
+61254,Aich,AT222
+61255,Bad Mitterndorf,AT222
+61256,Gaishorn am See,AT222
+61257,Irdning-Donnersbachtal,AT222
+61258,Landl,AT222
+61259,Liezen,AT222
+61260,Michaelerberg-Pruggern,AT222
+61261,Mitterberg-Sankt Martin,AT222
+61262,Öblarn,AT222
+61263,Rottenmann,AT222
+61264,Sankt Gallen,AT222
+61265,Schladming,AT222
+61266,Sölk,AT222
+61267,Stainach-Pürgg,AT222
+61299,Wahlkarten - Liezen,AT222
+61410,Mühlen,AT226
+61413,Niederwölz,AT226
+61425,St. Peter am Kammersberg,AT226
+61428,Schöder,AT226
+61437,Krakau,AT226
+61438,Murau,AT226
+61439,Neumarkt in der Steiermark,AT226
+61440,Oberwölz,AT226
+61441,Ranten,AT226
+61442,Sankt Georgen am Kreischberg,AT226
+61443,Sankt Lambrecht,AT226
+61444,Scheifling,AT226
+61445,Stadl-Predlitz,AT226
+61446,Teufenbach-Katsch,AT226
+61499,Wahlkarten - Murau,AT226
+61611,Krottendorf-Gaisfeld,AT225
+61612,Ligist,AT225
+61615,Mooskirchen,AT225
+61618,Rosental an der Kainach,AT225
+61621,Sankt Martin am Wöllmißberg,AT225
+61624,Stallhofen,AT225
+61625,Voitsberg,AT225
+61626,Bärnbach,AT225
+61627,Edelschrott,AT225
+61628,Geistthal-Södingberg,AT225
+61629,Hirschegg-Pack,AT225
+61630,Kainach bei Voitsberg,AT225
+61631,Köflach,AT225
+61632,Maria Lankowitz,AT225
+61633,Söding-Sankt Johann,AT225
+61699,Wahlkarten - Voitsberg,AT225
+61701,Albersdorf-Prebuch,AT224
+61708,Fischbach,AT224
+61710,Floing,AT224
+61711,Gasen,AT224
+61716,Markt Hartmannsdorf,AT224
+61719,Hofstätten an der Raab,AT224
+61727,Ludersdorf-Wilfersdorf,AT224
+61728,Miesenbach bei Birkfeld,AT224
+61729,Mitterdorf an der Raab,AT224
+61730,Mortantsch,AT224
+61731,Naas,AT224
+61740,Puch bei Weiz,AT224
+61741,Ratten,AT224
+61743,Rettenegg,AT224
+61744,St. Kathrein am Hauenstein,AT224
+61745,Sankt Kathrein am Offenegg,AT224
+61746,St. Margarethen an der Raab,AT224
+61748,Sinabelkirchen,AT224
+61750,Strallegg,AT224
+61751,Thannhausen,AT224
+61756,Anger,AT224
+61757,Birkfeld,AT224
+61758,Fladnitz an der Teichalm,AT224
+61759,Gersdorf an der Feistritz,AT224
+61760,Gleisdorf,AT224
+61761,Gutenberg,AT224
+61762,Ilztal,AT224
+61763,Passail,AT224
+61764,Pischelsdorf am Kulm,AT224
+61765,Sankt Ruprecht an der Raab,AT224
+61766,Weiz,AT224
+61799,Wahlkarten - Weiz,AT224
+62007,Fohnsdorf,AT226
+62008,Gaal,AT226
+62010,Hohentauern,AT226
+62014,Kobenz,AT226
+62021,Pusterwald,AT226
+62026,Sankt Georgen ob Judenburg,AT226
+62032,Sankt Peter ob Judenburg,AT226
+62034,Seckau,AT226
+62036,Unzmarkt-Frauenburg,AT226
+62038,Zeltweg,AT226
+62039,Lobmingtal,AT226
+62040,Judenburg,AT226
+62041,Knittelfeld,AT226
+62042,Obdach,AT226
+62043,Pöls-Oberkurzheim,AT226
+62044,Pölstal,AT226
+62045,Sankt Marein-Feistritz,AT226
+62046,Sankt Margarethen bei Knittelfeld,AT226
+62047,Spielberg,AT226
+62048,Weißkirchen in Steiermark,AT226
+62099,Wahlkarten - Murtal,AT226
+62105,Breitenau am Hochlantsch,AT223
+62115,Krieglach,AT223
+62116,Langenwang,AT223
+62125,Pernegg an der Mur,AT223
+62128,Sankt Lorenzen im Mürztal,AT223
+62131,Spital am Semmering,AT223
+62132,Stanz im Mürztal,AT223
+62135,Turnau,AT223
+62138,Aflenz,AT223
+62139,Bruck an der Mur,AT223
+62140,Kapfenberg,AT223
+62141,Kindberg,AT223
+62142,Mariazell,AT223
+62143,Mürzzuschlag,AT223
+62144,Neuberg an der Mürz,AT223
+62145,Sankt Barbara im Mürztal,AT223
+62146,Sankt Marein im Mürztal,AT223
+62147,Thörl,AT223
+62148,Tragöß-Sankt Katharein,AT223
+62199,Wahlkarten - Bruck-Mürzzuschlag,AT223
+62202,Bad Blumau,AT224
+62205,Buch-St. Magdalena,AT224
+62206,Burgau,AT224
+62209,Ebersdorf,AT224
+62211,Friedberg,AT224
+62214,Greinbach,AT224
+62216,Großsteinbach,AT224
+62219,Hartberg,AT224
+62220,Hartberg Umgebung,AT224
+62226,Lafnitz,AT224
+62232,Ottendorf an der Rittschein,AT224
+62233,Pinggau,AT224
+62235,Pöllauberg,AT224
+62242,Sankt Jakob im Walde,AT224
+62244,Sankt Johann in der Haide,AT224
+62245,Sankt Lorenzen am Wechsel,AT224
+62247,Schäffern,AT224
+62252,Söchau,AT224
+62256,Stubenberg,AT224
+62262,Wenigzell,AT224
+62264,Bad Waltersdorf,AT224
+62265,Dechantskirchen,AT224
+62266,Feistritztal,AT224
+62267,Fürstenfeld,AT224
+62268,Grafendorf bei Hartberg,AT224
+62269,Großwilfersdorf,AT224
+62270,Hartl,AT224
+62271,Ilz,AT224
+62272,Kaindorf,AT224
+62273,Bad Loipersdorf,AT224
+62274,Neudau,AT224
+62275,Pöllau,AT224
+62276,Rohr bei Hartberg,AT224
+62277,Rohrbach an der Lafnitz,AT224
+62278,Vorau,AT224
+62279,Waldbach-Mönichwald,AT224
+62299,Wahlkarten - Hartberg-Fürstenfeld,AT224
+62311,Edelsbach bei Feldbach,AT224
+62314,Eichkögl,AT224
+62326,Halbenrain,AT224
+62330,Jagerberg,AT224
+62332,Kapfenstein,AT224
+62335,Klöch,AT224
+62343,Mettersdorf am Saßbach,AT224
+62368,Tieschen,AT224
+62372,Unterlamm,AT224
+62375,Bad Gleichenberg,AT224
+62376,Bad Radkersburg,AT224
+62377,Deutsch Goritz,AT224
+62378,Fehring,AT224
+62379,Feldbach,AT224
+62380,Gnas,AT224
+62381,Kirchbach-Zerlach,AT224
+62382,Kirchberg an der Raab,AT224
+62383,Mureck,AT224
+62384,Paldau,AT224
+62385,Pirching am Traubenberg,AT224
+62386,Riegersburg,AT224
+62387,Sankt Anna am Aigen,AT224
+62388,Sankt Peter am Ottersbach,AT224
+62389,Sankt Stefan im Rosental,AT224
+62390,Straden,AT224
+62399,Wahlkarten - Südoststeiermark,AT224
+70101,Innsbruck,AT332
+70199,Wahlkarten - Innsbruck Stadt,AT332
+70201,Arzl im Pitztal,AT334
+70202,Haiming,AT334
+70203,Imst,AT334
+70204,Imsterberg,AT334
+70205,Jerzens,AT334
+70206,Karres,AT334
+70207,Karrösten,AT334
+70208,Längenfeld,AT334
+70209,Mieming,AT334
+70210,Mils bei Imst,AT334
+70211,Mötz,AT334
+70212,Nassereith,AT334
+70213,Obsteig,AT334
+70214,Oetz,AT334
+70215,Rietz,AT334
+70216,Roppen,AT334
+70217,St. Leonhard im Pitztal,AT334
+70218,Sautens,AT334
+70219,Silz,AT334
+70220,Sölden,AT334
+70221,Stams,AT334
+70222,Tarrenz,AT334
+70223,Umhausen,AT334
+70224,Wenns,AT334
+70299,Wahlkarten - Imst,AT334
+70301,Absam,AT332
+70302,Aldrans,AT332
+70303,Ampass,AT332
+70304,Axams,AT332
+70305,Baumkirchen,AT332
+70306,Birgitz,AT332
+70307,Ellbögen,AT332
+70308,Flaurling,AT332
+70309,Fritzens,AT332
+70310,Fulpmes,AT332
+70311,Gnadenwald,AT332
+70312,Götzens,AT332
+70313,Gries am Brenner,AT332
+70314,Gries im Sellrain,AT332
+70315,Grinzens,AT332
+70317,Gschnitz,AT332
+70318,Hatting,AT332
+70319,Inzing,AT332
+70320,Kematen in Tirol,AT332
+70322,Kolsass,AT332
+70323,Kolsassberg,AT332
+70325,Lans,AT332
+70326,Leutasch,AT332
+70328,Mieders,AT332
+70329,Mils,AT332
+70331,Mutters,AT332
+70332,Natters,AT332
+70333,Navis,AT332
+70334,Neustift im Stubaital,AT332
+70335,Oberhofen im Inntal,AT332
+70336,Obernberg am Brenner,AT332
+70337,Oberperfuss,AT332
+70338,Patsch,AT332
+70339,Pettnau,AT332
+70340,Pfaffenhofen,AT332
+70342,Polling in Tirol,AT332
+70343,Ranggen,AT332
+70344,Reith bei Seefeld,AT332
+70345,Rinn,AT332
+70346,Rum,AT332
+70347,St. Sigmund im Sellrain,AT332
+70348,Scharnitz,AT332
+70349,Schmirn,AT332
+70350,Schönberg im Stubaital,AT332
+70351,Seefeld in Tirol,AT332
+70352,Sellrain,AT332
+70353,Sistrans,AT332
+70354,Hall in Tirol,AT332
+70355,Steinach am Brenner,AT332
+70356,Telfes im Stubai,AT332
+70357,Telfs,AT332
+70358,Thaur,AT332
+70359,Trins,AT332
+70360,Tulfes,AT332
+70361,Unterperfuss,AT332
+70362,Vals,AT332
+70364,Völs,AT332
+70365,Volders,AT332
+70366,Wattenberg,AT332
+70367,Wattens,AT332
+70368,Wildermieming,AT332
+70369,Zirl,AT332
+70370,Matrei am Brenner,AT332
+70399,Wahlkarten - Innsbruck-Land,AT332
+70401,Aurach bei Kitzbühel,AT335
+70402,Brixen im Thale,AT335
+70403,Fieberbrunn,AT335
+70404,Going am Wilden Kaiser,AT335
+70405,Hochfilzen,AT335
+70406,Hopfgarten im Brixental,AT335
+70407,Itter,AT335
+70408,Jochberg,AT335
+70409,Kirchberg in Tirol,AT335
+70410,Kirchdorf in Tirol,AT335
+70411,Kitzbühel,AT335
+70412,Kössen,AT335
+70413,Oberndorf in Tirol,AT335
+70414,Reith bei Kitzbühel,AT335
+70415,St. Jakob in Haus,AT335
+70416,St. Johann in Tirol,AT335
+70417,St. Ulrich am Pillersee,AT335
+70418,Schwendt,AT335
+70419,Waidring,AT335
+70420,Westendorf,AT335
+70499,Wahlkarten - Kitzbühel,AT335
+70501,Alpbach,AT335
+70502,Angath,AT335
+70503,Bad Häring,AT335
+70504,Brandenberg,AT335
+70505,Breitenbach am Inn,AT335
+70506,Brixlegg,AT335
+70508,Ebbs,AT335
+70509,Ellmau,AT335
+70510,Erl,AT335
+70511,Kirchbichl,AT335
+70512,Kramsach,AT335
+70513,Kufstein,AT335
+70514,Kundl,AT335
+70515,Langkampfen,AT335
+70516,Mariastein,AT335
+70517,Münster,AT335
+70518,Niederndorf,AT335
+70519,Niederndorferberg,AT335
+70520,Radfeld,AT335
+70521,Rattenberg,AT335
+70522,Reith im Alpbachtal,AT335
+70523,Rettenschöss,AT335
+70524,Scheffau am Wilden Kaiser,AT335
+70525,Schwoich,AT335
+70526,Söll,AT335
+70527,Thiersee,AT335
+70528,Angerberg,AT335
+70529,Walchsee,AT335
+70530,Wildschönau,AT335
+70531,Wörgl,AT335
+70599,Wahlkarten - Kufstein,AT335
+70601,Faggen,AT334
+70602,Fendels,AT334
+70603,Fiss,AT334
+70604,Fließ,AT334
+70605,Flirsch,AT334
+70606,Galtür,AT334
+70607,Grins,AT334
+70608,Ischgl,AT334
+70609,Kappl,AT334
+70610,Kaunerberg,AT334
+70611,Kaunertal,AT334
+70612,Kauns,AT334
+70613,Ladis,AT334
+70614,Landeck,AT334
+70615,Nauders,AT334
+70616,Pettneu am Arlberg,AT334
+70617,Pfunds,AT334
+70618,Pians,AT334
+70619,Prutz,AT334
+70620,Ried im Oberinntal,AT334
+70621,St. Anton am Arlberg,AT334
+70622,Schönwies,AT334
+70623,See,AT334
+70624,Serfaus,AT334
+70625,Spiss,AT334
+70626,Stanz bei Landeck,AT334
+70627,Strengen,AT334
+70628,Tobadill,AT334
+70629,Tösens,AT334
+70630,Zams,AT334
+70699,Wahlkarten - Landeck,AT334
+70701,Abfaltersbach,AT333
+70702,Ainet,AT333
+70703,Amlach,AT333
+70704,Anras,AT333
+70705,Assling,AT333
+70706,Außervillgraten,AT333
+70707,Dölsach,AT333
+70708,Gaimberg,AT333
+70709,Hopfgarten in Defereggen,AT333
+70710,Innervillgraten,AT333
+70711,Iselsberg-Stronach,AT333
+70712,Kals am Großglockner,AT333
+70713,Kartitsch,AT333
+70714,Lavant,AT333
+70715,Leisach,AT333
+70716,Lienz,AT333
+70717,Matrei in Osttirol,AT333
+70718,Nikolsdorf,AT333
+70719,Nußdorf-Debant,AT333
+70720,Oberlienz,AT333
+70721,Obertilliach,AT333
+70723,Prägraten am Großvenediger,AT333
+70724,St. Jakob in Defereggen,AT333
+70725,St. Johann im Walde,AT333
+70726,St. Veit in Defereggen,AT333
+70727,Schlaiten,AT333
+70728,Sillian,AT333
+70729,Strassen,AT333
+70731,Thurn,AT333
+70732,Tristach,AT333
+70733,Untertilliach,AT333
+70734,Virgen,AT333
+70735,Heinfels,AT333
+70799,Wahlkarten - Lienz,AT333
+70801,Bach,AT331
+70802,Berwang,AT331
+70803,Biberwier,AT331
+70804,Bichlbach,AT331
+70805,Breitenwang,AT331
+70806,Ehenbichl,AT331
+70807,Ehrwald,AT331
+70808,Elbigenalp,AT331
+70809,Elmen,AT331
+70810,Forchach,AT331
+70811,Grän,AT331
+70812,Gramais,AT331
+70813,Häselgehr,AT331
+70814,Heiterwang,AT331
+70815,Hinterhornbach,AT331
+70816,Höfen,AT331
+70817,Holzgau,AT331
+70818,Jungholz,AT331
+70819,Kaisers,AT331
+70820,Lechaschau,AT331
+70821,Lermoos,AT331
+70822,Musau,AT331
+70823,Namlos,AT331
+70824,Nesselwängle,AT331
+70825,Pfafflar,AT331
+70826,Pflach,AT331
+70827,Pinswang,AT331
+70828,Reutte,AT331
+70829,Schattwald,AT331
+70830,Stanzach,AT331
+70831,Steeg,AT331
+70832,Tannheim,AT331
+70833,Vils,AT331
+70834,Vorderhornbach,AT331
+70835,Wängle,AT331
+70836,Weißenbach am Lech,AT331
+70837,Zöblen,AT331
+70899,Wahlkarten - Reutte,AT331
+70901,Achenkirch,AT335
+70902,Aschau im Zillertal,AT335
+70903,Brandberg,AT335
+70904,Bruck am Ziller,AT335
+70905,Buch in Tirol,AT335
+70907,Eben am Achensee,AT335
+70908,Finkenberg,AT335
+70909,Fügen,AT335
+70910,Fügenberg,AT335
+70911,Gallzein,AT335
+70912,Gerlos,AT335
+70913,Gerlosberg,AT335
+70914,Hainzenberg,AT335
+70915,Hart im Zillertal,AT335
+70916,Hippach,AT335
+70917,Jenbach,AT335
+70918,Kaltenbach,AT335
+70920,Mayrhofen,AT335
+70921,Pill,AT335
+70922,Ramsau im Zillertal,AT335
+70923,Ried im Zillertal,AT335
+70924,Rohrberg,AT335
+70925,Schlitters,AT335
+70926,Schwaz,AT335
+70927,Schwendau,AT335
+70928,Stans,AT335
+70929,Steinberg am Rofan,AT335
+70930,Strass im Zillertal,AT335
+70931,Stumm,AT335
+70932,Stummerberg,AT335
+70933,Terfens,AT335
+70934,Tux,AT335
+70935,Uderns,AT335
+70936,Vomp,AT335
+70937,Weer,AT335
+70938,Weerberg,AT335
+70939,Wiesing,AT335
+70940,Zell am Ziller,AT335
+70941,Zellberg,AT335
+70999,Wahlkarten - Schwaz,AT335
+80101,Bartholomäberg,AT341
+80102,Blons,AT341
+80103,Bludenz,AT341
+80104,Bludesch,AT341
+80105,Brand,AT341
+80106,Bürs,AT341
+80107,Bürserberg,AT341
+80108,Dalaas,AT341
+80109,Fontanella,AT341
+80110,Gaschurn,AT341
+80111,Innerbraz,AT341
+80112,Klösterle,AT341
+80113,Lech,AT341
+80114,Lorüns,AT341
+80115,Ludesch,AT341
+80116,Nenzing,AT341
+80117,Nüziders,AT341
+80118,Raggal,AT341
+80119,St. Anton im Montafon,AT341
+80120,St. Gallenkirch,AT341
+80121,St. Gerold,AT341
+80122,Schruns,AT341
+80123,Silbertal,AT341
+80124,Sonntag,AT341
+80125,Stallehr,AT341
+80126,Thüringen,AT341
+80127,Thüringerberg,AT341
+80128,Tschagguns,AT341
+80129,Vandans,AT341
+80199,Wahlkarten - Bludenz,AT341
+80201,Alberschwende,AT342
+80202,Andelsbuch,AT341
+80203,Au,AT341
+80204,Bezau,AT341
+80205,Bildstein,AT342
+80206,Bizau,AT341
+80207,Bregenz,AT342
+80208,Buch,AT342
+80209,Damüls,AT341
+80210,Doren,AT342
+80211,Egg,AT341
+80212,Eichenberg,AT342
+80213,Fußach,AT342
+80214,Gaißau,AT342
+80215,Hard,AT342
+80216,Hittisau,AT341
+80217,Höchst,AT342
+80218,Hörbranz,AT342
+80219,Hohenweiler,AT342
+80220,Kennelbach,AT342
+80221,Krumbach,AT341
+80222,Langen bei Bregenz,AT342
+80223,Langenegg,AT341
+80224,Lauterach,AT342
+80225,Lingenau,AT341
+80226,Lochau,AT342
+80227,Mellau,AT341
+80228,Mittelberg,AT341
+80229,Möggers,AT342
+80230,Reuthe,AT341
+80231,Riefensberg,AT342
+80232,Schnepfau,AT341
+80233,Schoppernau,AT341
+80234,Schröcken,AT341
+80235,Schwarzach,AT342
+80236,Schwarzenberg,AT341
+80237,Sibratsgfäll,AT341
+80238,Sulzberg,AT342
+80239,Warth,AT341
+80240,Wolfurt,AT342
+80299,Wahlkarten - Bregenz,AT342
+80301,Dornbirn,AT342
+80302,Hohenems,AT342
+80303,Lustenau,AT342
+80399,Wahlkarten - Dornbirn,AT342
+80401,Altach,AT342
+80402,Düns,AT342
+80403,Dünserberg,AT342
+80404,Feldkirch,AT342
+80405,Frastanz,AT342
+80406,Fraxern,AT342
+80407,Göfis,AT342
+80408,Götzis,AT342
+80409,Klaus,AT342
+80410,Koblach,AT342
+80411,Laterns,AT342
+80412,Mäder,AT342
+80413,Meiningen,AT342
+80414,Rankweil,AT342
+80415,Röns,AT342
+80416,Röthis,AT342
+80417,Satteins,AT342
+80418,Schlins,AT342
+80419,Schnifis,AT342
+80420,Sulz,AT342
+80421,Übersaxen,AT342
+80422,Viktorsberg,AT342
+80423,Weiler,AT342
+80424,Zwischenwasser,AT342
+80499,Wahlkarten - Feldkirch,AT342
+90099,Wahlkarten - Wien,AT130
+90001,Wien,AT130

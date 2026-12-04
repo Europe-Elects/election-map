@@ -2,7 +2,7 @@
 
 A zoomable map of election results across Europe. You choose:
 - the election: EP, national, regional or local;
-- the level: country, NUTS 1, NUTS 2, NUTS 3 or municipality;
+- the level: country, NUTS 1, NUTS 2, NUTS 3, electoral district (where a country's results come by district) or municipality;
 - the Europarty. The default view colours each area by its strongest Europarty. Picking a Europarty shades each area by that Europarty's vote share instead.
 
 Clicking an area zooms in on it and shows its full results by Europarty and by party.
@@ -31,7 +31,7 @@ Each row is one party in one area. The columns can come in any order. The files 
 | `date` | yes | `2024-06-09` | YYYY-MM-DD. The newest election opens first |
 | `type` | yes | `EP` | `EP`, `national`, `regional` or `local` |
 | `country` | yes | `DE` | ISO-2 code, as used by Eurostat (Greece = `EL`) |
-| `level` | yes | `3` | `0` = country, `1`/`2`/`3` = NUTS, `lau` = municipality |
+| `level` | yes | `3` | `0` = country, `1`/`2`/`3` = NUTS, `district` = electoral district (needs `geo/district/<CC>.json`), `lau` = municipality |
 | `code` | yes | `DE212` | The NUTS 2024 code, or the GISCO LAU id for municipalities (`DE_09162000`). For countries outside NUTS, like the UK, Ukraine or Moldova, use the ISO-2 code (country level only) |
 | `name` | | `München` | If left empty, the boundary file's name is used |
 | `party` | yes | `CSU` | |
@@ -54,7 +54,7 @@ See `raw/TEMPLATE.csv.example`.
 | Norway Storting 2025 | Valgdirektoratet | Municipality |
 | Romania Senate 2024 | Permanent Electoral Authority | Municipality |
 | Hungary National Assembly 2022 (list votes) | National Election Office | Municipality (Budapest as one) |
-| Slovenia National Assembly 2026 | State Election Commission | NUTS 3 (results are per electoral district) |
+| Slovenia National Assembly 2026 | State Election Commission | Electoral district (88 volilni okraji) |
 | Liechtenstein Landtag 2025 | | Municipality |
 | Bundestag 2025, Rhineland-Palatinate only (second votes) | | Municipality |
 | Montenegro Parliament 1992–2023, presidential 1990–2023 | | Municipality |
@@ -65,6 +65,12 @@ Notes:
 - Vienna is a single municipality on the map, so it appears as one area.
 - In Rhineland-Palatinate, postal votes counted for a whole Verbandsgemeinde can't be assigned to a single municipality. They count towards the district (NUTS 3) and above, but the municipal shares are based on ballot-box votes.
 - French municipal lists carry "nuances" (LDVD, LUG …), not parties. Only the party nuances (LRN, LLR, LSOC …) are linked to a Europarty.
+
+## Electoral districts
+
+Some countries report results by electoral district, not by municipality. For these, the map has a **District** level, drawn from `geo/district/<CC>.json`.
+- **Slovenia:** the 88 volilni okraji, from GURS's Register of Spatial Units (CC BY 4.0).
+- **Other countries:** to add Irish or Italian constituencies, for example, run `convert/district_boundaries.sh` on the boundary file. Then write the results with `level` = `district`, the district ids as `code`, and each district's NUTS 3 region in `nuts3`, so they add up to NUTS 3 and above.
 
 ## Converting results
 

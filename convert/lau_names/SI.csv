@@ -1,0 +1,89 @@
+code,name,nuts3
+1001,Jesenice,SI042
+1002,Radovljica 1,SI042
+1003,Radovljica 2,SI042
+1004,Kranj 1,SI042
+1005,Kranj 2,SI042
+1006,Kranj 3,SI042
+1007,Tržič,SI042
+1008,Škofja Loka 1,SI042
+1009,Škofja Loka 2,SI042
+1010,Kamnik,SI041
+1011,Idrija,SI043
+2001,Tolmin,SI043
+2002,Piran,SI044
+2003,Izola,SI044
+2004,Koper 1,SI044
+2005,Koper 2,SI044
+2006,Sežana,SI044
+2007,Ilirska Bistrica,SI038
+2008,Postojna,SI038
+2009,Nova Gorica 1,SI043
+2010,Nova Gorica 2,SI043
+2011,Ajdovščina,SI043
+3001,Logatec,SI038
+3002,Vrhnika,SI041
+3003,Ljubljana Vič-Rudnik 1,SI041
+3004,Ljubljana Vič-Rudnik 2,SI041
+3005,Ljubljana Vič-Rudnik 3,SI041
+3006,Ljubljana Vič-Rudnik 4,SI041
+3007,Ljubljana Center,SI041
+3008,Ljubljana Šiška 1,SI041
+3009,Ljubljana Šiška 2,SI041
+3010,Ljubljana Šiška 3,SI041
+3011,Ljubljana Šiška 4,SI041
+4001,Kočevje,SI037
+4002,Ribnica-Dobrepolje,SI037
+4003,Grosuplje,SI031
+4004,Ivančna Gorica,SI041
+4005,Ljubljana Moste-Polje 1,SI041
+4006,Ljubljana Moste-Polje 2,SI041
+4007,Ljubljana Moste-Polje 3,SI041
+4008,Ljubljana Bežigrad 1,SI041
+4009,Ljubljana Bežigrad 2,SI041
+4010,Domžale 1,SI041
+4011,Domžale 2,SI041
+5001,Šentjur,SI034
+5002,Celje 1,SI034
+5003,Celje 2,SI034
+5004,Žalec 1,SI034
+5005,Žalec 2,SI034
+5006,Mozirje,SI034
+5007,Velenje 1,SI034
+5008,Velenje 2,SI034
+5009,Slovenj Gradec,SI033
+5010,Ravne Na Koroškem,SI033
+5011,Radlje,SI033
+6001,Črnomelj,SI037
+6002,Novo Mesto 1,SI037
+6003,Novo Mesto 2,SI037
+6004,Trebnje,SI037
+6005,Brežice,SI036
+6006,Krško,SI036
+6007,Sevnica,SI036
+6008,Laško,SI034
+6009,Litija,SI041
+6010,Hrastnik-Trbovlje,SI035
+6011,Zagorje,SI035
+7001,Šmarje Pri Jelšah,SI034
+7002,Slovenska Bistrica,SI032
+7003,Slovenske Konjice,SI034
+7004,Ruše,SI032
+7005,Maribor 1,SI032
+7006,Maribor 2,SI032
+7007,Maribor 3,SI032
+7008,Maribor 4,SI032
+7009,Maribor 5,SI032
+7010,Maribor 6,SI032
+7011,Maribor 7,SI032
+8001,Lendava,SI031
+8002,Ormož,SI031
+8003,Ljutomer,SI031
+8004,Murska Sobota 1,SI031
+8005,Murska Sobota 2,SI031
+8006,Gornja Radgona,SI031
+8007,Lenart,SI032
+8008,Pesnica,SI032
+8009,Ptuj 1,SI032
+8010,Ptuj 2,SI032
+8011,Ptuj 3,SI032

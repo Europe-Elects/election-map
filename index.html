@@ -81,7 +81,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <label class="ctl"><span>Election</span><select id="election"></select></label>
     <div class="ctl"><span>Level</span>
       <div class="seg" id="levels" role="group" aria-label="Administrative level">
-        <button data-l="0">Country</button><button data-l="1">NUTS 1</button><button data-l="2">NUTS 2</button><button data-l="3">NUTS 3</button><button data-l="lau">Municipality</button>
+        <button data-l="0">Country</button><button data-l="1">NUTS 1</button><button data-l="2">NUTS 2</button><button data-l="3">NUTS 3</button><button data-l="district">District</button><button data-l="lau">Municipality</button>
       </div>
     </div>
     <label class="ctl"><span>Europarty</span><select id="party"><option value="">Strongest Europarty</option></select></label>
@@ -132,7 +132,7 @@ const EUROPARTIES = [
 const EP = Object.fromEntries(EUROPARTIES.map(([id, name, ideo, color], i) => [id, { id, name, ideo, color, i }]));
 const epOf = (id) => EP[id] || { id, name: id, ideo: '', color: '#5B6170', i: 99 };
 const epLabel = (id) => { const e = epOf(id); return id === '' ? 'No Europarty' : (e.ideo ? `${e.ideo} ${id === 'Patriots.eu' ? 'PfE' : id}` : id); };
-const LEVEL_NAMES = { 0: 'Country', 1: 'NUTS 1', 2: 'NUTS 2', 3: 'NUTS 3', lau: 'Municipality' };
+const LEVEL_NAMES = { 0: 'Country', 1: 'NUTS 1', 2: 'NUTS 2', 3: 'NUTS 3', district: 'Electoral district', lau: 'Municipality' };
 const TYPE_NAMES = { EP: 'European Parliament', national: 'National', presidential: 'Presidential', regional: 'Regional', local: 'Local' };
 const pct = (v) => (v == null ? '–' : `${v.toFixed(1)}%`);
 const fmt = d3.format(',');
@@ -140,7 +140,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 const params = new URLSearchParams(location.search);
 const state = { elections: [], el: null, res: null, level: null, party: params.get('party') || '', sel: null };
-const cache = { nuts: {}, lau: {}, res: {} };
+const cache = { nuts: {}, lau: {}, district: {}, res: {} };
 
 const svg = d3.select('#map'), root = svg.append('g'), gBg = root.append('g'), gAreas = root.append('g'), gLines = root.append('g');
 const tip = document.getElementById('tip'), statusEl = document.getElementById('status');
@@ -149,7 +149,7 @@ let path, W = 0, H = 0;
 // ---------- geography ----------
 const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
 async function nuts(level) {
-  const l = level === 'lau' ? 3 : level;
+  const l = level === 'lau' || level === 'district' ? 3 : level;
   if (!cache.nuts[l]) {
     const t = await getJSON(`geo/nuts/${l}.json`);
     cache.nuts[l] = { regions: topojson.feature(t, t.objects.nutsrg).features, others: topojson.feature(t, t.objects.cntrg).features,
@@ -157,22 +157,23 @@ async function nuts(level) {
   }
   return cache.nuts[l];
 }
-async function lau(cc) {
-  if (!(cc in cache.lau)) {
-    try { const t = await getJSON(`geo/lau/${cc}.json`); cache.lau[cc] = topojson.feature(t, t.objects.lau || Object.values(t.objects)[0]).features; }
-    catch (e) { console.warn('No municipal boundaries for', cc, e.message); cache.lau[cc] = []; }
+// Municipalities (geo/lau) and electoral districts (geo/district) come in one boundary file per country.
+async function subGeo(kind, cc) {
+  if (!(cc in cache[kind])) {
+    try { const t = await getJSON(`geo/${kind}/${cc}.json`); cache[kind][cc] = topojson.feature(t, t.objects[kind] || Object.values(t.objects)[0]).features; }
+    catch (e) { console.warn(`No ${kind} boundaries for`, cc, e.message); cache[kind][cc] = []; }
   }
-  return cache.lau[cc];
+  return cache[kind][cc];
 }
 
 // Municipal results are stored per country and loaded only when the municipal level is shown.
-async function lauResults(ccs) {
+async function subResults(kind, ccs) {
   const id = state.el.id, res = state.res;
-  res.levels.lau = res.levels.lau || {};
-  res._lauLoaded = res._lauLoaded || new Set();
-  await Promise.all(ccs.filter((cc) => !res._lauLoaded.has(cc)).map(async (cc) => {
-    try { Object.assign(res.levels.lau, await getJSON(`data/results/${encodeURIComponent(id)}/lau/${cc}.json`)); } catch (e) { console.warn(e.message); }
-    res._lauLoaded.add(cc);
+  res.levels[kind] = res.levels[kind] || {};
+  res._loaded = res._loaded || new Set();
+  await Promise.all(ccs.filter((cc) => !res._loaded.has(kind + cc)).map(async (cc) => {
+    try { Object.assign(res.levels[kind], await getJSON(`data/results/${encodeURIComponent(id)}/${kind}/${cc}.json`)); } catch (e) { console.warn(e.message); }
+    res._loaded.add(kind + cc);
   }));
   if (state.el.id === id) fillParties();
 }
@@ -227,14 +228,14 @@ async function draw() {
   if (!path) setupProjection(g.bbox);
   let lv = state.res?.levels?.[lvl] || {};
   let feats;
-  if (lvl === 'lau') {
-    const ccs = el.lauCountries || [];
-    await lauResults(ccs);
-    lv = state.res.levels.lau || {};
-    feats = (await Promise.all(ccs.map(lau))).flat();
-    const missing = ccs.filter((c) => !cache.lau[c].length);
+  if (lvl === 'lau' || lvl === 'district') {
+    const ccs = el[lvl + 'Countries'] || [];
+    await subResults(lvl, ccs);
+    lv = state.res.levels[lvl] || {};
+    feats = (await Promise.all(ccs.map((cc) => subGeo(lvl, cc)))).flat();
+    const missing = ccs.filter((c) => !cache[lvl][c].length);
     statusEl.hidden = !(missing.length && !feats.length);
-    statusEl.textContent = missing.length ? `Municipal boundaries for ${missing.join(', ')} aren't built yet.` : '';
+    statusEl.textContent = missing.length ? `${lvl === 'lau' ? 'Municipal' : 'District'} boundaries for ${missing.join(', ')} aren't available yet.` : '';
   } else {
     // Only the countries this election covers; the rest stays plain background.
     const ccs = new Set(el?.countries || []);
@@ -357,7 +358,7 @@ function fillParties() {
 function fillLevels() {
   const avail = new Set(state.el?.levels || []);
   document.querySelectorAll('#levels button').forEach((b) => { b.disabled = !avail.has(b.dataset.l); });
-  if (!avail.has(state.level)) state.level = ['3', '2', '1', '0', 'lau'].find((l) => avail.has(l)) || '0';
+  if (!avail.has(state.level)) state.level = ['3', '2', '1', '0', 'district', 'lau'].find((l) => avail.has(l)) || '0';
   if (params.get('level') && avail.has(params.get('level')) && !state._lvlSet) { state.level = params.get('level'); }
   state._lvlSet = true;
   document.querySelectorAll('#levels button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === state.level)));
@@ -370,7 +371,8 @@ async function loadElection(id) {
   state.sel = null; document.getElementById('panel').hidden = true;
   state.autoZoom = true;
   fillLevels(); fillParties();
-  document.getElementById('launote').textContent = state.el.levels.includes('lau') ? '; LAU' : '';
+  document.getElementById('launote').textContent = (state.el.levels.includes('lau') ? '; LAU' : '') +
+    ((state.el.districtCountries || []).includes('SI') ? '. Slovenian electoral districts: GURS, Register of Spatial Units, CC BY 4.0' : '');
   document.getElementById('src').textContent = state.el.source || 'Europe Elects';
   await draw();
 }
