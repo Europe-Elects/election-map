@@ -43,7 +43,9 @@ jobs:
         run: bash scripts/build_lau.sh
 
       - name: Build results
-        run: python3 scripts/build_data.py raw data
+        run: |
+          pip install --quiet shapely
+          python3 scripts/build_data.py raw data
 
       - name: Assemble the site
         run: |
