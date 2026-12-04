@@ -118,7 +118,7 @@ class Election:
 
 # ---------------------------------------------------------------------------------------------------------
 def norway(src, raw):
-    e = Election('no2025', 'Norway Storting 2025', '2025-09-08', 'national', 'NO',
+    e = Election('no2025', 'Norway · National parliament · 2025', '2025-09-08', 'national', 'NO',
                  {'A': ['Ap', 'Arbeiderpartiet'], 'H': ['H', 'Høyre'], 'FRP': ['FrP', 'Fremskrittspartiet'], 'SP': ['Sp', 'Senterpartiet'],
                   'SV': ['SV'], 'RØDT': ['R', 'Rødt'], 'V': ['V', 'Venstre'], 'KRF': ['KrF', 'Kristelig Folkeparti'], 'MDG': ['MDG']})
     it = sheet_rows(src)
@@ -133,7 +133,7 @@ def norway(src, raw):
 
 
 def romania(src, raw):
-    e = Election('ro2024s', 'Romania Senate 2024', '2024-12-01', 'national', 'RO',
+    e = Election('ro2024s', 'Romania · National parliament · upper house · 2024', '2024-12-01', 'national', 'RO',
                  {'PARTIDUL SOCIAL DEMOCRAT': ['PSD'], 'PARTIDUL NAȚIONAL LIBERAL': ['PNL'], 'ALIANȚA PENTRU UNIREA ROMÂNILOR': ['AUR'],
                   'UNIUNEA SALVAȚI ROMÂNIA': ['USR'], 'UNIUNEA DEMOCRATĂ MAGHIARĂ DIN ROMÂNIA': ['UDMR / RMDSZ'],
                   'PARTIDUL MIȘCAREA POPULARĂ': ['PMP'], 'FORȚA DREPTEI': ['FD']})
@@ -151,7 +151,7 @@ def romania(src, raw):
 
 
 def liechtenstein(src, raw):
-    e = Election('li2025', 'Liechtenstein Landtag 2025', '2025-02-09', 'national', 'LI')
+    e = Election('li2025', 'Liechtenstein · National parliament · 2025', '2025-02-09', 'national', 'LI')
     rows = list(sheet_rows(src))
     head = rows[0]
     parties = [(i, head[i]) for i in range(len(head)) if head[i] and head[i] not in ('Gebiet', 'Beteiligung')]
@@ -164,7 +164,7 @@ def liechtenstein(src, raw):
 
 
 def burgenland(src, raw):
-    e = Election('at-bgld2026', 'Burgenland Landtag 2026', '2026-01-19', 'regional', 'AT')
+    e = Election('at-bgld2026', 'Austria (Burgenland) · Regional parliament · 2026', '2026-01-19', 'regional', 'AT')
     it = sheet_rows(src)
     h = next(it)
     pcols = [i for i, c in enumerate(h) if c == 'Party']
@@ -191,7 +191,7 @@ FR_NUANCES = {'LFI': ['LFI'], 'LCOM': ['PCF'], 'LSOC': ['PS'], 'LVEC': ['LÉ'], 
 
 
 def france_municipal(src, raw):
-    e = Election('fr-mun2026-r1', 'France municipal elections 2026 (round 1)', '2026-03-15', 'local', 'FR',
+    e = Election('fr-mun2026-r1', 'France · Local parliament · 2026 (first round)', '2026-03-15', 'local', 'FR',
                  {k: v for k, v in FR_NUANCES.items()})
     it = sheet_rows(src)
     h = next(it)
@@ -214,7 +214,7 @@ def france_municipal(src, raw):
 
 
 def madeira(src, raw, year, date):
-    e = Election(f'pt-ram{year}', f'Madeira Legislative Assembly {year}', date, 'regional', 'PT',
+    e = Election(f'pt-ram{year}', f'Portugal (Madeira) · Regional parliament · {year}', date, 'regional', 'PT',
                  {'PPD/PSD': ['PSD'], 'CH': ['CH'], 'JPP': ['JPP'], 'IL': ['IL'], 'PAN': ['PAN'], 'L': ['L'], 'B.E.': ['BE'],
                   'CDS-PP': ['CDS'], 'PCP-PEV': ['PCP', 'PEV'], 'PS': ['PS']})
     rows = list(sheet_rows(src, 'Parish'))
@@ -230,7 +230,7 @@ def madeira(src, raw, year, date):
 
 
 def denmark_regions(files, raw):
-    e = Election('dk-reg2025', 'Denmark regional councils 2025', '2025-11-18', 'regional', 'DK')
+    e = Election('dk-reg2025', 'Denmark · Regional parliament · 2025', '2025-11-18', 'regional', 'DK')
     names = lau_names('DK')
     for src in files:
         it = sheet_rows(src)
@@ -246,7 +246,7 @@ def denmark_regions(files, raw):
 
 
 def finland_regions(src, raw):
-    e = Election('fi-reg2025', 'Finland county elections 2025', '2025-04-13', 'regional', 'FI',
+    e = Election('fi-reg2025', 'Finland · Regional parliament · 2025', '2025-04-13', 'regional', 'FI',
                  {'KOK': ['Kok.'], 'VAS': ['Vas.'], 'VIHR': ['Vihr.'], 'RKP': ['SFP'], 'KESK': ['Kesk.', 'KESK']})
     with open(src, encoding='latin1') as f:
         for line in f:
@@ -258,7 +258,7 @@ def finland_regions(src, raw):
 
 
 def hungary_2022(src, raw):
-    e = Election('hu2022', 'Hungary National Assembly 2022 (lists)', '2022-04-03', 'national', 'HU',
+    e = Election('hu2022', 'Hungary · National parliament · 2022 (list vote)', '2022-04-03', 'national', 'HU',
                  {'FIDESZ': ['Fidesz'], 'EM': ['DK', 'MSZP', 'Jobbik', 'MM', 'LMP', 'P'], 'MH': ['MH'], 'MKKP': ['MKKP']})
     names = lau_names('HU')
     with open(src, encoding='utf-8-sig') as f:
@@ -300,7 +300,7 @@ def _rlp_add(e, key_digits, name, votes_by_party, kreis_nuts3):
 
 
 def rlp_landtag(src, raw):
-    e = Election('de-rp2026', 'Rhineland-Palatinate Landtag 2026', '2026-03-22', 'regional', 'DE',
+    e = Election('de-rp2026', 'Germany (Rhineland-Palatinate) · Regional parliament · 2026', '2026-03-22', 'regional', 'DE',
                  {'GRÜNE': ['GRÜNE'], 'Die Linke': ['LINKE'], 'FREIE WÄHLER': ['FW'], 'Tierschutzpartei': ['Tierschutzp.']})
     kn = _rlp_nuts3()
     rows = sheet_rows(src)
@@ -318,7 +318,7 @@ def rlp_landtag(src, raw):
 
 
 def rlp_bundestag(src, raw):
-    e = Election('de-bt2025-rp', 'Bundestag 2025 (Rhineland-Palatinate)', '2025-02-23', 'national', 'DE',
+    e = Election('de-bt2025-rp', 'Germany · National parliament · 2025 (Rhineland-Palatinate only, list vote)', '2025-02-23', 'national', 'DE',
                  {'GRÜNE': ['GRÜNE'], 'die Linke': ['LINKE'], 'FREIE WÄHLER': ['FW'], 'Tierschutzpartei': ['Tierschutzp.']})
     kn = _rlp_nuts3()
     it = sheet_rows(src)
@@ -341,15 +341,15 @@ ME_ALIASES = {'DPS-SD-DUA-LPCG': ['DPS'], 'DPS': ['DPS'], 'Pokret Evropa sad': [
 
 
 def montenegro_2023(src_parl, src_pres, raw):
-    e = Election('me2023', 'Montenegro Parliament 2023', '2023-06-11', 'national', 'ME', ME_ALIASES)
+    e = Election('me2023', 'Montenegro · National parliament · 2023', '2023-06-11', 'national', 'ME', ME_ALIASES)
     it = sheet_rows(src_parl)
     next(it)
     for r in it:
         if len(r) > 2 and r[0] and r[1]:
             e.add('lau', '', r[1], r[0], num(r[2]), 'ME000')
     e.write(raw)
-    for sheet, eid, label, date in (('Presidential_2023_R1', 'me-pres2023-r1', 'Montenegro presidential 2023 (round 1)', '2023-03-19'),
-                                    ('Presidential_2023_R2', 'me-pres2023-r2', 'Montenegro presidential 2023 (round 2)', '2023-04-02')):
+    for sheet, eid, label, date in (('Presidential_2023_R1', 'me-pres2023-r1', 'Montenegro · President / head of state · 2023 (first round)', '2023-03-19'),
+                                    ('Presidential_2023_R2', 'me-pres2023-r2', 'Montenegro · President / head of state · 2023 (second round)', '2023-04-02')):
         e = Election(eid, label, date, 'presidential', 'ME',
                      {'Milo Djukanovic': ['DPS'], 'Jakov Milatovic': ['PES!'], 'Andrija Mandic': ['NSD'], 'Aleksa Becic': ['DCG'],
                       'Draginja Vuksanovic Stankovic': ['SDP']})
@@ -370,8 +370,8 @@ def croatia_local(zip_dir, raw):
     multi = defaultdict(list)
     for r in csv.DictReader(open(os.path.join(HERE, 'lau_names', 'HR.csv'), encoding='utf-8')):
         multi[norm(r['name'])].append((r['code'], r['nuts3']))
-    council = Election('hr-mun2025', 'Croatia municipal and city councils 2025', '2025-05-18', 'local', 'HR')
-    county = Election('hr-cty2025', 'Croatia county assemblies 2025', '2025-05-18', 'regional', 'HR')
+    council = Election('hr-mun2025', 'Croatia · Local parliament · 2025', '2025-05-18', 'local', 'HR')
+    county = Election('hr-cty2025', 'Croatia · Regional parliament · 2025', '2025-05-18', 'regional', 'HR')
     base = os.path.join(zip_dir, 'krug-1')
     for zup in sorted(os.listdir(base)):
         # the county's NUTS 3 code: the one most municipalities in its folder have
@@ -419,7 +419,7 @@ def croatia_local(zip_dir, raw):
 
 def slovenia_2026(src, raw):
     """Slovenia National Assembly 2026 by electoral district (88 volilni okraji, drawn from geo/district/SI.json)."""
-    e = Election('si2026', 'Slovenia National Assembly 2026', '2026-03-22', 'national', 'SI',
+    e = Election('si2026', 'Slovenia · National parliament · 2026', '2026-03-22', 'national', 'SI',
                  {'SDS': ['SDS'], 'SD': ['SD'], 'NSi, SLS, FOKUS': ['NSi', 'SLS'], 'LEVICA IN VESNA': ['L', 'Vesna'],
                   'GIBANJE SVOBODA': ['GS'], 'SVOBODA': ['GS'], 'RESNI.CA': ['Resni.ca'], 'PIRATI': ['PSS']})
     names = {r['code']: r['nuts3'] for r in csv.DictReader(open(os.path.join(HERE, 'lau_names', 'SI.csv'), encoding='utf-8'))}
@@ -448,7 +448,7 @@ def montenegro_history(parl_dir, pres_dir, raw):
         if not m or m.group(1) not in ME_PARL_DATES:
             continue
         y = m.group(1)
-        e = Election(f'me{y}', f'Montenegro Parliament {y}', ME_PARL_DATES[y], 'national', 'ME', ME_ALIASES)
+        e = Election(f'me{y}', f'Montenegro · National parliament · {y}', ME_PARL_DATES[y], 'national', 'ME', ME_ALIASES)
         it = sheet_rows(os.path.join(parl_dir, f))
         next(it)
         for r in it:
@@ -469,8 +469,8 @@ def montenegro_history(parl_dir, pres_dir, raw):
                 sheets.append(ws)
         for n, ws in enumerate(sheets):
             date = ME_PRES_DATES[y][n] or ME_PRES_DATES[y][0]
-            rnd = f' (round {n + 1})' if len(sheets) > 1 else ''
-            e = Election(f'me-pres{y[:4]}' + (f'-r{n + 1}' if rnd else ''), f'Montenegro presidential {y}{rnd}', date, 'presidential', 'ME')
+            rnd = (' (first round)' if n == 0 else ' (second round)') if len(sheets) > 1 else ''
+            e = Election(f'me-pres{y[:4]}' + (f'-r{n + 1}' if rnd else ''), f'Montenegro · President / head of state · {y}{rnd}', date, 'presidential', 'ME')
             rows = [list(r) for r in ws.iter_rows(values_only=True)]
             h = rows[0]
             cands = [(i, c) for i, c in enumerate(h) if c and not re.search(r'municip|elector|vote|valid|source|turnout|invalid|cast|regist', str(c), re.I)]
@@ -532,8 +532,8 @@ def main(base, raw):
         lambda: croatia_local(os.environ.get('HR_DIR', 'hr'), raw),
         lambda: slovenia_2026(os.path.join(N, 'SI Slovenia national parliament election 2026.xlsx'), raw),
         lambda: montenegro_history(os.path.join(N, 'MN Montenegro national parliament elections'), os.path.join(P, 'Montenegro'), raw),
-        lambda: vienna(os.path.join(R, 'AT Vienna regional parliament election 2025.xlsx'), raw, 'at-w2025', 'Vienna Gemeinderat 2025', 'regional'),
-        lambda: vienna(os.path.join(L, 'AT Vienna local parliament elections 2025.xlsx'), raw, 'at-w2025-bv', 'Vienna district councils 2025', 'local'),
+        lambda: vienna(os.path.join(R, 'AT Vienna regional parliament election 2025.xlsx'), raw, 'at-w2025', 'Austria (Vienna) · Regional parliament · 2025', 'regional'),
+        lambda: vienna(os.path.join(L, 'AT Vienna local parliament elections 2025.xlsx'), raw, 'at-w2025-bv', 'Austria (Vienna) · Local parliament · 2025', 'local'),
     ]
     only = set(sys.argv[3:])
     for i, job in enumerate(jobs):
