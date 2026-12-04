@@ -100,7 +100,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   </div>
 
   <section class="panel" id="panel" hidden></section>
-  <p class="note">Hover an area for its results, click to zoom in and see the full results. Boundaries: © EuroGeographics for the administrative boundaries (Eurostat GISCO, NUTS 2024<span id="launote"></span>). Results: Europe Elects.</p>
+  <p class="note">Hover an area for its results, click to zoom in and see the full results. Boundaries: © EuroGeographics for the administrative boundaries (Eurostat GISCO, NUTS 2024<span id="launote"></span>). Results: <span id="src">Europe Elects</span>.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -108,7 +108,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <script>
 // Europarties, left to right, with the colours used across Europe Elects.
 const EUROPARTIES = [
+  ['ECA', 'European Communist Action', 'Communist', '#7c0000'],
   ['ECL', 'ECL', 'Far-left', '#7c0000'],
+  ['DiEM25', 'DiEM25', 'Left-wing', '#e2382e'],
   ['PEL', 'Party of the European Left', 'Left-wing', '#990000'],
   ['ELA', 'European Left Alliance', 'Left-wing', '#fb1d79'],
   ['Animal Politics EU', 'Animal Politics EU', 'Animal rights', '#009076'],
@@ -124,13 +126,14 @@ const EUROPARTIES = [
   ['ECR', 'European Conservatives and Reformists', 'National-conservative', '#0000FF'],
   ['Patriots.eu', 'Patriots.eu', 'Right-wing', '#000000'],
   ['ESN', 'Europe of Sovereign Nations', 'Far-right', '#70463A'],
+  ['APF', 'Alliance for Peace and Freedom', 'Far-right', '#3d2b1f'],
   ['', 'No Europarty', '', '#8A9099'],
 ];
 const EP = Object.fromEntries(EUROPARTIES.map(([id, name, ideo, color], i) => [id, { id, name, ideo, color, i }]));
 const epOf = (id) => EP[id] || { id, name: id, ideo: '', color: '#5B6170', i: 99 };
 const epLabel = (id) => { const e = epOf(id); return id === '' ? 'No Europarty' : (e.ideo ? `${e.ideo} ${id === 'Patriots.eu' ? 'PfE' : id}` : id); };
 const LEVEL_NAMES = { 0: 'Country', 1: 'NUTS 1', 2: 'NUTS 2', 3: 'NUTS 3', lau: 'Municipality' };
-const TYPE_NAMES = { EP: 'European Parliament', national: 'National', regional: 'Regional', local: 'Local' };
+const TYPE_NAMES = { EP: 'European Parliament', national: 'National', presidential: 'Presidential', regional: 'Regional', local: 'Local' };
 const pct = (v) => (v == null ? '–' : `${v.toFixed(1)}%`);
 const fmt = d3.format(',');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -160,6 +163,18 @@ async function lau(cc) {
     catch (e) { console.warn('No municipal boundaries for', cc, e.message); cache.lau[cc] = []; }
   }
   return cache.lau[cc];
+}
+
+// Municipal results are stored per country and loaded only when the municipal level is shown.
+async function lauResults(ccs) {
+  const id = state.el.id, res = state.res;
+  res.levels.lau = res.levels.lau || {};
+  res._lauLoaded = res._lauLoaded || new Set();
+  await Promise.all(ccs.filter((cc) => !res._lauLoaded.has(cc)).map(async (cc) => {
+    try { Object.assign(res.levels.lau, await getJSON(`data/results/${encodeURIComponent(id)}/lau/${cc}.json`)); } catch (e) { console.warn(e.message); }
+    res._lauLoaded.add(cc);
+  }));
+  if (state.el.id === id) fillParties();
 }
 
 function setupProjection(bbox) {
@@ -210,10 +225,12 @@ async function draw() {
   hideTip();
   const g = await nuts(lvl);
   if (!path) setupProjection(g.bbox);
-  const lv = state.res?.levels?.[lvl] || {};
+  let lv = state.res?.levels?.[lvl] || {};
   let feats;
   if (lvl === 'lau') {
     const ccs = el.lauCountries || [];
+    await lauResults(ccs);
+    lv = state.res.levels.lau || {};
     feats = (await Promise.all(ccs.map(lau))).flat();
     const missing = ccs.filter((c) => !cache.lau[c].length);
     statusEl.hidden = !(missing.length && !feats.length);
@@ -239,6 +256,19 @@ async function draw() {
     .on('mouseleave', hideTip)
     .on('click', (e, d) => { select(d.properties.id); zoomTo(d); });
   gLines.selectAll('path').data([g0.borders]).join('path').attr('class', 'cbn').attr('d', path);
+  // Elections in a few countries open zoomed in on them; Europe-wide ones show the whole continent.
+  if (state.autoZoom) {
+    state.autoZoom = false;
+    const ccs = new Set(el?.countries || []);
+    const focus = g0.regions.concat(g0.others).filter((f) => ccs.has(f.properties.id));
+    if (focus.length && ccs.size <= 4) {
+      const [[x0, y0], [x1, y1]] = path.bounds({ type: 'FeatureCollection', features: focus });
+      const k = Math.min(12, 0.85 / Math.max((x1 - x0) / W, (y1 - y0) / H));
+      svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+    } else {
+      svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity);
+    }
+  }
   drawLegend(lv);
   if (!Object.keys(lv).length && state.el) { statusEl.hidden = false; statusEl.textContent = `No ${LEVEL_NAMES[lvl]} results for this election yet.`; }
   postHeight();
@@ -338,8 +368,10 @@ async function loadElection(id) {
   state.res = cache.res[id] || (cache.res[id] = await getJSON(`data/results/${encodeURIComponent(id)}.json`));
   document.getElementById('sub').textContent = `${state.el.name}${state.el.date ? ` · ${new Date(state.el.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''} · ${TYPE_NAMES[state.el.type] || state.el.type} election`;
   state.sel = null; document.getElementById('panel').hidden = true;
+  state.autoZoom = true;
   fillLevels(); fillParties();
   document.getElementById('launote').textContent = state.el.levels.includes('lau') ? '; LAU' : '';
+  document.getElementById('src').textContent = state.el.source || 'Europe Elects';
   await draw();
 }
 document.getElementById('election').onchange = (e) => loadElection(e.target.value);
@@ -367,7 +399,7 @@ let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTime
     return;
   }
   const groups = d3.group(state.elections, (e) => e.type);
-  sel.innerHTML = ['EP', 'national', 'regional', 'local'].filter((t) => groups.has(t)).concat([...groups.keys()].filter((t) => !TYPE_NAMES[t]))
+  sel.innerHTML = ['EP', 'national', 'presidential', 'regional', 'local'].filter((t) => groups.has(t)).concat([...groups.keys()].filter((t) => !TYPE_NAMES[t]))
     .map((t) => `<optgroup label="${esc(TYPE_NAMES[t] || t)}">${groups.get(t).map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('');
   const start = params.get('election') && state.elections.some((e) => e.id === params.get('election')) ? params.get('election') : state.elections[0].id;
   sel.value = start;

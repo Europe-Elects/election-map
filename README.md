@@ -46,6 +46,39 @@ Each row is one party in one area. The columns can come in any order. The files 
 
 See `raw/TEMPLATE.csv.example`.
 
+## Results included
+
+| Elections | Source | Shown down to |
+|---|---|---|
+| European Parliament 2019 and 2024, EU27 | BLUE_EP (F. Hublet, 2024, CC BY 4.0) | Municipality |
+| Norway Storting 2025 | Valgdirektoratet | Municipality |
+| Romania Senate 2024 | Permanent Electoral Authority | Municipality |
+| Hungary National Assembly 2022 (list votes) | National Election Office | Municipality (Budapest as one) |
+| Slovenia National Assembly 2026 | State Election Commission | NUTS 3 (results are per electoral district) |
+| Liechtenstein Landtag 2025 | | Municipality |
+| Bundestag 2025, Rhineland-Palatinate only (second votes) | | Municipality |
+| Montenegro Parliament 1992–2023, presidential 1990–2023 | | Municipality |
+| Regional: Rhineland-Palatinate 2026, Burgenland 2026, Vienna 2025, Madeira 2024 and 2025, Danish regions 2025, Finnish counties 2025, Croatian county assemblies 2025 | | Municipality |
+| Local: French municipal 2026 (round 1), Croatian councils 2025, Vienna district councils 2025 | | Municipality |
+
+Notes:
+- Vienna is a single municipality on the map, so it appears as one area.
+- In Rhineland-Palatinate, postal votes counted for a whole Verbandsgemeinde can't be assigned to a single municipality. They count towards the district (NUTS 3) and above, but the municipal shares are based on ballot-box votes.
+- French municipal lists carry "nuances" (LDVD, LUG …), not parties. Only the party nuances (LRN, LLR, LSOC …) are linked to a Europarty.
+
+## Converting results
+
+`convert/` holds the scripts that turned the source files into `raw/`:
+- `convert/blue_ep.py` converts the EP data.
+- `convert/elections.py` converts everything else, with one function per file.
+
+Europarties come from the Europe Elects party mastersheet: an extract saved as `convert/parties.tsv`, which isn't in the repository. For each party, the affiliation valid in the election year is used. The scripts print the parties with 1% or more that the mastersheet doesn't know.
+
+To refresh after the mastersheet changes:
+1. Save a new extract as `convert/parties.tsv`.
+2. Rerun the scripts.
+3. Commit `raw/`.
+
 ## Embedding in WordPress
 
 Paste this into a Custom HTML block. The page reports its height, so the frame always fits.
