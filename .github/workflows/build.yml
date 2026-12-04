@@ -4,7 +4,76 @@
 name: Build election map
 
 on:
+  push:# Builds the election map and publishes it on GitHub Pages.
+# Runs on every change to this repository and on demand (Actions -> Build election map -> Run workflow).
+# Settings -> Pages -> Source must be "GitHub Actions".
+name: Build election map
+
+on:
   push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  LAU_YEAR: '2023'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Municipal boundaries are large, so they are built once per LAU edition and cached.
+      - name: Restore municipal boundaries
+        id: lau
+        uses: actions/cache@v4
+        with:
+          path: geo/lau
+          key: lau-${{ env.LAU_YEAR }}-${{ hashFiles('scripts/build_lau.sh') }}
+
+      - name: Build municipal boundaries (first run or new LAU edition only)
+        if: steps.lau.outputs.cache-hit != 'true'
+        run: bash scripts/build_lau.sh
+
+      - name: Build results
+        run: |
+          pip install --quiet shapely
+          python3 scripts/build_data.py raw data
+
+      - name: Assemble the site
+        run: |
+          mkdir -p site
+          cp index.html site/
+          cp -r data geo site/
+          touch site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
     branches: [main]
   workflow_dispatch:
 
