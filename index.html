@@ -20,6 +20,9 @@ html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Advent Pro'
 .submit iframe{width:100%;height:1100px;border:0;margin-top:8px}
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:10px}
 .ctl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.yearctl{flex:1 1 320px}.yearctl b{color:var(--fg);font-size:15px;letter-spacing:0;margin-left:4px}
+.yr{display:flex;align-items:center;gap:6px}.yr input{flex:1;accent-color:var(--navy);min-width:120px}
+.yr button{font:inherit;font-size:18px;line-height:1;width:32px;height:32px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--fg);cursor:pointer}
 .ctl>span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 select,input[type=search]{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--fg);max-width:100%}
 select{min-width:180px}
@@ -82,8 +85,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <p class="sub" id="sub">Results by area, coloured by Europarty.</p>
 
   <div class="controls">
-    <label class="ctl"><span>Country</span><select id="country"><option value="">All countries</option></select></label>
-    <label class="ctl"><span>Election</span><select id="election"></select></label>
+    <label class="ctl"><span>Election type</span><select id="etype"></select></label>
+    <div class="ctl yearctl"><span>Year <b id="yearlbl"></b></span>
+      <div class="yr"><button type="button" id="yprev" aria-label="Previous year">‹</button><input type="range" id="year" min="1945" max="2026" step="1" aria-label="Year"><button type="button" id="ynext" aria-label="Next year">›</button></div>
+    </div>
     <div class="ctl"><span>Level</span>
       <div class="seg" id="levels" role="group" aria-label="Administrative level">
         <button data-l="0">National</button><button data-l="reg">Regional</button><button data-l="lau">Local</button><button data-l="1">NUTS 1</button><button data-l="2">NUTS 2</button><button data-l="3">NUTS 3</button><button data-l="district">Electoral district</button>
@@ -174,8 +179,11 @@ const G = {
 // the leading group of an area: largest sum, or the group of the largest single party
 function leadOf(a) {
   if (state.lead === 'party') { const p = a.p?.[0]; return p ? G.ofParty(p) : null; }
-  const [w] = Object.entries(G.sums(a)).sort((x, y) => y[1] - x[1])[0] || [];
-  return w == null ? null : w;
+  // Parties without a Europarty (or ideology) are not a bloc: each counts on its own against the sums.
+  const [w, v] = Object.entries(G.sums(a)).filter(([k]) => k !== '').sort((x, y) => y[1] - x[1])[0] || [null, 0];
+  const solo = (a.p || []).find((p) => G.ofParty(p) === '');
+  if (solo && solo[2] > v) return '';
+  return w;
 }
 // As on the social-media charts: a party without a Europarty is shown in stripes of its ideology colour.
 // Fills are plain colours or "s:<colour>" for stripes.
@@ -221,7 +229,7 @@ function canvasFill(ctx, f, k, dpr) {
 const LEVEL_NAMES = { 0: 'National', reg: 'Regional', lau: 'Local', 1: 'NUTS 1', 2: 'NUTS 2', 3: 'NUTS 3', district: 'Electoral district' };
 // "Regional": each country's own regions (those with elected councils), mapped to the matching NUTS level.
 // Countries not listed use NUTS 3; countries with a single NUTS 3 region (CY, LU, MT …) show as one area.
-const REGIONAL_NUTS = { AT: 2, BE: 1, DE: 1, DK: 2, EL: 2, ES: 2, FR: 1, IE: 2, IT: 2, NL: 2, PL: 2, PT: 2 };
+const REGIONAL_NUTS = { AT: 2, BE: 1, DE: 1, DK: 2, EL: 2, ES: 2, FR: 1, IE: 2, IT: 2, NL: 2, PL: 2, PT: 2, UK: 1 };
 const TYPE_NAMES = { EP: 'European Parliament', national: 'National parliament', presidential: 'President / head of state', regional: 'Regional parliament', local: 'Local parliament' };
 const pct = (v) => (v == null ? '–' : `${v.toFixed(1)}%`);
 const fmt = d3.format(',');
@@ -335,6 +343,10 @@ async function nuts(level) {
     const t = await getJSON(`geo/nuts/${l}.json`);
     cache.nuts[l] = { regions: topojson.feature(t, t.objects.nutsrg).features, others: topojson.feature(t, t.objects.cntrg).features,
       borders: topojson.feature(t, t.objects.cntbn), nutsBorders: topojson.feature(t, t.objects.nutsbn), bbox: t.bbox };
+    // The UK left NUTS in 2021: its regions come from the 2016 edition, in a file of their own.
+    if (l > 0) {
+      try { cache.nuts[l].regions.push(...(await getJSON(`geo/nuts/uk${l}.json`)).features); } catch (e) { console.warn(e.message); }
+    }
   }
   return cache.nuts[l];
 }
@@ -348,15 +360,23 @@ async function subGeo(kind, cc) {
 }
 
 // Municipal results are stored per country and loaded only when the municipal level is shown.
+// Each country's file comes from the election shown for that country.
 async function subResults(kind, ccs) {
-  const id = state.el.id, res = state.res;
+  const res = state.res, view = state.viewToken;
   res.levels[kind] = res.levels[kind] || {};
   res._loaded = res._loaded || new Set();
   await Promise.all(ccs.filter((cc) => !res._loaded.has(kind + cc)).map(async (cc) => {
-    try { Object.assign(res.levels[kind], await getJSON(`data/results/${encodeURIComponent(id)}/${kind}/${cc}.json`)); } catch (e) { console.warn(e.message); }
     res._loaded.add(kind + cc);
+    for (const e of state.picks.filter((x) => x.cc.has(cc) && (x.el[kind + 'Countries'] || []).includes(cc))) {
+      const key = `${e.el.id}/${kind}/${cc}`;
+      try {
+        const lv = cache.res[key] || (cache.res[key] = await getJSON(`data/results/${encodeURIComponent(e.el.id)}/${kind}/${cc}.json`));
+        for (const a of Object.values(lv)) a.__el = e.el;
+        Object.assign(res.levels[kind], lv);
+      } catch (err) { console.warn(err.message); }
+    }
   }));
-  if (state.el.id === id) fillParties();
+  if (state.viewToken === view) fillParties();
 }
 
 function setupProjection(bbox) {
@@ -459,15 +479,16 @@ async function draw() {
     statusEl.hidden = !(missing.length && !feats.length);
     statusEl.textContent = missing.length ? `${lvl === 'lau' ? 'Municipal' : 'District'} boundaries for ${missing.join(', ')} aren't available yet.` : '';
   } else if (lvl === 'reg') {
-    // Each country at its own regional NUTS level (falling back to the nearest level with results).
-    const geos = { 1: await nuts(1), 2: await nuts(2), 3: await nuts(3) };
+    // Each country at its own regional NUTS level, falling back to the nearest level with results, and to the
+    // whole country where the election has no regional results.
+    const geos = { 1: await nuts(1), 2: await nuts(2), 3: await nuts(3), 0: { regions: [...g0.regions, ...g0.others] } };
     const L = state.res.levels, merged = {};
     feats = [];
     for (const cc of el?.countries || []) {
       const want = REGIONAL_NUTS[cc] || 3;
-      const lev = [want, 3, 2, 1].map(String).find((l) => L[l] && Object.values(L[l]).some((a) => a.c === cc));
+      const lev = [want, 3, 2, 1, 0].map(String).find((l) => L[l] && Object.values(L[l]).some((a) => a.c === cc));
       if (!lev) continue;
-      for (const f of geos[lev].regions) if (f.properties.id.slice(0, 2) === cc) feats.push(f);
+      for (const f of geos[lev].regions) if (lev === '0' ? f.properties.id === cc : f.properties.id.slice(0, 2) === cc) feats.push(f);
       for (const [code, a] of Object.entries(L[lev])) if (a.c === cc) merged[code] = a;
     }
     state.res.levels.reg = lv = merged;
@@ -497,21 +518,13 @@ async function draw() {
 
 function finishDraw(lv, g0) {
   const el = state.el;
-  // Elections in a few countries open zoomed in on them; Europe-wide ones show the whole continent.
-  if (state.autoZoom) {
-    state.autoZoom = false;
-    const ccs = new Set(el?.countries || []);
-    const focus = g0.regions.concat(g0.others).filter((f) => ccs.has(f.properties.id));
-    if (focus.length && ccs.size <= 4) {
-      const [[x0, y0], [x1, y1]] = path.bounds({ type: 'FeatureCollection', features: focus });
-      const k = Math.min(12, 0.85 / Math.max((x1 - x0) / W, (y1 - y0) / H));
-      svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
-    } else {
-      svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity);
-    }
-  }
+  // The view stays where the reader put it (all of Europe to begin with) while year, type and level change.
   drawLegend(lv);
-  if (!Object.keys(lv).length && state.el) { statusEl.hidden = false; statusEl.textContent = `No ${LEVEL_NAMES[state.level]} results for this election yet.`; }
+  if (!Object.keys(lv).length && state.el) {
+    statusEl.hidden = false;
+    statusEl.textContent = state.picks.length ? `No ${LEVEL_NAMES[state.level]} results for ${TYPE_NAMES[state.type] || state.type} elections up to ${state.year}.`
+      : `No ${TYPE_NAMES[state.type] || state.type} elections up to ${state.year}.`;
+  }
   postHeight();
 }
 
@@ -552,7 +565,7 @@ function epRows(a, n) {
 function showTip(e, d) {
   const a = areaOf(d.properties.id);
   const name = a?.n && a.n !== d.properties.id ? a.n : d.properties.na || d.properties.id;
-  tip.innerHTML = `<h3>${esc(name)}</h3><div class="meta">${esc(LEVEL_NAMES[state.level])} · ${esc(d.properties.id)}</div>` +
+  tip.innerHTML = `<h3>${esc(name)}</h3><div class="meta">${a?.__el ? `${esc(a.__el.name)} · ${esc(fmtDate(a.__el.date))}` : esc(LEVEL_NAMES[state.level])}</div>` +
     (a ? epRows(a, 6) : '<div class="meta">No results</div>');
   tip.hidden = false;
   const s = tip.parentElement.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -574,7 +587,7 @@ function select(id) {
   const eps = Object.entries(G.sums(a)).sort((x, y) => y[1] - x[1]);
   const max = eps[0]?.[1] || 1;
   const hasVotes = a.p.some((p) => p.length > 3);
-  panel.innerHTML = `<h2>${esc(name)}</h2><div class="meta">${esc(state.el.name)} · ${esc(LEVEL_NAMES[state.level])} ${esc(id)}${a.t ? ` · ${fmt(a.t)} votes` : ''}</div>
+  panel.innerHTML = `<h2>${esc(name)}</h2><div class="meta">${esc(a.__el ? `${a.__el.name} · ${fmtDate(a.__el.date)}` : state.el.name)} · ${esc(LEVEL_NAMES[state.level])} ${esc(id)}${a.t ? ` · ${fmt(a.t)} votes` : ''}</div>
     <div class="cols"><div><div class="ctl"><span>By ${esc(G.noun())}</span></div><div class="bars">${eps.map(([ep, v]) =>
       `<div class="bar"><span>${esc(G.label(ep))}</span><span class="track"><span class="fill" style="display:block;width:${(100 * v / max).toFixed(1)}%;background:${G.of(ep).color}"></span></span><span class="v">${pct(v)}</span></div>`).join('')}</div></div>
     <div><div class="ctl"><span>By party</span></div><table><thead><tr><th>Party</th><th>${state.by === 'ideo' ? 'Ideology' : 'Europarty'}</th>${hasVotes ? '<th style="text-align:right">Votes</th>' : ''}<th style="text-align:right">%</th></tr></thead><tbody>${a.p.map((p) =>
@@ -613,25 +626,86 @@ function fillLevels() {
   const avail = new Set(state.el?.levels || []);
   if (['1', '2', '3'].some((l) => avail.has(l))) avail.add('reg');
   document.querySelectorAll('#levels button').forEach((b) => { b.disabled = !avail.has(b.dataset.l); });
+  // the level the reader chose stays chosen while it is available; otherwise the nearest one is shown
+  if (state.wantLevel && avail.has(state.wantLevel)) state.level = state.wantLevel;
   if (!avail.has(state.level)) state.level = ['reg', '0', 'district', 'lau'].find((l) => avail.has(l)) || '0';
-  if (params.get('level') && avail.has(params.get('level')) && !state._lvlSet) { state.level = params.get('level'); }
-  state._lvlSet = true;
   document.querySelectorAll('#levels button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === state.level)));
 }
-async function loadElection(id) {
-  state.el = state.elections.find((e) => e.id === id);
-  if (!state.el) return;
-  state.res = cache.res[id] || (cache.res[id] = await getJSON(`data/results/${encodeURIComponent(id)}.json`));
-  document.getElementById('sub').textContent = `${state.el.name}${state.el.date ? ` · ${fmtDate(state.el.date)}` : ''}`;
-  state.sel = null; document.getElementById('panel').hidden = true;
-  state.autoZoom = true;
+// ---------- which elections are shown ----------
+// For a year and an election type, each country shows its most recent election of that type held up to the end
+// of that year. Regional and local elections are taken per series (each region's own election).
+const yearOf = (e) => +String(e.date || '0').slice(0, 4);
+const seriesOf = (e) => e.name.replace(/ · \d{4}.*$/, '');
+const rank = (e) => (/upper house| only/.test(e.name) ? 1 : 0);      // prefer the lower house, and full results
+function picksFor(type, year) {
+  const els = state.elections.filter((e) => e.type === type && yearOf(e) <= year)
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || rank(a) - rank(b));
+  const picks = new Map();                           // election id -> { el, cc: Set of countries it is shown for }
+  if (type === 'regional' || type === 'local') {
+    const seen = new Set();
+    for (const e of els) {
+      if (seen.has(seriesOf(e))) continue;
+      seen.add(seriesOf(e)); picks.set(e.id, { el: e, cc: new Set(e.countries || []) });
+    }
+  } else {
+    const done = new Set();
+    for (const e of els) for (const cc of e.countries || []) {
+      if (done.has(cc)) continue;
+      done.add(cc);
+      if (!picks.has(e.id)) picks.set(e.id, { el: e, cc: new Set() });
+      picks.get(e.id).cc.add(cc);
+    }
+  }
+  return [...picks.values()];
+}
+async function loadView() {
+  const token = (state.viewToken = {});
+  const picks = picksFor(state.type, state.year);
+  const files = await Promise.all(picks.map(async (p) => {
+    const id = p.el.id;
+    if (!cache.res[id]) {
+      cache.res[id] = await getJSON(`data/results/${encodeURIComponent(id)}.json`).catch(() => ({ levels: {} }));
+      for (const lv of Object.values(cache.res[id].levels)) for (const a of Object.values(lv)) a.__el = p.el;
+    }
+    return cache.res[id];
+  }));
+  if (state.viewToken !== token) return;            // the reader has moved on
+  const levels = { 0: {}, 1: {}, 2: {}, 3: {} };
+  picks.forEach((p, i) => {
+    for (const [l, lv] of Object.entries(files[i].levels)) {
+      const out = (levels[l] = levels[l] || {});
+      for (const [code, a] of Object.entries(lv)) if (p.cc.has(a.c)) out[code] = a;
+    }
+  });
+  state.picks = picks;
+  state.res = { levels };
+  const all = picks.map((p) => p.el);
+  const only = (kind) => [...new Set(picks.flatMap((p) => (p.el[kind] || []).filter((cc) => p.cc.has(cc))))];
+  state.el = {
+    name: `${TYPE_NAMES[state.type] || state.type} · ${state.year}`,
+    countries: [...new Set(picks.flatMap((p) => [...p.cc]))],
+    levels: [...new Set(all.flatMap((e) => e.levels || []))],
+    lauCountries: only('lauCountries'), districtCountries: only('districtCountries'),
+  };
+  const n = state.el.countries.length;
+  document.getElementById('sub').textContent = n
+    ? `${TYPE_NAMES[state.type] || state.type}: the most recent election up to ${state.year}, in ${n} ${n === 1 ? 'country' : 'countries'}${picks.length > 1 ? ` (${picks.length} elections)` : ''}. Hover an area for the election shown there.`
+    : `${TYPE_NAMES[state.type] || state.type}: no elections up to ${state.year} yet.`;
+  if (state.sel && !areaOf(state.sel)) { state.sel = null; document.getElementById('panel').hidden = true; }
   fillLevels(); fillParties();
   document.getElementById('launote').textContent = (state.el.levels.includes('lau') ? '; LAU' : '') +
-    ((state.el.districtCountries || []).includes('SI') ? '. Slovenian electoral districts: GURS, Register of Spatial Units, CC BY 4.0' : '');
-  document.getElementById('src').textContent = state.el.source || 'Europe Elects';
+    (state.el.districtCountries.includes('SI') ? '. Slovenian electoral districts: GURS, Register of Spatial Units, CC BY 4.0' : '');
+  const srcs = [...new Set(all.map((e) => e.source).filter(Boolean).map((x) => x.split(';')[0]))];
+  document.getElementById('src').textContent = srcs.join('; ') || 'Europe Elects';
+  writeParams();
   await draw();
+  if (state.sel) select(state.sel);
 }
-document.getElementById('election').onchange = (e) => loadElection(e.target.value);
+function writeParams() {
+  const u = new URLSearchParams(location.search);
+  u.set('type', state.type); u.set('year', state.year); u.set('level', state.level); u.delete('election'); u.delete('country');
+  try { history.replaceState(null, '', `${location.pathname}?${u}`); } catch (e) {}
+}
 document.getElementById('party').onchange = (e) => { state.partyMode = e.target.value !== '__win'; state.party = state.partyMode ? e.target.value : ''; draw(); };
 function setToggle(group, key) {
   document.querySelectorAll(`#${group} button`).forEach((b) => {
@@ -647,9 +721,9 @@ function setToggle(group, key) {
 setToggle('by', 'by'); setToggle('lead', 'lead');
 document.querySelectorAll('#levels button').forEach((b) => b.onclick = () => {
   if (b.disabled) return;
-  state.level = b.dataset.l; state.sel = null; document.getElementById('panel').hidden = true; q.value = '';
+  state.level = b.dataset.l; state.wantLevel = b.dataset.l; state.sel = null; document.getElementById('panel').hidden = true; q.value = '';
   document.querySelectorAll('#levels button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  fillParties(); draw();
+  writeParams(); fillParties(); draw();
 });
 
 // ---------- "submit more results": a Google Form, loaded only when asked for ----------
@@ -680,39 +754,46 @@ const COUNTRY_NAMES = { AL: 'Albania', AT: 'Austria', BA: 'Bosnia and Herzegovin
   LV: 'Latvia', MD: 'Moldova', ME: 'Montenegro', MK: 'North Macedonia', MT: 'Malta', NL: 'Netherlands', NO: 'Norway', PL: 'Poland',
   PT: 'Portugal', RO: 'Romania', RS: 'Serbia', SE: 'Sweden', SI: 'Slovenia', SK: 'Slovakia', TR: 'Türkiye', UA: 'Ukraine',
   UK: 'United Kingdom', XK: 'Kosovo' };
-// the election list, optionally narrowed to one country
-function fillElections(keep) {
-  const sel = document.getElementById('election'), cc = document.getElementById('country').value;
-  const list = state.elections.filter((e) => !cc || (e.countries || []).includes(cc));
-  const groups = d3.group(list, (e) => e.type);
-  sel.innerHTML = ['EP', 'national', 'presidential', 'regional', 'local'].filter((t) => groups.has(t)).concat([...groups.keys()].filter((t) => !TYPE_NAMES[t]))
-    .map((t) => `<optgroup label="${esc(TYPE_NAMES[t] || t)}">${groups.get(t).map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('');
-  const id = keep && list.some((e) => e.id === keep) ? keep : list[0]?.id;
-  sel.value = id;
-  return id;
+// ---------- election type and year ----------
+const typeSel = document.getElementById('etype'), yearIn = document.getElementById('year');
+function setYearRange() {
+  const ys = state.elections.filter((e) => e.type === state.type).map(yearOf).filter(Boolean);
+  const lo = Math.min(...ys), hi = Math.max(...ys);
+  yearIn.min = lo; yearIn.max = hi;
+  state.year = Math.max(lo, Math.min(hi, state.year || hi));
+  yearIn.value = state.year; document.getElementById('yearlbl').textContent = state.year;
 }
-document.getElementById('country').onchange = () => {
-  const id = fillElections(state.el?.id);
-  if (id && id !== state.el?.id) loadElection(id);
-};
+let yt;
+function setYear(y) {
+  y = Math.max(+yearIn.min, Math.min(+yearIn.max, y));
+  if (y === state.year) return;
+  state.year = y; yearIn.value = y; document.getElementById('yearlbl').textContent = y;
+  clearTimeout(yt); yt = setTimeout(loadView, 120);       // dragging the slider: load once it pauses
+}
+yearIn.addEventListener('input', () => setYear(+yearIn.value));
+document.getElementById('yprev').onclick = () => setYear(state.year - 1);
+document.getElementById('ynext').onclick = () => setYear(state.year + 1);
+typeSel.onchange = () => { state.type = typeSel.value; setYearRange(); loadView(); };
 
 // ---------- start ----------
 (async () => {
   try { state.elections = await getJSON('data/elections.json'); } catch (e) { state.elections = []; }
-  const sel = document.getElementById('election');
   if (!state.elections.length) {
-    sel.innerHTML = '<option>No elections yet</option>'; sel.disabled = true;
-    state.level = '0'; fillLevels(); await draw();
+    typeSel.innerHTML = '<option>No elections yet</option>'; typeSel.disabled = true; yearIn.disabled = true;
+    state.picks = []; state.level = '0'; fillLevels(); await draw();
     statusEl.hidden = false; statusEl.textContent = 'No results have been added yet.';
     return;
   }
-  const ccs = [...new Set(state.elections.flatMap((e) => e.countries || []))].sort((a, b) => (COUNTRY_NAMES[a] || a).localeCompare(COUNTRY_NAMES[b] || b));
-  document.getElementById('country').innerHTML = '<option value="">All countries</option>' +
-    ccs.map((c) => `<option value="${c}">${esc(COUNTRY_NAMES[c] || c)}</option>`).join('');
-  if (params.get('country') && ccs.includes(params.get('country'))) document.getElementById('country').value = params.get('country');
-  const start = fillElections(params.get('election'));
+  const types = ['national', 'EP', 'presidential', 'regional', 'local'].filter((t) => state.elections.some((e) => e.type === t))
+    .concat([...new Set(state.elections.map((e) => e.type))].filter((t) => !TYPE_NAMES[t]));
+  typeSel.innerHTML = types.map((t) => `<option value="${esc(t)}">${esc(TYPE_NAMES[t] || t)}</option>`).join('');
+  state.type = types.includes(params.get('type')) ? params.get('type') : types[0];
+  typeSel.value = state.type;
+  state.year = +params.get('year') || null;
+  if (params.get('level')) state.wantLevel = params.get('level');
+  setYearRange();
   if (params.get('party')) { state.partyMode = true; state.party = params.get('party'); }
-  await loadElection(start);
+  await loadView();
 })();
 </script>
 </body>
