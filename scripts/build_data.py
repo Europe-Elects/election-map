@@ -50,7 +50,7 @@ class Europarties:
             for r in csv.DictReader(open(ids_file, encoding='utf-8-sig')):
                 if r.get('entity_id'):
                     self.ids[(r['country'].strip().upper(), r['party'].strip())] = r['entity_id'].strip()
-        self.memo, self.changed = {}, Counter()
+        self.memo, self.changed, self.ideo_memo = {}, Counter(), {}
         print(f"Europarties from {EPDB.SOURCE or 'raw/ only (no mastersheet found)'}; {len(self.ids)} parties linked by entity ID")
 
     def __call__(self, r):
@@ -64,15 +64,25 @@ class Europarties:
                 ep = EPDB.by_id(eid, year)
                 ep = r['europarty'] if ep is None else ep
             else:
-                names = [n for n in (r.get('lookup') or '').split('|') if n] or [r['party']]
+                names = [n for n in (r.get('lookup') or '').split('|') if n] if 'lookup' in r else [r['party']]
                 ep = EPDB.lookup(r['country'], *names, year=year)
                 if ep is None:
-                    ep = '' if any(EPDB.known(r['country'], n) for n in names) else r['europarty']
+                    ep = '' if any(EPDB.known(r['country'], n, *names, year=year) for n in names) else r['europarty']
             ep = europarty(ep)
             if ep != r['europarty']:
                 self.changed[(r['country'], r['party'], r['europarty'] or '–', ep or '–')] += 1
             self.memo[key] = ep
         return self.memo[key]
+
+    def ideology(self, r):
+        """Main ideological orientation from the mastersheet (by entity ID, else by name)."""
+        year = int((r.get('date') or '0')[:4] or 0) or None
+        key = (r['country'], r['party'], r.get('lookup', ''), year if year and year < 1990 else None)
+        if key not in self.ideo_memo:
+            eid = self.ids.get((r['country'], r['party']))
+            names = [n for n in (r.get('lookup') or '').split('|') if n] if 'lookup' in r else [r['party']]
+            self.ideo_memo[key] = (EPDB.ideology_by_id(eid) if eid else '') or EPDB.ideology(r['country'], *names, year=year)
+        return self.ideo_memo[key]
 
     def report(self):
         for (cc, p, old, new), n in sorted(self.changed.items()):
@@ -146,14 +156,14 @@ class Resolver:
         if r['level'] != 'lau':
             return r
         cc = r['country']
-        key = (cc, r['code'], r.get('name'))
+        key = (cc, r['code'], r.get('name'), r.get('nuts3'))
         if key not in self.memo:
             if not self.geo.has_lau(cc):
                 code = r['code'] if not r['code'] or r['code'].upper().startswith(cc + '_') else f"{cc}_{r['code']}"
                 # no municipal boundaries for this country: still add the results up when the NUTS 3 code is known
                 self.memo[key] = (code, True) if code else ((f"{cc}_{r.get('name')}" if r.get('nuts3') else None), False)
             else:
-                lau_id = self.geo.find(cc, r['code'], r.get('name'))
+                lau_id = self.geo.find(cc, r['code'], r.get('name'), r.get('nuts3'))
                 self.memo[key] = (lau_id, True) if lau_id else ((r['code'] or None), False)
         lau_id, drawn = self.memo[key]
         if not lau_id:
@@ -176,19 +186,23 @@ class Resolver:
             print(f'  {eid}: {len(names)} {cc} municipal units not found on the map and left out: {sample}{" …" if len(names) > 12 else ""}')
 
 
-def area_json(a, decimals=2):
+def area_json(a, decimals=2, top=None):
     tot = sum(v[0] for v in a['parties'].values())
     plist = []
-    for (party, ep), v in a['parties'].items():
+    for (party, ep, ideo), v in a['parties'].items():
         share = v[1] if v[3] else (100 * v[0] / tot if tot else None)
         if share is None or (v[2] and v[0] == 0 and not v[3]):
             continue
-        plist.append([party, ep, round(share, decimals)] + ([int(round(v[0]))] if v[2] else []))
+        plist.append([party, ep, round(share, decimals), int(round(v[0])) if v[2] else None, ideo])
     plist.sort(key=lambda x: -x[2])
-    eps = defaultdict(float)
+    eps, ideos = defaultdict(float), defaultdict(float)
     for p in plist:
         eps[p[1]] += p[2]
+        ideos[p[4]] += p[2]
+    if top and len(plist) > top:      # municipalities: Europarty totals stay complete, the party list keeps the largest
+        plist = plist[:top]
     return {'n': a['n'], 'c': a['c'], 'e': {k: round(v, decimals) for k, v in sorted(eps.items(), key=lambda x: -x[1])},
+            'i': {k: round(v, decimals) for k, v in sorted(ideos.items(), key=lambda x: -x[1])},
             'p': plist, **({'t': int(round(tot))} if tot else {})}
 
 
@@ -203,10 +217,11 @@ def build():
         if r is None:
             continue
         r['europarty'] = eps(r)
+        r['ideology'] = eps.ideology(r)
         n += 1
         e = els.setdefault(r['election'], {'meta': r, 'areas': {l: {} for l in LEVELS}, 'parent3': {}, 'nogeo': set()})
         a = e['areas'][r['level']].setdefault(r['code'], {'n': r.get('name') or r['code'], 'c': r['country'], 'parties': {}})
-        v = a['parties'].setdefault((r['party'], r['europarty']), [0.0, 0.0, False, False])
+        v = a['parties'].setdefault((r['party'], r['europarty'], r['ideology']), [0.0, 0.0, False, False])
         if r['votes'] is not None: v[0] += r['votes']; v[2] = True
         if r['share'] is not None: v[1] += r['share']; v[3] = True
         if r['level'] in SUB:
@@ -236,14 +251,16 @@ def build():
         for sub in ('lau', 'district'):
             roll(sub, '3', lambda c, sub=sub: parent3.get((sub, c)), done3)
             done3 |= {a['c'] for a in areas['3'].values()} - supplied['3']
-        # Each coarser level is added up from the finest level available for that country. Codes shorter than
-        # NUTS 3 (e.g. "MT" for a country-wide constituency) still count at country level.
+        # Each coarser level is added up from the finest results available for each area, so a country reported
+        # partly by NUTS 3 and partly by NUTS 2 (Attica in Greece, the islands in Spain) is counted in full.
+        # Codes shorter than NUTS 3 (e.g. "MT" for a country-wide constituency) still count at country level.
         for dst in ('2', '1', '0'):
-            n, done = NUTS_LEN[dst], set()
+            n = NUTS_LEN[dst]
             for src in [l for l in ('3', '2', '1') if NUTS_LEN[l] > n]:
-                before = {a['c'] for a in areas[dst].values()}
-                roll(src, dst, lambda c, n=n: c[:n] if (len(c) > n or (n == 2 and len(c) >= 2)) else None, done)
-                done |= {a['c'] for a in areas[dst].values()} - supplied[dst]
+                ls = NUTS_LEN[src]
+                finer = {c[:ls] for f in ('3', '2', '1') if NUTS_LEN[f] > ls for c in areas[f]}
+                roll(src, dst, lambda c, n=n, finer=finer: None if c in finer else
+                     (c[:n] if (len(c) > n or (n == 2 and len(c) >= 2)) else None), set())
 
         out_levels, countries = {}, set()
         for l in ('0', '1', '2', '3'):
@@ -255,7 +272,7 @@ def build():
             by_cc = defaultdict(dict)
             for code, a in areas[sub].items():
                 if sub != 'lau' or code not in e['nogeo']:
-                    by_cc[a['c']][code] = area_json(a, 1)
+                    by_cc[a['c']][code] = area_json(a, 1, top=10 if sub == 'lau' else None)
             if by_cc:
                 d = os.path.join(OUT, 'results', eid, sub); os.makedirs(d, exist_ok=True)
                 for cc, lv in by_cc.items():
