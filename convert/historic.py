@@ -19,6 +19,10 @@ see SKIP below.
 Output: one file per country, raw/historic/<CC>.csv.gz, and raw/historic/EP.csv.gz.
 
 Usage: python3 convert/historic.py <EU-NED folder> <CLEA .RData or .pkl> <ParlGov csv folder> <Party Facts repo> [raw dir]
+                                  [psephology.db]
+
+The last, optional input is UK Parliament's results database (github.com/ukparliament/psephology-datasette,
+psephology.db): it adds UK general elections since 2010 by region and places older UK constituencies in regions.
 """
 import csv, gzip, json, os, re, sys, unicodedata
 from collections import defaultdict
@@ -357,7 +361,97 @@ def ep_id(cc, year, dates):
 
 
 # ---------------------------------------------------------------------------------------------------------
-def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
+# ---------------------------------------------------------------------------------------------------------
+# United Kingdom. Regions (NUTS 1, 2016 edition: the 9 English regions, Wales, Scotland, Northern Ireland).
+UK_REGION = {'E12000001': 'UKC', 'E12000002': 'UKD', 'E12000003': 'UKE', 'E12000004': 'UKF', 'E12000005': 'UKG',
+             'E12000006': 'UKH', 'E12000007': 'UKI', 'E12000008': 'UKJ', 'E12000009': 'UKK'}
+UK_COUNTRY = {4: 'UKN', 5: 'UKM', 6: 'UKL'}
+# Counties and towns of older constituencies that today's constituency names don't give away
+UK_EXTRA = {
+    'UKC': 'durham northumberland gateshead gatehead tynemouth hartlepool teesside cleveland stockton middlesbrough',
+    'UKD': 'lancashire cheshire cumberland westmorland accrington bury bebington birkenhead birkenead davyhulme '
+           'merseyside manchester liverpool salford bootle wirral furness barrow newton ormskirk westhoughton ince farnworth huyton leigh knutsford northwich',
+    'UKE': 'yorkshire brighouse spenborough boothferry humberside hull scaraborough schipley',
+    'UKF': 'derbyshire derby nottinghamshire nottingham leicestershire northamptonshire lincolnshire rutland beeston '
+           'belper carlton ilkeston',
+    'UKG': 'staffordshire warwickshire worcestershire shropshire salop herefordshire bilston wolverhampton birmingham leek kidderminster',
+    'UKH': 'essex suffolk norfolk cambridgeshire hertfordshire bedfordshire huntingdonshire huntingdon sudbury woodbridge eye',
+    'UKI': 'london middlesex bethnal benthal barons hackney islington lambeth southwark',
+    'UKJ': 'kent surrey sussex hampshire berkshire buckinghamshire oxfordshire wight chertsey gravesend petersfield forest oxon',
+    'UKK': 'devon cornwall somerset dorset wiltshire gloucestershire gloucester bristol bodmin bournemouth bornemouth wells glouchestershire',
+    'UKL': 'glamorgan monmouth monmouthshire carmarthen pembroke cardigan caernarvon carnarvon denbigh flint merioneth '
+           'montgomery brecon radnor anglesey',
+    'UKM': 'aberdeenshire aberdeen angus ayrshire argyll banffshire dumfries fife inverness lanark lanarkshire midlothian '
+           'renfrew renfrewshire perth perthshire stirling stirlingshire galloway kinross moray orkney shetland caithness '
+           'sutherland roxburgh peebles dunbartonshire dumbarton kincardine lothian clackmannan selkirk',
+    'UKN': 'antrim armagh down fermanagh londonderry tyrone ulster belfast'}
+
+
+def uk_gazetteer(db):
+    """Word -> region, from the names of every constituency since 1997 in Parliament's database (words that
+    occur in one region only), plus the counties and towns above."""
+    import sqlite3
+    c = sqlite3.connect(db)
+    stop = set('and the of with north south east west central mid upper lower inner outer city borough county st '
+               'great little new old on upon under in'.split())
+    gaz = defaultdict(set)
+    for name, rc, cid in c.execute('select ca.name, er.geographic_code, ca.country_id from constituency_areas ca '
+                                   'left join english_regions er on er.id = ca.english_region_id'):
+        code = UK_REGION.get(rc) or UK_COUNTRY.get(cid)
+        for t in nm(name).split():
+            if code and t not in stop and len(t) > 2:
+                gaz[t].add(code)
+    gaz = {t: next(iter(v)) for t, v in gaz.items() if len(v) == 1}
+    for code, words in UK_EXTRA.items():
+        for w in words.split():
+            gaz[w] = code
+    def region(unit):
+        sub, name = unit.split('||', 1)
+        s = nm(sub)
+        if s.startswith('scotland'): return 'UKM'
+        if s.startswith('wales'): return 'UKL'
+        if 'northern ireland' in s: return 'UKN'
+        if 'london' in s and 'excluding' not in s: return 'UKI'
+        for t in nm(name).split():
+            if t in gaz: return gaz[t]
+        return None
+    return region
+
+
+def uk_from_db(db, W, pf, fam, covered):
+    """General elections in Parliament's results database (2010 onwards) that EU-NED doesn't have, by region."""
+    import sqlite3
+    c = sqlite3.connect(db)
+    q = '''select ge.polling_on, er.geographic_code, ca.country_id, coalesce(pp.abbreviation, ''), coalesce(pp.name, ''),
+                  cand.is_standing_as_independent, cand.is_standing_as_commons_speaker, sum(cand.vote_count)
+           from general_elections ge join elections e on e.general_election_id = ge.id
+           join constituency_groups cg on cg.id = e.constituency_group_id
+           join constituency_areas ca on ca.id = cg.constituency_area_id
+           left join english_regions er on er.id = ca.english_region_id
+           join candidacies cand on cand.election_id = e.id
+           left join certifications ce on ce.candidacy_id = cand.id and ce.adjunct_to_certification_id is null
+           left join political_parties pp on pp.id = ce.political_party_id
+           where ge.is_notional = 0 group by 1, 2, 3, 4, 5, 6, 7'''
+    by = defaultdict(list)
+    for date, rc, cid, abbr, name, ind, spk, v in c.execute(q):
+        by[date].append((UK_REGION.get(rc) or UK_COUNTRY.get(cid), abbr, name, ind, spk, v or 0))
+    for date, rows in sorted(by.items()):
+        if ('UK', 'national', date) in covered:
+            continue
+        out = []
+        for code, abbr, name, ind, spk, v in rows:
+            if not code or not v:
+                continue
+            party = 'Speaker' if spk else 'Independents' if ind or not name else (abbr or name)
+            # Parliament writes "Liberal Democrat", "Green Party": the sheet may have "Liberal Democrats"
+            look = '|'.join(x for x in dict.fromkeys((abbr, name, name + 's' if name else '')) if x) if party not in ('Speaker', 'Independents') else party
+            out.append(('UK', '1', code, code, party, look, v, None))
+        W.write(f'uk-nat-{date}', election_name('UK', 'national', date, 1), date, 'national', out,
+                'UK Parliament election results (House of Commons Library, Open Parliament Licence)')
+        covered.add(('UK', 'national', date))
+
+
+def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw', uk_db=None):
     out = os.path.join(raw, 'historic')
     if os.path.isdir(out):
         for f in os.listdir(out):
@@ -383,6 +477,11 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
 
     pgv = pd.read_csv(os.path.join(parlgov_dir, 'view_election.csv'))
     pgv['cc'] = pgv.country_name_short.map(ISO3)
+    # ---- UK Parliament database (2010 onwards, by region): official results, and EU-NED's UK 2019 file has
+    # Labour's and the Liberal Democrats' votes swapped ----
+    if uk_db:
+        uk_from_db(uk_db, W, pf, fam, covered)
+
     # ---- EU-NED national ----
     n = pd.read_csv(os.path.join(ened_dir, 'eu_ned_national_nuts2024.csv'), low_memory=False)
     n['cc'] = n.country.map(COUNTRY)
@@ -403,6 +502,8 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
                 ref = sorted(p.vote_share.dropna(), reverse=True)[:3]
                 return sum(abs(a - b) for a, b in zip(top, ref)) if len(ref) == 3 else 99
             date = min(ds, key=dist)
+        if (cc, 'national', date) in covered:
+            continue
         if (cc, 'national', date) in SKIP or (cc, 'national') in SKIP_COUNTRY_TYPE:
             covered.add((cc, 'national', date)); continue
         same = len([x for x in dates.d[(cc, 'national')] if x[:4] == str(year)])
@@ -438,6 +539,9 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
         W.write(eid, ename, date, 'EP', rows, SRC_EUNED)
         covered.add((cc, 'EP', year))
 
+    if uk_db:
+        CLEA_MAP['UK'] = dict(field='ukunit', level=1, approx=True, func=uk_gazetteer(uk_db))
+
     # ---- CLEA ----
     if clea_file.endswith('.pkl'):
         d = pd.read_pickle(clea_file)
@@ -471,6 +575,8 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
         if g.empty:
             continue
         g = g.assign(party_id=(g.ctr * 1000000 + g.pty).astype(int))
+        if cfg.get('field') == 'ukunit':
+            g = g.assign(ukunit=[f'{s}||{c}' for s, c in zip(g['sub'], g['cst_n'])])
         if cfg.get('field') == 'sub':           # where CLEA has no sub-national unit, the constituency name is used
             g = g.assign(sub=[c if str(s).startswith('-99') else s for s, c in zip(g['sub'], g['cst_n'])])
         # region of each constituency
@@ -481,7 +587,7 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
                 key = nm(u)
                 if cfg.get('strip'):
                     key = re.sub(cfg['strip'], ' ', key).strip()
-                c = cfg.get('alias', {}).get(key)
+                c = cfg['func'](u) if cfg.get('func') else cfg.get('alias', {}).get(key)
                 if not c and cfg.get('patterns'):           # the pattern matching earliest in the name wins
                     hits = [(m.start(), i, code) for i, (pat, code) in enumerate(cfg['patterns'])
                             for m in [re.search(pat, nm(u))] if m]
