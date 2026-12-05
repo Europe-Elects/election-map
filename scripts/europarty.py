@@ -28,6 +28,16 @@ COLS = {'iso': ('ISO-2', 'iso'), 'native': ('Name (Native)', 'native'), 'english
         'ep_end': ('Europarty End', 'ep_end'), 'ideology': ('Ideological Orientation', 'ideology')}
 
 
+def words(*names):
+    """Significant words of party names, to check that an abbreviation really means the same party."""
+    out = set()
+    for n in names:
+        for w in re.split(r'[\W_]+', unicodedata.normalize('NFKD', str(n or '')).encode('ascii', 'ignore').decode().casefold()):
+            if len(w) > 3:
+                out.add(w[:6])       # crude stem: "comunista"/"communist", "democratica"/"democratic"
+    return out
+
+
 def norm(s):
     s = ''.join(c for c in unicodedata.normalize('NFKD', str(s or '')) if not unicodedata.combining(c)).casefold()
     return re.sub(r'[\W_]+', '', s)
@@ -60,15 +70,16 @@ def _load():
         for r in _rows():
             ideo = re.split(r'\s*[;,/]\s*', r.get('ideology') or '')[0].strip()     # first (main) orientation
             ideo = IDEO_FIX.get(ideo, ideo)
+            w = words(r['native'], r['english'])
             if ideo:
                 if r['id']:
                     _ideo_ids.setdefault(r['id'], ideo)
                 for k in (r['abbr'], r['native'], r['english']):
                     if norm(k):
-                        _ideo.setdefault((r['iso'], norm(k)), ideo)
+                        _ideo.setdefault((r['iso'], norm(k)), []).append((ideo, w))
             ep = r['europarty'].split(';')[0].strip()
             ep = ep if ep in EUROPARTIES else ''
-            entry = (ep, r['ep_start'], r['ep_end'])
+            entry = (ep, r['ep_start'], r['ep_end'], w)
             if r['id']:
                 _ids.setdefault(r['id'], []).append(entry)
             for k in (r['abbr'], r['native'], r['english']):
@@ -77,8 +88,17 @@ def _load():
     return _db
 
 
+# Founding years: no Europarty is given for elections before its party existed (where the mastersheet has no
+# start date). PES: Confederation of Socialist Parties of the EC; EGP: European Federation of Green Parties;
+# Patriots.eu: as MENL; ECPP: as ECPM; PPEU: European Pirate Party.
+FOUNDED = {'PES': 1974, 'EPP': 1976, 'ALDE': 1976, 'EFA': 1981, 'EGP': 1993, 'PEL': 2004, 'EDP': 2004, 'ECR': 2009,
+           'Patriots.eu': 2014, 'ESN': 2024, 'Volt': 2017, 'PPEU': 2014, 'ECPP': 2002, 'DiEM25': 2016}
+
+
 def _pick(entries, year):
-    for ep, s, e in entries:
+    for ep, s, e, *_ in entries:
+        if year and not re.search(r'(?:19|20)\d\d', s or '') and year < FOUNDED.get(ep, 0):
+            continue
         ys, ye = re.search(r'(?:19|20)\d\d', s or ''), re.search(r'(?:19|20)\d\d', e or '')
         s = int(ys.group()) if ys else None
         e = int(ye.group()) if ye else None
@@ -89,17 +109,31 @@ def _pick(entries, year):
     return ''
 
 
-def lookup(country, *names, year=None):
-    db = _load()
-    country = ISO.get(country, country)
+def _same(entries, c, full, year=None):
+    """Before 1990, an abbreviation (no space) only counts when the sheet's party shares at least two words with
+    the full names given, if any are given: abbreviations get reused, and the 1948 PCI (Partito Comunista
+    Italiano) is not today's PCI (Progetto Civico Italia). From 1990 on, abbreviations are trusted as before."""
+    if ' ' in c.strip() or not full or (year or 9999) >= 1990:
+        return entries
+    return [x for x in entries if len(x[-1] & full) >= 2]
+
+
+def _cands(names):
     cands = []
     for n in names:
         if not n:
             continue
         cands.append(n)
         cands += [p for p in re.split(r'\s*(?:[-/+–,;&]|\bet\b|\bund\b|\band\b|\bi\b|\bin\b)\s*', str(n)) if p]
-    for c in cands:
-        e = db.get((country, norm(c)))
+    return cands
+
+
+def lookup(country, *names, year=None):
+    db = _load()
+    country = ISO.get(country, country)
+    full = words(*[n for n in names if n and ' ' in str(n).strip()])
+    for c in _cands(names):
+        e = _same(db.get((country, norm(c)), []), c, full, year)
         if e:
             ep = _pick(e, year)
             if ep:
@@ -113,17 +147,15 @@ def by_id(entity_id, year=None):
     return None if e is None else _pick(e, year)
 
 
-def ideology(country, *names):
+def ideology(country, *names, year=None):
     """Main ideological orientation of the first name the mastersheet knows (alliances: first member)."""
     _load()
     country = ISO.get(country, country)
-    for n in names:
-        if not n:
-            continue
-        for c in [n] + [p for p in re.split(r'\s*(?:[-/+–,;&]|\bet\b|\bund\b|\band\b|\bi\b|\bin\b)\s*', str(n)) if p]:
-            v = _ideo.get((country, norm(c)))
-            if v:
-                return v
+    full = words(*[n for n in names if n and ' ' in str(n).strip()])
+    for c in _cands(names):
+        v = _same(_ideo.get((country, norm(c)), []), c, full, year)
+        if v:
+            return v[0][0]
     return ''
 
 
@@ -132,8 +164,9 @@ def ideology_by_id(entity_id):
     return _ideo_ids.get(str(entity_id).strip(), '')
 
 
-def known(country, name):
-    return (ISO.get(country, country), norm(name)) in _load()
+def known(country, name, *full_names, year=None):
+    e = _load().get((ISO.get(country, country), norm(name)), [])
+    return bool(_same(e, str(name), words(*[n for n in full_names if n and ' ' in str(n).strip()]), year))
 
 
 def available():
