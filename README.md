@@ -60,8 +60,18 @@ See `raw/TEMPLATE.csv.example`.
 | Montenegro Parliament 1992–2023, presidential 1990–2023 | | Municipality |
 | Regional: Rhineland-Palatinate 2026, Burgenland 2026, Vienna 2025, Madeira 2024 and 2025, Danish regions 2025, Finnish counties 2025, Croatian county assemblies 2025 | | Municipality |
 | Local: French municipal 2026 (round 1), Croatian councils 2025, Vienna district councils 2025 | | Municipality |
+| National parliaments 1983–2025, 30 countries; European Parliament 1987–2014 | EU-NED (Schraff, Vergioglou & Demirci 2022, *Party Politics*; NUTS 2024 edition by Demirci & Schraff) | NUTS 3 (NUTS 2 in Ireland, the UK and parts of Greece and Spain; Slovenia national) |
+| National parliaments 1945 onwards where EU-NED has none | CLEA Lower Chamber Elections Archive (Kollman, Hicken, Caramani, Backer, Lublin, Selway & Gibson), release 2025-10-15 | Region where constituencies match NUTS regions (AT, BG, CH, DE, ES, FR, IT, NO, RO, SE, SK, AL), otherwise country |
+| Remaining national elections, and European Parliament 1979–1989 | ParlGov (Döring, Huber & Manow, CC0) | Country |
 
 Notes:
+- **Historic elections** (`raw/historic/`, written by `convert/historic.py`):
+  - Exact dates come from ParlGov. Where it has none (e.g. Western Balkans, Ukraine, Moldova, Greece before 1974, Turkey before 1983), the election is dated by month only.
+  - French elections show first-round votes and the first-round date.
+  - Germany before 1990: West Germany, second (list) votes. In mixed systems (DE, HU, LT, HR, AL, Italy 1994–2001) only the list tier is used.
+  - CLEA constituencies are put on the regional map only when the matched constituencies hold at least 97% of an election's votes; otherwise the election is shown at country level. Each CLEA result was checked against ParlGov's national result; five that were more than 2 points off for the largest party use ParlGov instead.
+  - Party names come from Party Facts (Döring & Regel) where the datasets link to it.
+  - For elections before 1990, a party is only linked to the mastersheet by abbreviation if the sheet's party also shares two words with its full name (abbreviations get reused: PCI 1948 ≠ Progetto Civico Italia). No Europarty is given for elections before that Europarty was founded, unless the mastersheet has a start date.
 - Vienna is a single municipality on the map, so it appears as one area.
 - In Rhineland-Palatinate, postal votes counted for a whole Verbandsgemeinde can't be assigned to a single municipality. They count towards the district (NUTS 3) and above, but the municipal shares are based on ballot-box votes.
 - French municipal lists carry "nuances" (LDVD, LUG …), not parties. Only the party nuances (LRN, LLR, LSOC …) are linked to a Europarty.
@@ -76,7 +86,8 @@ Some countries report results by electoral district, not by municipality. For th
 
 `convert/` holds the scripts that turned the source files into `raw/`:
 - `convert/blue_ep.py` converts the EP data.
-- `convert/elections.py` converts everything else, with one function per file.
+- `convert/elections.py` converts the single files, with one function per file.
+- `convert/historic.py` converts EU-NED, CLEA and ParlGov (see its header for the inputs).
 
 **Europarties come straight from the Europe Elects party mastersheet, on every build.** The build downloads the sheet and gives each party the Europarty valid in that election's year. A party is matched in one of two ways:
 - **By Entity ID**, where `party_ids.csv` links the party to one. Add a line there (`country,party,entity_id`) whenever a party name in the results doesn't match the sheet, e.g. `FI,KESK,FI201471`.
