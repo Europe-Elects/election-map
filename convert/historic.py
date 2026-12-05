@@ -152,6 +152,58 @@ CLEA_MAP = {
         (r'^(byer i )?(aust|vest) agder$', 'NO092'), (r'hedmark|opp?land', 'NO020'), (r'moere|more og romsdal', 'NO0A3'),
         (r'rogaland', 'NO0A1'), (r'bergen|hordaland|sogn og fjordane', 'NO0A2'), (r'troendelag|trondelag', 'NO060'),
         (r'^nordland$', 'NO071'), (r'troms', 'NO072'), (r'finnmark', 'NO073')]),
+    # --- approximate: constituencies assigned to the region holding most of their voters ---
+    # Belgium: arrondissements -> provinces; Brussels-Halle-Vilvoorde counted as Brussels
+    'BE': dict(field='cst_n', level=2, approx=True, patterns=[
+        (r'brussel|bruxelles', 'BE10'), (r'antwerp|anvers|malines|mechelen|turnhout', 'BE21'),
+        (r'hasselt|tongres|tongeren|maaseik|maeseyck|limburg', 'BE22'),
+        (r'alost|aalst|audenaarde|oudenaarde|gand|gent|eeklo|saint nicolas|sint nik|termonde|dendermonde|east flanders', 'BE23'),
+        (r'louvain|leuven|flemish brabant', 'BE24'),
+        (r'bruges|brugge|courtrai|kortrijk|kortijk|roulers|roeselare|tielt|furnes|veurne|ypres|ieper|ostende|west flanders', 'BE25'),
+        (r'nivelles|nijvel|walloon brabant', 'BE31'),
+        (r'charleroi|thuin|mons|bergen|soignes|zinnik|tournai|doornik|hainaut', 'BE32'),
+        (r'liege|luik|huy|hoei|waremme|verviers', 'BE33'), (r'arlon|marche|bastogne|neufch|virton|luxembourg', 'BE34'),
+        (r'namur|namen|dinant|philippeville', 'BE35')]),
+    # Denmark: amtskredse / storkredse -> regions (Vejle and Viborg amter were later split)
+    'DK': dict(field='cst_n', level=2, approx=True, patterns=[
+        (r'k(o|oe)benhavn|frederiksberg|frederiksborg|nordsjaelland|b(o|on)rnholm|(o|oe)stre storkreds|s(o|oe)ndre storkreds|vestre storkreds|hovedstaden', 'DK01'),
+        (r'holbaek|sor(o|oe)|praest|maribo|roskilde|storstr|vestsjaell|vestjaell|^sjaelland|sjaellands storkreds', 'DK02'),
+        (r'^fyn|fyns|odense|svendborg|sydjylland|haderslev|s(o|oe)nderjylland|ribe|vejle', 'DK03'),
+        (r'aarhus|arhus|randers|skanderborg|ring?k(o|oe)bing|viborg|vestjylland|(o|oe)stjylland', 'DK04'),
+        (r'aalborg|hj(o|oe)rring|thisted|nordjylland', 'DK05')]),
+    # Finland: vaalipiirit -> NUTS 2 (Vaasa counted as Länsi-Suomi, although Keski-Pohjanmaa is not)
+    'FI': dict(field='cst_n', level=2, approx=True, patterns=[
+        (r'helsinki|uusimaa|uudenmaan', 'FI1B'), (r'ahvenan|ahvenmnaan|aland', 'FI20'),
+        (r'turun porin laanin pohj|satakunta', 'FI19'), (r'turun porin laanin etel|tutun porin|varsinais', 'FI1C'),
+        (r'hameen laanin pohj|pirkanmaa', 'FI19'), (r'hameen laanin etel|^hame', 'FI1C'),
+        (r'kymen|kymi|south ?east|kaakkois', 'FI1C'), (r'keski suomen|central finland', 'FI19'), (r'vaasa', 'FI19'),
+        (r'mikkeli|etela savo|south savo|kuopio|pohjois savo|north savo|karjala|karialan|karelia|savo', 'FI1D'),
+        (r'oulu|lapland|lapin|lappi', 'FI1D')]),
+    # Portugal: districts -> NUTS 2 (Lisbon and Setúbal districts reach into neighbouring regions)
+    'PT': dict(field='cst_n', level=2, approx=True, patterns=[
+        (r'viana|braga|porto|vila real', 'PT11'), (r'aveiro|coimbra|viseu|guarda|castelo branco|leiria', 'PT19'),
+        (r'lisboa', 'PT1A'), (r'set.?u?.?bal', 'PT1B'), (r'santar', 'PT1D'), (r'portalegre|vora|beja', 'PT1C'),
+        (r'faro', 'PT15'), (r'a.?c.?ores', 'PT20'), (r'madeira', 'PT30')]),
+    # Greece: nomoi -> NUTS 2 regions
+    'EL': dict(field='cst_n', level=2, approx=True, patterns=[(r'\b(' + s + ')', c) for c, s in [
+        ('EL30', 'attic|athen|athin|piraeus|peirai|piraias|pireaus|pire|attiki'),
+        ('EL41', 'lesb|lesv|samo|chio|khio|lemnos|limnos|ikaria'),
+        ('EL42', 'cyclad|kyklad|dodecan|dodekan|rhodes|rodos'),
+        ('EL43', 'crete|kriti|irakl|herakl|lasith|rethym|rethim|chani|khani|hania|canea|kanea'),
+        ('EL51', 'evro|xanth|xanti|rodop|rhodop|rodhop|drama|kaval'),
+        ('EL52', 'thessalon|salonik|imath|veria|veroia|kilkis|pella|pieri|katerini|serr|chalkid|khalkid'),
+        ('EL53', 'kozan|greven|geven|kastori|florin'),
+        ('EL54', 'arta|prevez|thesprot|ioannin|yannin|yanin|janin'),
+        ('EL61', 'kardit|trikal|laris|magnes|magnis|volos'),
+        ('EL62', 'zante|zakyn|corfu|kerky|kefal|cephal|lefka|levka|leyka|leukas|ithac'),
+        ('EL63', 'aetol|aitol|achai|akhai|ilia|ileia|elis|patra'),
+        ('EL64', 'boeot|beot|voiot|viot|thebe|euboe|evvoi|eyvoi|evia|khalkis|chalkis|karyst|evrytan|evritan|eyrytan|eurytan|phthiot|fthiot|phoc|fokid|fokis'),
+        ('EL65', 'argol|arkad|arcad|mantin|corinth|korinth|lakon|lacon|laced|messin|messen|kalamat')]]),
+    # Ireland: Dáil constituencies -> NUTS 2, by the first county in the name
+    'IE': dict(field='cst_n', level=2, approx=True, patterns=[
+        (r'dublin|laoghaire|loaghaire|kildare|meath|wicklow|louth|laois|leix|offaly|longford|westmeath', 'IE06'),
+        (r'galway|mayo|roscommon|sligo|leitrim|donegal|cavan|monaghan', 'IE04'),
+        (r'clare|limerick|tipperary|carlow|kilkenny|waterford|wexford|cork|kerry', 'IE05')]),
     'SK': dict(field='cst_n', level=2, alias={
         'hlavne mesto sr bratislava': 'SK01', 'bratislava': 'SK01', 'zapadoslovensky kraj': 'SK02',
         'stredoslovensky kraj': 'SK03', 'vychodoslovensky kraj': 'SK04'}),
@@ -236,13 +288,42 @@ class Writer:
             if fname not in self.files:
                 self.files.add(fname)
                 w.writerow(['election', 'election_name', 'date', 'type', 'country', 'level', 'code', 'name', 'party',
-                            'europarty', 'votes', 'share', 'source', 'lookup'])
-            for cc, lvl, code, rname, party, lookup, votes, share in rows:
+                            'europarty', 'votes', 'share', 'source', 'lookup', 'ideology_fallback'])
+            for cc, lvl, code, rname, party, lookup, votes, share, *fb in rows:
                 w.writerow([eid, name, date, typ, cc, lvl, code, rname, party, '',
                             '' if votes is None else (int(votes) if float(votes).is_integer() else votes),
-                            '' if share is None else share, source, lookup])
+                            '' if share is None else share, source, lookup, fb[0] if fb else ''])
                 self.n += 1
         self.ids[eid] = name
+
+
+# ParlGov party families -> ideology labels, used only where the mastersheet has no ideology for a party (mostly
+# parties that no longer exist). The pairs follow what the mastersheet itself gives parties of each family; ParlGov's
+# left-right score splits communists (Far-left / Left-wing) and the radical right (Far-right / Right-wing).
+# Special-issue, unclassified and electoral-alliance families stay blank.
+FAMILY_IDEOLOGY = {'soc': 'Centre-left', 'lib': 'Liberalism', 'chr': 'Centre-right', 'con': 'Centre-right',
+                   'eco': 'Green politics', 'agr': 'Agrarianism', 'com': 'Left-wing', 'right': 'Right-wing'}
+
+
+class Families:
+    def __init__(self, parlgov_dir, pf_repo):
+        vp = pd.read_csv(os.path.join(parlgov_dir, 'view_party.csv'))
+        self.pg = {int(r.party_id): (r.family_name_short, r.left_right) for r in vp.itertuples()}
+        m = pd.read_csv(os.path.join(pf_repo, 'import', 'mapp', 'partyfacts-parlgov.csv'))
+        m = m.dropna()
+        self.pf = dict(zip(m.partyfacts_id.astype(int), m.parlgov_id.astype(int)))
+
+    def ideology(self, parlgov_id=None, partyfacts_id=None):
+        try:
+            pid = int(parlgov_id) if parlgov_id is not None and not pd.isna(parlgov_id) else self.pf.get(int(partyfacts_id))
+        except (TypeError, ValueError):
+            return ''
+        fam, lr = self.pg.get(pid, (None, None))
+        if fam == 'com':
+            return 'Far-left' if pd.notna(lr) and lr <= 1.3 else 'Left-wing'
+        if fam == 'right':
+            return 'Far-right' if pd.notna(lr) and lr >= 8.8 else 'Right-wing'
+        return FAMILY_IDEOLOGY.get(fam, '')
 
 
 def first_round(cc, date):
@@ -282,6 +363,7 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
         for f in os.listdir(out):
             os.remove(os.path.join(out, f))
     W, dates, pf = Writer(out), Dates(parlgov_dir), PartyFacts(pf_repo)
+    fam = Families(parlgov_dir, pf_repo)
     nuts = nuts_index(os.path.join(HERE, '..', 'geo'))
     covered = set()          # (cc, type, date) written by an earlier source
     clea_ep_unused = 0
@@ -331,7 +413,7 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
                 continue
             party, lookup = plabel(r.party_abbreviation, r.party_native, r.party_english, r.partyfacts_id)
             rows.append((cc, str(r.nutslevel), r.nuts2024, r.regionname.title() if r.regionname.isupper() else r.regionname,
-                         party, lookup, r.partyvote, None))
+                         party, lookup, r.partyvote, None, fam.ideology(partyfacts_id=r.partyfacts_id)))
         W.write(eid, election_name(cc, 'national', date, same), date, 'national', rows, SRC_EUNED)
         covered.add((cc, 'national', date))
 
@@ -351,7 +433,8 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
                 continue
             code = xw.get(r.nuts2016, r.nuts2016)
             party, lookup = plabel(r.party_abbreviation, r.party_native, r.party_english, r.partyfacts_id)
-            rows.append((cc, str(len(code) - 2), code, r.regionname, party, lookup, r.partyvote, None))
+            rows.append((cc, str(len(code) - 2), code, r.regionname, party, lookup, r.partyvote, None,
+                         fam.ideology(partyfacts_id=r.partyfacts_id)))
         W.write(eid, ename, date, 'EP', rows, SRC_EUNED)
         covered.add((cc, 'EP', year))
 
@@ -398,7 +481,11 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
                 key = nm(u)
                 if cfg.get('strip'):
                     key = re.sub(cfg['strip'], ' ', key).strip()
-                c = cfg.get('alias', {}).get(key) or next((code for pat, code in cfg.get('patterns', []) if re.search(pat, nm(u))), None)
+                c = cfg.get('alias', {}).get(key)
+                if not c and cfg.get('patterns'):           # the pattern matching earliest in the name wins
+                    hits = [(m.start(), i, code) for i, (pat, code) in enumerate(cfg['patterns'])
+                            for m in [re.search(pat, nm(u))] if m]
+                    c = min(hits)[2] if hits else None
                 if not c:
                     for cid, na in nuts[cc]:
                         if na == key or (cfg.get('strip') and re.sub(cfg['strip'], ' ', na).strip() == key):
@@ -445,12 +532,14 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
                     names[pid] = (clean_party(disp), '|'.join(dict.fromkeys(look)))
         rows = []
         for pid, v in nat.items():
-            rows.append((cc, '0', cc, NAME[cc], names[pid][0], names[pid][1], v, None))
+            rows.append((cc, '0', cc, NAME[cc], names[pid][0], names[pid][1], v, None, fam.ideology(partyfacts_id=pf.clea.get(pid))))
         if regional:
             gg = g.assign(code=g[cfg['field']].map(code_of)).dropna(subset=['code'])
             for (code, pid), v in gg.groupby(['code', 'party_id']).pv1.sum().items():
-                rows.append((cc, str(cfg['level']), code, code, names[pid][0], names[pid][1], v, None))
-        W.write(eid, election_name(cc, 'national', date, same), date, 'national', rows, SRC_CLEA)
+                rows.append((cc, str(cfg['level']), code, code, names[pid][0], names[pid][1], v, None,
+                             fam.ideology(partyfacts_id=pf.clea.get(pid))))
+        src = SRC_CLEA + ('; constituencies assigned to regions approximately' if regional and cfg.get('approx') else '')
+        W.write(eid, election_name(cc, 'national', date, same), date, 'national', rows, src)
         covered.add((cc, 'national', date))
 
     # ---- ParlGov: national vote shares where nothing better exists ----
@@ -471,7 +560,7 @@ def main(ened_dir, clea_file, parlgov_dir, pf_repo, raw='raw'):
             eid, ename, date = ep_id(cc, year, dates)
         rows = [(cc, '0', cc, NAME[cc], clean_party(str(r.party_name_short).split('|')[0]),
                  '|'.join(dict.fromkeys(x for x in (r.party_name_short, r.party_name, r.party_name_english) if isinstance(x, str))),
-                 None, r.vote_share) for r in g.itertuples() if pd.notna(r.vote_share) and r.vote_share > 0]
+                 None, r.vote_share, fam.ideology(parlgov_id=r.party_id)) for r in g.itertuples() if pd.notna(r.vote_share) and r.vote_share > 0]
         if rows:
             W.write(eid, ename, date, typ, rows, SRC_PARLGOV)
 
