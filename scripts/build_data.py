@@ -138,6 +138,8 @@ def iter_rows():
     files = sorted(glob.glob(os.path.join(RAW, '**', '*.csv'), recursive=True) +
                    glob.glob(os.path.join(RAW, '**', '*.csv.gz'), recursive=True))
     for f in files:
+        if not os.path.isfile(f):
+            continue                     # e.g. a folder that happens to be named *.csv
         opener = gzip.open if f.endswith('.gz') else open
         with opener(f, 'rt', encoding='utf-8-sig', newline='') as fh:
             sample = fh.read(4096); fh.seek(0)
