@@ -59,12 +59,12 @@ class Europarties:
         year = int((r.get('date') or '0')[:4] or 0) or None
         key = (r['country'], r['party'], r.get('lookup', ''), year, r['europarty'])
         if key not in self.memo:
-            eid = self.ids.get((r['country'], r['party']))
+            eid = self.entity(r)
             if eid:
                 ep = EPDB.by_id(eid, year)
                 ep = r['europarty'] if ep is None else ep
             else:
-                names = [n for n in (r.get('lookup') or '').split('|') if n] if 'lookup' in r else [r['party']]
+                names = self.names(r)
                 ep = EPDB.lookup(r['country'], *names, year=year)
                 if ep is None:
                     ep = '' if any(EPDB.known(r['country'], n, *names, year=year) for n in names) else r['europarty']
@@ -74,13 +74,26 @@ class Europarties:
             self.memo[key] = ep
         return self.memo[key]
 
+    def entity(self, r):
+        """Europe Elects Entity ID: from party_ids.csv, or an "id:<ID>" entry in the row's lookup column."""
+        eid = self.ids.get((r['country'], r['party']))
+        if not eid:
+            eid = next((n[3:] for n in (r.get('lookup') or '').split('|') if n.startswith('id:')), None)
+        return eid
+
+    @staticmethod
+    def names(r):
+        if 'lookup' not in r:
+            return [r['party']]
+        return [n for n in (r.get('lookup') or '').split('|') if n and not n.startswith('id:')]
+
     def ideology(self, r):
         """Main ideological orientation from the mastersheet (by entity ID, else by name)."""
         year = int((r.get('date') or '0')[:4] or 0) or None
         key = (r['country'], r['party'], r.get('lookup', ''), year if year and year < 1990 else None, r.get('ideology_fallback', ''))
         if key not in self.ideo_memo:
-            eid = self.ids.get((r['country'], r['party']))
-            names = [n for n in (r.get('lookup') or '').split('|') if n] if 'lookup' in r else [r['party']]
+            eid = self.entity(r)
+            names = self.names(r)
             self.ideo_memo[key] = ((EPDB.ideology_by_id(eid) if eid else '') or EPDB.ideology(r['country'], *names, year=year)
                                    or r.get('ideology_fallback', ''))   # e.g. from the ParlGov party family
         return self.ideo_memo[key]
