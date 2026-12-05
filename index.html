@@ -342,13 +342,40 @@ async function nuts(level) {
   if (!cache.nuts[l]) {
     const t = await getJSON(`geo/nuts/${l}.json`);
     cache.nuts[l] = { regions: topojson.feature(t, t.objects.nutsrg).features, others: topojson.feature(t, t.objects.cntrg).features,
-      borders: topojson.feature(t, t.objects.cntbn), nutsBorders: topojson.feature(t, t.objects.nutsbn), bbox: t.bbox };
+      borders: topojson.feature(t, t.objects.cntbn), nutsBorders: topojson.feature(t, t.objects.nutsbn), bbox: t.bbox, topo: t };
     // The UK left NUTS in 2021: its regions come from the 2016 edition, in a file of their own.
     if (l > 0) {
       try { cache.nuts[l].regions.push(...(await getJSON(`geo/nuts/uk${l}.json`)).features); } catch (e) { console.warn(e.message); }
     }
   }
   return cache.nuts[l];
+}
+// ---------- national borders as they were in the chosen year ----------
+// Built from the NUTS 1 regions, so that former borders (and the absence of today's) can be drawn:
+// two Germanys until 1990, Czechoslovakia until 1992, Yugoslavia (then Serbia and Montenegro), the Soviet Union until 1991.
+const INDEPENDENT = { SI: 1991, HR: 1991, MK: 1991, BA: 1992, ME: 2006 };
+const SOVIET = new Set(['EE', 'LV', 'LT', 'BY', 'UA', 'MD', 'RU', 'GE', 'AM', 'AZ', 'KZ', 'TM', 'UZ']);
+function stateOf(id, year) {
+  const cc = id.slice(0, 2);
+  if (cc === 'DE' && year < 1990) return id === 'DE3' ? 'Berlin' : ['DE4', 'DE8', 'DED', 'DEE', 'DEG'].includes(id) ? 'DDR' : 'BRD';
+  if ((cc === 'CZ' || cc === 'SK') && year < 1993) return 'CS';
+  if (cc in INDEPENDENT && year < INDEPENDENT[cc]) return 'YU';
+  if (cc === 'RS') return year < 2006 ? 'YU' : 'RS';
+  if (cc === 'XK' && year < 2008) return year < 2006 ? 'YU' : 'RS';
+  if (SOVIET.has(cc) && year < 1991) return 'SU';
+  return cc;
+}
+const borderCache = new Map();
+async function bordersFor(year) {
+  const g1 = await nuts(1), t = g1.topo;
+  const nutsCc = new Set(t.objects.nutsrg.geometries.map((g) => g.properties.id.slice(0, 2)));
+  const key = [...new Set(t.objects.nutsrg.geometries.concat(t.objects.cntrg.geometries).map((g) => stateOf(g.properties.id, year) + g.properties.id.slice(0, 2)))].join();
+  if (!borderCache.has(key)) {
+    const geoms = t.objects.nutsrg.geometries.concat(t.objects.cntrg.geometries.filter((g) => !nutsCc.has(g.properties.id) && !/^XJ|^XA/.test(g.properties.id)));
+    borderCache.set(key, topojson.mesh(t, { type: 'GeometryCollection', geometries: geoms },
+      (a, b) => a !== b && stateOf(a.properties.id, year) !== stateOf(b.properties.id, year)));
+  }
+  return borderCache.get(key);
 }
 // Municipalities (geo/lau) and electoral districts (geo/district) come in one boundary file per country.
 async function subGeo(kind, cc) {
@@ -442,7 +469,7 @@ async function draw() {
     gAreas.selectAll('path').remove(); gLines.selectAll('path').remove();
     gBg.selectAll('path').data([...g0.regions, ...g0.others.filter((f) => !/^XJ|^XA/.test(f.properties.id))], (d) => d.properties.id)
       .join('path').attr('class', 'bg').attr('d', path);
-    C.borders = new Path2D(path(g0.borders) || '');
+    C.borders = new Path2D(path(await bordersFor(state.year || 9999)) || '');
     const ccs = el.lauCountries || [];
     const t = C.t, cx = (W / 2 - t.x) / t.k, cy = (H / 2 - t.y) / t.k;
     const centre = (cc) => { const f = g0.regions.find((r) => r.properties.id === cc); if (!f) return 1e9; const [x, y] = path.centroid(f); return (x - cx) ** 2 + (y - cy) ** 2; };
@@ -512,7 +539,7 @@ async function draw() {
     .on('mousemove', (e, d) => showTip(e, d))
     .on('mouseleave', hideTip)
     .on('click', (e, d) => { select(d.properties.id); zoomTo(d); });
-  gLines.selectAll('path').data([g0.borders]).join('path').attr('class', 'cbn').attr('d', path);
+  gLines.selectAll('path').data([await bordersFor(state.year || 9999)]).join('path').attr('class', 'cbn').attr('d', path);
   finishDraw(lv, g0);
 }
 
