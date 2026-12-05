@@ -82,6 +82,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <p class="sub" id="sub">Results by area, coloured by Europarty.</p>
 
   <div class="controls">
+    <label class="ctl"><span>Country</span><select id="country"><option value="">All countries</option></select></label>
     <label class="ctl"><span>Election</span><select id="election"></select></label>
     <div class="ctl"><span>Level</span>
       <div class="seg" id="levels" role="group" aria-label="Administrative level">
@@ -621,7 +622,7 @@ async function loadElection(id) {
   state.el = state.elections.find((e) => e.id === id);
   if (!state.el) return;
   state.res = cache.res[id] || (cache.res[id] = await getJSON(`data/results/${encodeURIComponent(id)}.json`));
-  document.getElementById('sub').textContent = `${state.el.name}${state.el.date ? ` · ${new Date(state.el.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}`;
+  document.getElementById('sub').textContent = `${state.el.name}${state.el.date ? ` · ${fmtDate(state.el.date)}` : ''}`;
   state.sel = null; document.getElementById('panel').hidden = true;
   state.autoZoom = true;
   fillLevels(); fillParties();
@@ -668,6 +669,33 @@ function postHeight() { try { parent.postMessage({ height: document.documentElem
 new ResizeObserver(postHeight).observe(document.body);
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { path = null; draw(); }, 200); });
 
+// dates may be a full date or, where the day isn't known, a month ("1950-05")
+function fmtDate(d) {
+  const opts = d.length === 7 ? { month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' };
+  return new Date((d.length === 7 ? d + '-15' : d) + 'T12:00').toLocaleDateString('en-GB', opts);
+}
+const COUNTRY_NAMES = { AL: 'Albania', AT: 'Austria', BA: 'Bosnia and Herzegovina', BE: 'Belgium', BG: 'Bulgaria', CH: 'Switzerland',
+  CY: 'Cyprus', CZ: 'Czechia', DE: 'Germany', DK: 'Denmark', EE: 'Estonia', EL: 'Greece', ES: 'Spain', FI: 'Finland', FR: 'France',
+  HR: 'Croatia', HU: 'Hungary', IE: 'Ireland', IS: 'Iceland', IT: 'Italy', LI: 'Liechtenstein', LT: 'Lithuania', LU: 'Luxembourg',
+  LV: 'Latvia', MD: 'Moldova', ME: 'Montenegro', MK: 'North Macedonia', MT: 'Malta', NL: 'Netherlands', NO: 'Norway', PL: 'Poland',
+  PT: 'Portugal', RO: 'Romania', RS: 'Serbia', SE: 'Sweden', SI: 'Slovenia', SK: 'Slovakia', TR: 'Türkiye', UA: 'Ukraine',
+  UK: 'United Kingdom', XK: 'Kosovo' };
+// the election list, optionally narrowed to one country
+function fillElections(keep) {
+  const sel = document.getElementById('election'), cc = document.getElementById('country').value;
+  const list = state.elections.filter((e) => !cc || (e.countries || []).includes(cc));
+  const groups = d3.group(list, (e) => e.type);
+  sel.innerHTML = ['EP', 'national', 'presidential', 'regional', 'local'].filter((t) => groups.has(t)).concat([...groups.keys()].filter((t) => !TYPE_NAMES[t]))
+    .map((t) => `<optgroup label="${esc(TYPE_NAMES[t] || t)}">${groups.get(t).map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('');
+  const id = keep && list.some((e) => e.id === keep) ? keep : list[0]?.id;
+  sel.value = id;
+  return id;
+}
+document.getElementById('country').onchange = () => {
+  const id = fillElections(state.el?.id);
+  if (id && id !== state.el?.id) loadElection(id);
+};
+
 // ---------- start ----------
 (async () => {
   try { state.elections = await getJSON('data/elections.json'); } catch (e) { state.elections = []; }
@@ -678,11 +706,11 @@ let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTime
     statusEl.hidden = false; statusEl.textContent = 'No results have been added yet.';
     return;
   }
-  const groups = d3.group(state.elections, (e) => e.type);
-  sel.innerHTML = ['EP', 'national', 'presidential', 'regional', 'local'].filter((t) => groups.has(t)).concat([...groups.keys()].filter((t) => !TYPE_NAMES[t]))
-    .map((t) => `<optgroup label="${esc(TYPE_NAMES[t] || t)}">${groups.get(t).map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</optgroup>`).join('');
-  const start = params.get('election') && state.elections.some((e) => e.id === params.get('election')) ? params.get('election') : state.elections[0].id;
-  sel.value = start;
+  const ccs = [...new Set(state.elections.flatMap((e) => e.countries || []))].sort((a, b) => (COUNTRY_NAMES[a] || a).localeCompare(COUNTRY_NAMES[b] || b));
+  document.getElementById('country').innerHTML = '<option value="">All countries</option>' +
+    ccs.map((c) => `<option value="${c}">${esc(COUNTRY_NAMES[c] || c)}</option>`).join('');
+  if (params.get('country') && ccs.includes(params.get('country'))) document.getElementById('country').value = params.get('country');
+  const start = fillElections(params.get('election'));
   if (params.get('party')) { state.partyMode = true; state.party = params.get('party'); }
   await loadElection(start);
 })();
