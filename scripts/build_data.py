@@ -235,15 +235,15 @@ def build():
     index = []
     for eid, e in sorted(els.items()):
         meta, areas, parent3 = e['meta'], e['areas'], e['parent3']
-        supplied = {l: {a['c'] for a in areas[l].values()} for l in LEVELS}
+        supplied = {l: set(areas[l]) for l in LEVELS}      # area codes given directly in raw/
 
         def roll(src_level, dst_level, parent_of, done):
             for code, a in areas[src_level].items():
-                if a['c'] in supplied[dst_level] or a['c'] in done:
+                if a['c'] in done:
                     continue
                 p = parent_of(code)
-                if not p or not all(v[2] for v in a['parties'].values()):
-                    continue                    # no parent, or shares only (can't be added up)
+                if not p or p in supplied[dst_level] or not all(v[2] for v in a['parties'].values()):
+                    continue                    # no parent, parent given directly, or shares only (can't be added up)
                 d = areas[dst_level].setdefault(p, {'n': p, 'c': a['c'], 'parties': {}})
                 for k, v in a['parties'].items():
                     dv = d['parties'].setdefault(k, [0.0, 0.0, True, False]); dv[0] += v[0]
@@ -251,7 +251,7 @@ def build():
         done3 = set()
         for sub in ('lau', 'district'):
             roll(sub, '3', lambda c, sub=sub: parent3.get((sub, c)), done3)
-            done3 |= {a['c'] for a in areas['3'].values()} - supplied['3']
+            done3 |= {a['c'] for code, a in areas['3'].items() if code not in supplied['3']}
         # Each coarser level is added up from the finest results available for each area, so a country reported
         # partly by NUTS 3 and partly by NUTS 2 (Attica in Greece, the islands in Spain) is counted in full.
         # Codes shorter than NUTS 3 (e.g. "MT" for a country-wide constituency) still count at country level.
