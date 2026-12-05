@@ -77,11 +77,12 @@ class Europarties:
     def ideology(self, r):
         """Main ideological orientation from the mastersheet (by entity ID, else by name)."""
         year = int((r.get('date') or '0')[:4] or 0) or None
-        key = (r['country'], r['party'], r.get('lookup', ''), year if year and year < 1990 else None)
+        key = (r['country'], r['party'], r.get('lookup', ''), year if year and year < 1990 else None, r.get('ideology_fallback', ''))
         if key not in self.ideo_memo:
             eid = self.ids.get((r['country'], r['party']))
             names = [n for n in (r.get('lookup') or '').split('|') if n] if 'lookup' in r else [r['party']]
-            self.ideo_memo[key] = (EPDB.ideology_by_id(eid) if eid else '') or EPDB.ideology(r['country'], *names, year=year)
+            self.ideo_memo[key] = ((EPDB.ideology_by_id(eid) if eid else '') or EPDB.ideology(r['country'], *names, year=year)
+                                   or r.get('ideology_fallback', ''))   # e.g. from the ParlGov party family
         return self.ideo_memo[key]
 
     def report(self):
